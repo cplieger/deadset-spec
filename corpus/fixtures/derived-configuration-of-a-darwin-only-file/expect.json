@@ -1,0 +1,12 @@
+{
+  "name": "derived-configuration-of-a-darwin-only-file",
+  "description": "A file built for darwin and not for ios derives an ios configuration. The analysis lists it with cgo disabled under a build mode that links internally, as every derived configuration, so every module loads in it, a module with a command or a test as much as one without: the run drops no configuration and writes no module-not-loaded note, and an exported declaration of a module the target holds that nothing references is reported at the reachability class certain.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "Used", "report": "none" },
+    { "symbol": "Spare", "report": "DS1001", "confidence": "certain", "reachability_class": "certain", "symbol_kind": "function", "liveness_relation": "reference-counting" },
+    { "symbol": "Name", "report": "none" },
+    { "symbol": "Extra", "report": "DS1001", "confidence": "certain", "reachability_class": "certain", "symbol_kind": "function", "liveness_relation": "reference-counting" }
+  ]
+}

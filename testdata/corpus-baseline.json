@@ -124,6 +124,7 @@
     "dependency-used-only-by-dead-code",
     "deprecated-and-unused",
     "derived-configuration-not-built",
+    "derived-configuration-of-a-darwin-only-file",
     "directive-above-another-comment",
     "directive-in-one-configuration",
     "directive-naming-the-base-of-a-derived-code",
