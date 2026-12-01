@@ -1,0 +1,86 @@
+{
+  "name": "narrowing-through-a-configured-root",
+  "description": "An application, a closed world. A configured root, an entry of roots.patterns that matches a declaration by a pattern or by its reference, names a declaration code outside the analysis uses, so it counts as a reference from outside the package: the rooted type is not reported as a candidate for unexporting though only its own package references it, and neither are the types its exported fields name, as a slice element, a pointer target, a field and a type argument, nor the types their own exported fields name in turn, because that code holds values of them. A type a handler in another package reaches through an exported field of the type it reads is not reported, as without a configured root. A type only an unexported field of a rooted type names, and one only its own file names, are reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "configured_roots": {
+    "ChangesPattern": "go://example.com/app/internal/wire#Changes*",
+    "UnidentifiedReference": "go://example.com/app/internal/wire#UnidentifiedDoc"
+  },
+  "expect": [
+    {
+      "symbol": "ChangesPattern",
+      "report": "none"
+    },
+    {
+      "symbol": "UnidentifiedReference",
+      "report": "none"
+    },
+    {
+      "symbol": "ChangesDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "UnidentifiedDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "RootDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "CountDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "RowDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "LabelDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "List",
+      "report": "none"
+    },
+    {
+      "symbol": "ItemDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "FileDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "Size",
+      "report": "none"
+    },
+    {
+      "symbol": "Encode",
+      "report": "none"
+    },
+    {
+      "symbol": "Hidden",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Local",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    }
+  ]
+}

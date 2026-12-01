@@ -329,6 +329,7 @@
     "namespace-object-let-and-spelled",
     "namespace-object-read-whole",
     "narrowing-closed-by-the-language",
+    "narrowing-through-a-configured-root",
     "narrowing-through-a-published-declaration",
     "narrowing-through-an-exported-declaration",
     "narrowing-through-an-exported-signature",

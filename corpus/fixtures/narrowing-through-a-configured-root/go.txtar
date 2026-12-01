@@ -1,0 +1,158 @@
+The Go rendering: an application whose package wire declares nested
+documents and encodes them. The configuration roots ChangesDoc by a pattern and
+UnidentifiedDoc by its reference, and nothing outside package wire names
+either. Their exported fields name RootDoc as a slice element, a pointer target
+and a field, and RowDoc as the type argument of List; RootDoc names CountDoc as
+an element and RowDoc names LabelDoc as a pointer map value. Package api, a
+handler, reads ItemDoc and its field of type FileDoc. Hidden is the type of an
+unexported field alone and Local is named only in its own file. Nothing imports
+anything outside the standard library, so the rendering loads with no network
+access.
+
+-- fixture.json --
+{
+  "symbols": {
+    "List": {
+      "file": "target/internal/wire/wire.go",
+      "line": 7
+    },
+    "RootDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 13
+    },
+    "CountDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 19
+    },
+    "RowDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 22
+    },
+    "LabelDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 27
+    },
+    "Hidden": {
+      "file": "target/internal/wire/wire.go",
+      "line": 30
+    },
+    "Local": {
+      "file": "target/internal/wire/wire.go",
+      "line": 33
+    },
+    "ChangesDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 36
+    },
+    "UnidentifiedDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 44
+    },
+    "FileDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 49
+    },
+    "ItemDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 52
+    },
+    "Size": {
+      "file": "target/internal/wire/wire.go",
+      "line": 57
+    },
+    "Encode": {
+      "file": "target/internal/wire/wire.go",
+      "line": 60
+    }
+  }
+}
+-- target/go.mod --
+module example.com/app
+
+go 1.27.0
+-- target/internal/wire/wire.go --
+// Package wire holds the documents the API answers with.
+package wire
+
+import "encoding/json"
+
+// List is a page of one type's items.
+type List[T any] struct {
+	Items []T
+	Next  string
+}
+
+// RootDoc is the element and the pointer target of ChangesDoc's exported fields.
+type RootDoc struct {
+	Title  string
+	Counts []CountDoc
+}
+
+// CountDoc is the element of RootDoc.Counts.
+type CountDoc struct{ Items int }
+
+// RowDoc is the type argument of ChangesDoc.Rows.
+type RowDoc struct {
+	Labels map[string]*LabelDoc
+}
+
+// LabelDoc is the map value, through a pointer, of RowDoc.Labels.
+type LabelDoc struct{ Name string }
+
+// Hidden is the type of an unexported field of ChangesDoc only.
+type Hidden struct{ n int }
+
+// Local is referenced only inside this file.
+type Local struct{ v int }
+
+// ChangesDoc is a document the configuration roots by a pattern.
+type ChangesDoc struct {
+	Upserts []RootDoc
+	Last    *RootDoc
+	Rows    List[RowDoc]
+	hidden  Hidden
+}
+
+// UnidentifiedDoc is a document the configuration roots by its reference.
+type UnidentifiedDoc struct {
+	Root RootDoc
+}
+
+// FileDoc is the type of the exported field ItemDoc.File.
+type FileDoc struct{ Name string }
+
+// ItemDoc is the document package api answers with.
+type ItemDoc struct {
+	File FileDoc
+}
+
+// Size reads the unexported field.
+func (c ChangesDoc) Size() int { return c.hidden.n }
+
+// Encode answers every document an endpoint answers with.
+func Encode() ([]byte, error) {
+	return json.Marshal([]any{ChangesDoc{hidden: Hidden{n: Local{v: 1}.v}}, UnidentifiedDoc{}, ItemDoc{}})
+}
+-- target/internal/api/api.go --
+// Package api answers the item endpoint.
+package api
+
+import (
+	"fmt"
+
+	"example.com/app/internal/wire"
+)
+
+// Item prints the item document and the encoded documents.
+func Item() {
+	doc := wire.ItemDoc{File: wire.FileDoc{Name: "a.srt"}}
+	b, err := wire.Encode()
+	fmt.Println(doc.File.Name, len(b), err)
+}
+-- target/main.go --
+// Command app serves the API.
+package main
+
+import "example.com/app/internal/api"
+
+func main() { api.Item() }
