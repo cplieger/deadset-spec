@@ -1,14 +1,14 @@
 The Go rendering: a target whose root holds no module file, a library module with
-a file built for darwin and not for ios, one built everywhere else and a test, a
-library module with no test, and an application module calling one function of
-each.
+a file built for darwin and not for ios, one built everywhere else and a test,
+which calls a library module with no test, and an application module, built
+everywhere but ios, calling the first library.
 
 -- fixture.json --
 {
   "configurations_not_built": [],
   "symbols": {
-    "Used": { "file": "target/lib/lib.go", "line": 4 },
-    "Spare": { "file": "target/lib/lib.go", "line": 7 },
+    "Used": { "file": "target/lib/lib.go", "line": 6 },
+    "Spare": { "file": "target/lib/lib.go", "line": 9 },
     "Name": { "file": "target/tool/tool.go", "line": 4 },
     "Extra": { "file": "target/tool/tool.go", "line": 7 }
   }
@@ -20,7 +20,7 @@ go 1.27.0
 
 require (
 	example.com/lib v0.0.0
-	example.com/tool v0.0.0
+	example.com/tool v0.0.0 // indirect
 )
 
 replace (
@@ -28,23 +28,28 @@ replace (
 	example.com/tool => ../tool
 )
 -- target/app/main.go --
+//go:build !ios
+
 package main
 
-import (
-	"example.com/lib"
-	"example.com/tool"
-)
+import "example.com/lib"
 
-func main() { println(lib.Used(), tool.Name()) }
+func main() { println(lib.Used()) }
 -- target/lib/go.mod --
 module example.com/lib
 
 go 1.27.0
+
+require example.com/tool v0.0.0
+
+replace example.com/tool => ../tool
 -- target/lib/lib.go --
 package lib
 
+import "example.com/tool"
+
 // Used is what the application calls.
-func Used() string { return system() }
+func Used() string { return system() + tool.Name() }
 
 // Spare is called by nothing.
 func Spare() {}
@@ -77,7 +82,7 @@ go 1.27.0
 -- target/tool/tool.go --
 package tool
 
-// Name is what the application calls.
+// Name is what the first library calls.
 func Name() string { return "tool" }
 
 // Extra is called by nothing.
