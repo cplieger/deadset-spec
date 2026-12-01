@@ -380,6 +380,7 @@
     "panic-printer-string-method",
     "panic-printer-type-argument",
     "panic-printer-type-parameter-pointer",
+    "panic-printer-union-constraint",
     "panic-printer-unnamed-struct",
     "parameter-property-injected",
     "parameter-property-suppression",

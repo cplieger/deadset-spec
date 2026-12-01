@@ -1,6 +1,6 @@
 {
   "name": "panic-printer-map-key",
-  "description": "In Go an indexed assignment into a map stores its key, so a key of an interface key type enters the conversion set and is retained by the interface-satisfaction class, and where production code panics with a key it ranges over the key's String method is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. An Error method only a test calls, on a type with no String method, is reported under DS1102.",
+  "description": "In Go an indexed assignment into a map stores its key, so a key of an interface key type enters the conversion set and is retained by the interface-satisfaction class, and where production code panics with a key it ranges over the key's String method is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. An Error method only a test calls, on a type with no String method, is reported under DS1102. The fallback keeps the type whatever the conversion set holds; the conversion set's own record of this store is pinned by the interface-satisfaction class.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [

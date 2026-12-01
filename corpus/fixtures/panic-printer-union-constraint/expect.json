@@ -1,0 +1,15 @@
+{
+  "name": "panic-printer-union-constraint",
+  "description": "In Go a String method that only a test calls is retained by the format-verb-contract class when production code passes the builtin panic a value of a type parameter whose constraint is a union one of whose terms is an interface, and the method's receiver type is in that interface's type set, because the runtime calls that method to print a panic nobody recovers. A String method only a test calls, on a type outside the union, is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    {
+      "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

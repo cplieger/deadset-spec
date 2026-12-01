@@ -1,0 +1,61 @@
+The Go rendering: a command that panics with a value of a type parameter whose
+constraint is a union with an interface term, instantiated with one type, beside
+a type outside that union.
+
+-- fixture.json --
+{
+  "symbols": {
+    "code.String": { "file": "target/main.go", "line": 20 },
+    "quiet.String": { "file": "target/main.go", "line": 26 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// signed is the signed integers the union names through an interface term.
+type signed interface{ ~int | ~int64 }
+
+// integer is a union of an interface term and a type term.
+type integer interface{ signed | ~uint }
+
+// code is a status the command can panic with through the union.
+type code int
+
+// String is called only by a test, and by the runtime's panic printer.
+func (c code) String() string { return "code " + strconv.Itoa(int(c)) }
+
+// quiet is outside the union.
+type quiet string
+
+// String is called only by a test.
+func (q quiet) String() string { return "quiet " + string(q) }
+
+func fail[T integer](v T) { panic(v) }
+
+func main() {
+	if len(os.Args) > 1 {
+		fail(code(2))
+	}
+	fmt.Println(string(quiet("a")))
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if code(1).String() != "code 1" || quiet("a").String() != "quiet a" {
+		t.Fatal("a method does not print its value")
+	}
+}
