@@ -1,6 +1,6 @@
 {
   "name": "narrowing-through-the-members-of-a-configured-root",
-  "description": "An application, a closed world, whose rooted package no package of the application imports. A configured root counts as a reference from outside the package, and the reach passes on through every exported member code holding the root's values can select: an exported method of the type of an exported field, and the type it returns; a method promoted through an embedded field and its result type; a field and a method promoted through an unexported embedded struct, and their types; the type argument of a generic alias an exported field instantiates. An exact root on an unexported function reaches the types its signature names, and a root on a generic function or type reaches the types its type parameters' constraints name. None of those is reported as a candidate for unexporting. A type only an unexported field names, with its method and the method's result, a type only an unexported field's type argument names, the result of an unexported function no root names, and an unrooted generic function with the type its constraint names, are reported.",
+  "description": "An application, a closed world, whose rooted package no package of the application imports. A configured root counts as a reference from outside the package, and the reach passes on through every exported member code holding the root's values can select: an exported method of the type of an exported field, and the type it returns; a method promoted through an embedded field and its result type; a field and a method promoted through an unexported embedded struct, and their types; the type argument of a generic alias an exported field instantiates. An exact root on an unexported function or method reaches the types its signature names, and the method's receiver, and a root on a generic function or type reaches the types its type parameters' constraints name. None of those is reported as a candidate for unexporting. A type only an unexported field names, with its method and the method's result, a type only an unexported field's type argument names, the result of an unexported function or method no root names, the types of a field name two embedded structs promote at one depth and of a promoted field a shallower field hides, which no selector reaches, and an unrooted generic function with the type its constraint names, are reported.",
   "languages": [
     "go"
   ],
@@ -13,7 +13,10 @@
     "ServeReference": "go://example.com/app/internal/wire#Serve",
     "decodeReference": "go://example.com/app/internal/wire#decode",
     "ReadReference": "go://example.com/app/internal/wire#Read",
-    "BagReference": "go://example.com/app/internal/wire#Bag"
+    "BagReference": "go://example.com/app/internal/wire#Bag",
+    "DecDecodeReference": "go://example.com/app/internal/wire#Dec.decode",
+    "AmbReference": "go://example.com/app/internal/wire#Amb",
+    "ShadeReference": "go://example.com/app/internal/wire#Shade"
   },
   "expect": [
     {
@@ -46,6 +49,18 @@
     },
     {
       "symbol": "BagReference",
+      "report": "none"
+    },
+    {
+      "symbol": "DecDecodeReference",
+      "report": "none"
+    },
+    {
+      "symbol": "AmbReference",
+      "report": "none"
+    },
+    {
+      "symbol": "ShadeReference",
       "report": "none"
     },
     {
@@ -137,6 +152,26 @@
       "report": "none"
     },
     {
+      "symbol": "Dec",
+      "report": "none"
+    },
+    {
+      "symbol": "Dec.decode",
+      "report": "none"
+    },
+    {
+      "symbol": "Frame2",
+      "report": "none"
+    },
+    {
+      "symbol": "Amb",
+      "report": "none"
+    },
+    {
+      "symbol": "Shade",
+      "report": "none"
+    },
+    {
       "symbol": "Serve",
       "report": "none"
     },
@@ -212,6 +247,46 @@
     },
     {
       "symbol": "Tick",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Spool",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "AmbA",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "AmbB",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "ShadeX",
       "report": "DS1501",
       "confidence": "certain",
       "reachability_class": "certain",

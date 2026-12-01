@@ -1,17 +1,21 @@
 The Go rendering: an application whose package wire no package of the
 application imports, so only the configured roots keep it. The configuration
-roots Envelope, Wrapper, Sealed, Holder, Serve, decode, Read and Bag by their
-references. Envelope's exported field names Body, whose exported method Page
+roots Envelope, Wrapper, Sealed, Holder, Serve, decode, Read, Bag, Dec.decode,
+Amb and Shade by their references. Envelope's exported field names Body, whose exported method Page
 returns Cursor; Wrapper embeds Frame, whose method Next is promoted and returns
 Token; Sealed embeds the unexported struct inner, which promotes its exported
 field Data of type Payload and its method Total returning Sum. Holder's
 exported field is of the generic alias Slot instantiated with Item. decode is
 unexported and returns Packet; Read is generic, constrained to slices of Unit,
 and so is Bag, constrained to slices of Grain.
+Dec's unexported method decode is rooted by its reference and returns Frame2.
+Amb embeds two unexported structs that both declare a field X, so Amb.X
+selects nothing, and Shade's own field X hides the X of its embedded shadeIn.
 The controls: Spare and its method Peek returning Glance are named by an
 unexported field of Envelope only, Secret by an unexported field of Sealed,
 Cached by an unexported field of Holder, Blob by an unrooted unexported
-function, and Count, constrained to slices of Tick, is rooted by nothing.
+function, Spool by an unrooted unexported method, AmbA and AmbB by the
+ambiguous X, ShadeX by the hidden X, and Count, constrained to slices of Tick, is rooted by nothing.
 Nothing imports anything outside the standard library, so the rendering loads
 with no network access.
 
@@ -138,9 +142,45 @@ with no network access.
       "file": "target/internal/wire/wire.go",
       "line": 101
     },
-    "Serve": {
+    "Dec": {
       "file": "target/internal/wire/wire.go",
       "line": 104
+    },
+    "Dec.decode": {
+      "file": "target/internal/wire/wire.go",
+      "line": 106
+    },
+    "Frame2": {
+      "file": "target/internal/wire/wire.go",
+      "line": 111
+    },
+    "Spool": {
+      "file": "target/internal/wire/wire.go",
+      "line": 114
+    },
+    "Amb": {
+      "file": "target/internal/wire/wire.go",
+      "line": 117
+    },
+    "AmbA": {
+      "file": "target/internal/wire/wire.go",
+      "line": 127
+    },
+    "AmbB": {
+      "file": "target/internal/wire/wire.go",
+      "line": 130
+    },
+    "Shade": {
+      "file": "target/internal/wire/wire.go",
+      "line": 133
+    },
+    "ShadeX": {
+      "file": "target/internal/wire/wire.go",
+      "line": 141
+    },
+    "Serve": {
+      "file": "target/internal/wire/wire.go",
+      "line": 144
     }
   }
 }
@@ -251,6 +291,46 @@ func Count[T ~[]Tick](v T) int { return len(v) }
 // Tick is the element of the slices Count's constraint admits.
 type Tick int
 
+// Dec is the receiver of the rooted unexported method decode.
+type Dec struct{}
+
+func (Dec) decode() Frame2 { return Frame2{N: 3} }
+
+func (Dec) encode() Spool { return Spool{N: 4} }
+
+// Frame2 is the result of the rooted unexported method Dec.decode.
+type Frame2 struct{ N int }
+
+// Spool is the result of the unexported method Dec.encode, which no root names.
+type Spool struct{ N int }
+
+// Amb is rooted by its reference and embeds two structs that both declare X.
+type Amb struct {
+	ambA
+	ambB
+}
+
+type ambA struct{ X AmbA }
+
+type ambB struct{ X AmbB }
+
+// AmbA is the type of the X that ambA would promote to Amb.
+type AmbA struct{ N int }
+
+// AmbB is the type of the X that ambB would promote to Amb.
+type AmbB struct{ N int }
+
+// Shade is rooted by its reference, and its own X hides the X of shadeIn.
+type Shade struct {
+	X int
+	shadeIn
+}
+
+type shadeIn struct{ X ShadeX }
+
+// ShadeX is the type of the X that Shade's own X hides.
+type ShadeX struct{ N int }
+
 // Serve uses every declaration of the package.
 func Serve() int {
 	var e Envelope
@@ -259,7 +339,8 @@ func Serve() int {
 	return e.Body.Page().At + e.spare.Peek().N + Wrapper{}.Next().ID +
 		Sealed{}.Data.V + Sealed{}.Total().V + Sealed{}.secret.V +
 		decode().N + encode().N + Read([]Unit{1}) + Count([]Tick{1}) +
-		len(Bag[[]Grain]{}.Items)
+		len(Bag[[]Grain]{}.Items) + Dec{}.decode().N + Dec{}.encode().N +
+		Amb{}.ambA.X.N + Amb{}.ambB.X.N + Shade{}.X + Shade{}.shadeIn.X.N
 }
 -- target/main.go --
 // Command app serves nothing yet.
