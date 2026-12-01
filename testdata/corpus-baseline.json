@@ -607,6 +607,7 @@
     "ts-generated-fact-evidence",
     "two-roots-share-a-member",
     "type-argument-reaches-its-constraint",
+    "type-assertion-to-a-local-interface-of-a-type-parameter",
     "type-assertion-to-a-type-parameter",
     "type-assertion-to-an-interface-of-a-type-parameter",
     "type-error-in-one-derived-configuration",

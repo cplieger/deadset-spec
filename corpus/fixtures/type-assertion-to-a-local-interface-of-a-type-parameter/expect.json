@@ -1,0 +1,25 @@
+{
+  "name": "type-assertion-to-a-local-interface-of-a-type-parameter",
+  "description": "A type assertion whose asserted type is an interface a generic function declares inside its body, with a method set that mentions the function's type parameter, asserts in each instantiation that interface with the instantiation's type argument in place of the parameter, which no instantiation restates as a type of its own, so the analysis keeps every method of a type the program converts to the operand's interface, and a method of a type the program never converts to an interface is reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "holder.Range",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}

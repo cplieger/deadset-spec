@@ -1,0 +1,54 @@
+The Go rendering: a generic helper asserts an interface it declares itself, whose
+method set mentions its type parameter, on an interface value, and the value's type
+implements that interface for the helper's type argument.
+
+-- fixture.json --
+{
+  "symbols": {
+    "holder.Range": { "file": "target/main.go", "line": 8 },
+    "counter.Reset": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target reads a value through a generic assertion helper.
+package main
+
+// holder is the type the program converts to any.
+type holder struct{ n int }
+
+// Range is called only through the interface the helper declares.
+func (h holder) Range() int { return h.n }
+
+// Hold completes the helper's interface for its type argument int.
+func (holder) Hold(int) {}
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+// rangeOf asserts an interface built from T on x.
+func rangeOf[T any](x any) int {
+	type withT interface {
+		Range() int
+		Hold(T)
+	}
+	if v, ok := x.(withT); ok {
+		return v.Range()
+	}
+	return 0
+}
+
+func main() {
+	var x any = holder{n: 3}
+	println(rangeOf[int](x))
+	println(counter{n: 1}.count())
+}
