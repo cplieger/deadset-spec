@@ -1,0 +1,31 @@
+{
+  "name": "type-assertion-to-a-type-parameter-in-a-test-file",
+  "description": "A type assertion to a type parameter that only a test file writes fires the rule as production evidence: every method of every type the program declares is retained at its own declaration, so none is reported, as kept only by tests or otherwise. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Run",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "item.Spare",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    }
+  ]
+}

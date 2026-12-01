@@ -1,0 +1,47 @@
+The Go rendering: encoding/json/v2's MarshalFunc, instantiated with an interface, asserts its type
+parameter in its own body through reflect.TypeAssert.
+
+-- fixture.json --
+{
+  "symbols": {
+    "label.Show": { "file": "target/main.go", "line": 13 },
+    "counter.Reset": { "file": "target/main.go", "line": 25 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target marshals a document whose field it formats through an interface.
+package main
+
+import "encoding/json/v2"
+
+// shower is the interface MarshalFunc is instantiated with.
+type shower interface{ Show() string }
+
+// label is the field type the marshaler formats.
+type label struct{ s string }
+
+// Show is called only through MarshalFunc's assertion.
+func (l label) Show() string { return "<" + l.s + ">" }
+
+// doc is the document the program marshals.
+type doc struct{ L label }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	m := json.MarshalFunc(func(s shower) ([]byte, error) { return []byte(`"` + s.Show() + `"`), nil })
+	b, err := json.Marshal(doc{L: label{s: "x"}}, json.WithMarshalers(m))
+	println(string(b), err == nil)
+	println(counter{n: 1}.count())
+}

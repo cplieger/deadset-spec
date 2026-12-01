@@ -1,0 +1,50 @@
+The Go rendering: a generic helper hands errors.As a pointer to its type parameter through an
+empty interface.
+
+-- fixture.json --
+{
+  "symbols": {
+    "failure.Resume": { "file": "target/main.go", "line": 13 },
+    "counter.Reset": { "file": "target/main.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target resumes an error through a generic helper.
+package main
+
+import "errors"
+
+// failure is the error the program wraps.
+type failure struct{}
+
+// Error makes failure an error.
+func (failure) Error() string { return "failure" }
+
+// Resume is called only through the target errors.As fills.
+func (failure) Resume() { println("resume") }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func as[T any](err error) (t T, ok bool) {
+	ok = errors.As(err, any(&t))
+	return t, ok
+}
+
+func main() {
+	var err error = failure{}
+	if r, ok := as[interface{ Resume() }](err); ok {
+		r.Resume()
+	}
+	println(counter{n: 1}.count())
+}

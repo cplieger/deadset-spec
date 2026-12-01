@@ -1,0 +1,24 @@
+{
+  "name": "type-switch-on-an-operand-of-a-type-parameter-interface",
+  "description": "A type switch whose operand's type is an interface built from a type parameter, interface{ Key() V }, with an ordinary interface case. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Read",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    }
+  ]
+}

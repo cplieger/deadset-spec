@@ -1,0 +1,51 @@
+The Go rendering: only a test file writes a generic assertion helper; production code boxes a value
+and calls none of its methods.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/main.go", "line": 8 },
+    "item.Spare": { "file": "target/main.go", "line": 11 },
+    "counter.Reset": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target boxes an item.
+package main
+
+// item is the type the program boxes.
+type item struct{ n int }
+
+// Run is called only by a test, through its assertion.
+func (i item) Run() { println(i.n) }
+
+// Spare is never called.
+func (item) Spare() {}
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func box() any { return item{n: 1} }
+
+func main() {
+	println(box() != nil)
+	println(counter{n: 1}.count())
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func as[T any](x any) T { return x.(T) }
+
+func TestRun(t *testing.T) { as[interface{ Run() }](box()).Run() }

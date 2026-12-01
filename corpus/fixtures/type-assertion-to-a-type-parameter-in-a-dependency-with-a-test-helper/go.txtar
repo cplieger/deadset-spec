@@ -1,0 +1,67 @@
+The Go rendering: two modules. Production code runs a method through a dependency's generic
+assertion helper, and a test file of the target writes a generic assertion helper of its own.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/main.go", "line": 10 },
+    "counter.Reset": { "file": "target/main.go", "line": 19 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target runs an item through the dependency's generic helper.
+package main
+
+import "example.com/dep"
+
+// item is the type the program boxes.
+type item struct{ n int }
+
+// Run is called only through the dependency's assertion.
+func (i item) Run() { println(i.n) }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func box() any { return item{n: 1} }
+
+func main() {
+	dep.As[interface{ Run() }](box()).Run()
+	println(counter{n: 1}.count())
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func mine[T any](x any) T { return x.(T) }
+
+func TestBox(t *testing.T) {
+	if mine[any](box()) == nil {
+		t.Fatal("box returned nil")
+	}
+}
+-- dep/dep.go --
+// Package dep asserts.
+package dep
+
+// As asserts T on x.
+func As[T any](x any) T { return x.(T) }
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0
