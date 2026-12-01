@@ -1,11 +1,10 @@
 {
   "name": "panic-printer-type-argument",
-  "description": "In Go a String method that only a test calls is retained by the format-verb-contract class when production code passes a value of a type parameter to the builtin panic and instantiates it with the method's receiver type, or panics with what a generic function converts to an interface, because the runtime calls that method to print a panic nobody recovers. A String method only a test calls, on a type no instantiation or conversion names, is reported under DS1102.",
+  "description": "In Go a String method that only a test calls is retained by the format-verb-contract class when production code passes a value of a type parameter to the builtin panic, because any type in the constraint's type set may be the value the runtime prints with that method. A String method only a test calls, on a type outside the constraint's type set, is reported under DS1102.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
     { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract"] },
-    { "symbol": "mark.String", "report": "none", "retained_by": ["format-verb-contract"] },
     {
       "symbol": "quiet.String",
       "report": "DS1102",

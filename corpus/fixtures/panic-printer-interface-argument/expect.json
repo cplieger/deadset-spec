@@ -1,13 +1,13 @@
 {
   "name": "panic-printer-interface-argument",
-  "description": "In Go where production code passes the builtin panic an interface-typed value whose sources the analysis does not follow, the Error and String methods of every type the program converts to an interface whose method set has each method name the argument's interface declares are retained (Error alone where that interface declares Error) by the format-verb-contract class, because the runtime calls one of them to print a panic nobody recovers, and the fields those methods read are read with them. An Error method only a test calls, on a type the program never converts to an interface, is still reported under DS1102.",
+  "description": "In Go where production code passes the builtin panic an interface-typed value whose sources the analysis does not follow, the Error and String methods of every type the program declares whose method set has each method name the argument's interface declares are retained by the format-verb-contract class (Error alone where that interface declares Error), because the runtime calls one of them to print a panic nobody recovers, and the fields those methods read are read with them. A String method only a test calls, on a type with no Error method, is still reported under DS1102 where the argument is an error.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
-    { "symbol": "wrapped.Error", "report": "none", "retained_by": ["format-verb-contract"] },
+    { "symbol": "wrapped.Error", "report": "none", "retained_by": ["format-verb-contract", "interface-satisfaction"] },
     { "symbol": "wrapped.v", "report": "none" },
     {
-      "symbol": "note.Error",
+      "symbol": "note.String",
       "report": "DS1102",
       "confidence": "certain",
       "reachability_class": "certain"

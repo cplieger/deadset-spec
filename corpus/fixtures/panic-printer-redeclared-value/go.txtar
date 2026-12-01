@@ -1,0 +1,62 @@
+The Go rendering: a command that assigns a value into an existing fmt.Stringer
+variable through a short variable declaration that redeclares it, then panics
+with the variable, beside a type with an Error method only.
+
+-- fixture.json --
+{
+  "symbols": {
+    "code.String": { "file": "target/main.go", "line": 14 },
+    "note.Error": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// code is a status the command stores in a fmt.Stringer and panics with.
+type code int
+
+// String is called only by a test, and by the runtime's panic printer.
+func (c code) String() string { return "code " + strconv.Itoa(int(c)) }
+
+// note has no String method.
+type note int
+
+// Error is called only by a test.
+func (n note) Error() string { return "note " + strconv.Itoa(int(n)) }
+
+func report(n int) {
+	var v fmt.Stringer
+	v, ok := code(n), n > 0
+	if ok {
+		panic(v)
+	}
+	fmt.Println(int(note(n)))
+}
+
+func main() {
+	if len(os.Args) > 1 {
+		report(2)
+	}
+	report(0)
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if code(1).String() != "code 1" || note(1).Error() != "note 1" {
+		t.Fatal("a method does not print its value")
+	}
+}

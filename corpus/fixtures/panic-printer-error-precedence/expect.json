@@ -1,0 +1,27 @@
+{
+  "name": "panic-printer-error-precedence",
+  "description": "In Go where production code panics with a value of an interface that embeds error, only the Error method of a type whose method set has every method the interface declares is retained by the format-verb-contract class, because the runtime prints an error by its Error method and never calls String on it. The String method of that type and both methods of a type that lacks the interface's other method are reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "first.Error", "report": "none", "retained_by": ["format-verb-contract", "interface-satisfaction"] },
+    {
+      "symbol": "first.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "second.Error",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "second.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

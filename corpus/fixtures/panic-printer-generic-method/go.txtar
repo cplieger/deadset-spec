@@ -1,0 +1,54 @@
+The Go rendering: a command that panics with a value of a generic type
+instantiated with string, whose String method returns its type parameter, beside
+a type whose String method nothing reaches but a test.
+
+-- fixture.json --
+{
+  "symbols": {
+    "msg.String": { "file": "target/main.go", "line": 14 },
+    "msg.v": { "file": "target/main.go", "line": 11 },
+    "quiet.String": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// msg carries the text a command panics with.
+type msg[T any] struct{ v T }
+
+// String is called only by a test, and by the runtime's panic printer.
+func (m msg[T]) String() T { return m.v }
+
+// quiet never reaches a panic.
+type quiet int
+
+// String is called only by a test.
+func (q quiet) String() string { return "quiet " + strconv.Itoa(int(q)) }
+
+func main() {
+	if len(os.Args) > 1 {
+		panic(msg[string]{v: "boom"})
+	}
+	fmt.Println(int(quiet(1)))
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if (msg[string]{v: "a"}).String() != "a" || quiet(1).String() != "quiet 1" {
+		t.Fatal("a method does not print its value")
+	}
+}

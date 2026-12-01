@@ -1,0 +1,55 @@
+The Go rendering: a command that panics with a pointer to a value of a type
+parameter whose constraint is ~int, beside a type whose underlying type is
+string.
+
+-- fixture.json --
+{
+  "symbols": {
+    "code.String": { "file": "target/main.go", "line": 14 },
+    "quiet.String": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// code is a status the command can panic with through a pointer.
+type code int
+
+// String is called only by a test, and by the runtime's panic printer.
+func (c code) String() string { return "code " + strconv.Itoa(int(c)) }
+
+// quiet is outside the type set of ~int.
+type quiet string
+
+// String is called only by a test.
+func (q quiet) String() string { return "quiet " + string(q) }
+
+func fail[T ~int](v T) { panic(&v) }
+
+func main() {
+	if len(os.Args) > 1 {
+		fail(code(2))
+	}
+	fmt.Println(string(quiet("a")))
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if code(1).String() != "code 1" || quiet("a").String() != "quiet a" {
+		t.Fatal("a method does not print its value")
+	}
+}

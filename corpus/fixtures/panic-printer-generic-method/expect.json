@@ -1,0 +1,16 @@
+{
+  "name": "panic-printer-generic-method",
+  "description": "In Go a String method of a generic type that returns the type parameter has the form String() string at an instantiation with string, so where production code panics with a value of that instantiation the method is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. A String method only a test calls, on a type that never reaches a panic, is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "msg.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    { "symbol": "msg.v", "report": "none" },
+    {
+      "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}
