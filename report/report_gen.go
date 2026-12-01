@@ -64,6 +64,7 @@ const (
 	NoteKindSchemaFindingsWithheld NoteKind = "schema-findings-withheld"
 	NoteKindSchemaUnparsed         NoteKind = "schema-unparsed"
 	NoteKindUnboundSchema          NoteKind = "unbound-schema"
+	NoteKindUnlistedCommand        NoteKind = "unlisted-command"
 	NoteKindUnmappedEntry          NoteKind = "unmapped-entry"
 	NoteKindUnreadCommand          NoteKind = "unread-command"
 	NoteKindUnreadEntry            NoteKind = "unread-entry"
