@@ -612,6 +612,7 @@
     "underscore-directory-package-consumer",
     "underscore-parameter-declared-unread",
     "unlinked-application-package",
+    "unlisted-command-calling-a-package-from-a-platform-file",
     "unmatched-configured-declaration",
     "unmatched-configured-root",
     "unmatched-lifecycle-declaration",
