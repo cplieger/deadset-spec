@@ -1,13 +1,14 @@
-The Go rendering: an application whose package wire declares nested
-documents and encodes them. The configuration roots ChangesDoc by a pattern and
-UnidentifiedDoc by its reference, and nothing outside package wire names
-either. Their exported fields name RootDoc as a slice element, a pointer target
-and a field, and RowDoc as the type argument of List; RootDoc names CountDoc as
-an element and RowDoc names LabelDoc as a pointer map value. Package api, a
-handler, reads ItemDoc and its field of type FileDoc. Hidden is the type of an
-unexported field alone and Local is named only in its own file. Nothing imports
-anything outside the standard library, so the rendering loads with no network
-access.
+The Go rendering: an application whose package wire declares nested documents
+and encodes them. The configuration roots ChangesDoc by a pattern and
+UnidentifiedDoc by its reference, and nothing outside package wire names either.
+Their exported fields name RootDoc as a slice element, a pointer target and a
+field, and RowDoc as the type argument of List; RootDoc names CountDoc as an
+element and RowDoc names LabelDoc as a pointer map value. Package api, a
+handler, reads ItemDoc and its field of type FileDoc. UnidentifiedDoc's exported
+methods Page and Seek name PageDoc as a result and CursorDoc as a parameter.
+Hidden is the type of an unexported field alone and Local is named only in its
+own file. Nothing imports anything outside the standard library, so the
+rendering loads with no network access.
 
 -- fixture.json --
 {
@@ -63,6 +64,22 @@ access.
     "Encode": {
       "file": "target/internal/wire/wire.go",
       "line": 60
+    },
+    "PageDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 67
+    },
+    "CursorDoc": {
+      "file": "target/internal/wire/wire.go",
+      "line": 70
+    },
+    "Page": {
+      "file": "target/internal/wire/wire.go",
+      "line": 73
+    },
+    "Seek": {
+      "file": "target/internal/wire/wire.go",
+      "line": 76
     }
   }
 }
@@ -131,8 +148,22 @@ func (c ChangesDoc) Size() int { return c.hidden.n }
 
 // Encode answers every document an endpoint answers with.
 func Encode() ([]byte, error) {
-	return json.Marshal([]any{ChangesDoc{hidden: Hidden{n: Local{v: 1}.v}}, UnidentifiedDoc{}, ItemDoc{}})
+	var u UnidentifiedDoc
+	u.Seek(CursorDoc{At: 1})
+	return json.Marshal([]any{ChangesDoc{hidden: Hidden{n: Local{v: 1}.v}}, u, u.Page(), ItemDoc{}})
 }
+
+// PageDoc is the result of an exported method of UnidentifiedDoc alone.
+type PageDoc struct{ Next string }
+
+// CursorDoc is the parameter of an exported method of UnidentifiedDoc alone.
+type CursorDoc struct{ At int }
+
+// Page returns the page after the document.
+func (u UnidentifiedDoc) Page() PageDoc { return PageDoc{Next: u.Root.Title} }
+
+// Seek moves the document to the cursor.
+func (u *UnidentifiedDoc) Seek(c CursorDoc) { u.Root.Counts = make([]CountDoc, c.At) }
 -- target/internal/api/api.go --
 // Package api answers the item endpoint.
 package api

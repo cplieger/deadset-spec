@@ -1,6 +1,6 @@
 {
   "name": "narrowing-through-a-configured-root",
-  "description": "An application, a closed world. A configured root, an entry of roots.patterns that matches a declaration by a pattern or by its reference, names a declaration code outside the analysis uses, so it counts as a reference from outside the package: the rooted type is not reported as a candidate for unexporting though only its own package references it, and neither are the types its exported fields name, as a slice element, a pointer target, a field and a type argument, nor the types their own exported fields name in turn, because that code holds values of them. A type a handler in another package reaches through an exported field of the type it reads is not reported, as without a configured root. A type only an unexported field of a rooted type names, and one only its own file names, are reported.",
+  "description": "An application, a closed world. A configured root, an entry of roots.patterns that matches a declaration by a pattern or by its reference, names a declaration code outside the analysis uses, so it counts as a reference from outside the package: the rooted type is not reported as a candidate for unexporting though only its own package references it, and neither are the types its exported fields name, as a slice element, a pointer target, a field and a type argument, nor the types their own exported fields name in turn, because that code holds values of them, and neither are the rooted type's exported methods nor the types their signatures name, because that code can call them. A type a handler in another package reaches through an exported field of the type it reads is not reported, as without a configured root. A type only an unexported field of a rooted type names, and one only its own file names, are reported.",
   "languages": [
     "go"
   ],
@@ -60,6 +60,22 @@
     },
     {
       "symbol": "Encode",
+      "report": "none"
+    },
+    {
+      "symbol": "Page",
+      "report": "none"
+    },
+    {
+      "symbol": "Seek",
+      "report": "none"
+    },
+    {
+      "symbol": "PageDoc",
+      "report": "none"
+    },
+    {
+      "symbol": "CursorDoc",
       "report": "none"
     },
     {
