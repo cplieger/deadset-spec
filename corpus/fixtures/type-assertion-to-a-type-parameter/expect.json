@@ -1,6 +1,6 @@
 {
   "name": "type-assertion-to-a-type-parameter",
-  "description": "A type assertion x.(T) whose asserted type is a type parameter of the generic function it is written in asserts, in each instantiation, the type argument that instantiation gives it, which the parameter's constraint does not name, so a helper instantiated with an interface reaches a method of a type the program converts to the operand's interface only through that assertion and the method is retained, while a method of a type the program never converts to an interface is reported.",
+  "description": "A type assertion x.(T) whose asserted type is a type parameter. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
   "languages": [
     "go"
   ],
@@ -15,11 +15,10 @@
     },
     {
       "symbol": "counter.Reset",
-      "report": "DS1101",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "method",
-      "liveness_relation": "reference-counting"
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
     }
   ]
 }

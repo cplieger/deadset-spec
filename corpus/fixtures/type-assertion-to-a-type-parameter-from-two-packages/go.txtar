@@ -1,0 +1,68 @@
+The Go rendering: two packages each call one generic helper with an interface literal holding an
+unexported method of their own, which spell alike.
+
+-- fixture.json --
+{
+  "symbols": {
+    "aitem.run": { "file": "target/a/a.go", "line": 8 },
+    "bitem.run": { "file": "target/b/b.go", "line": 8 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/a/a.go --
+// Package a runs its own item through the helper.
+package a
+
+import "example.com/target/shared"
+
+type aitem struct{}
+
+func (aitem) run() { println("a") }
+
+// Use runs an aitem.
+func Use() {
+	if r, ok := shared.As[interface{ run() }](any(aitem{})); ok {
+		r.run()
+	}
+}
+-- target/b/b.go --
+// Package b runs its own item through the helper.
+package b
+
+import "example.com/target/shared"
+
+type bitem struct{}
+
+func (bitem) run() { println("b") }
+
+// Use runs a bitem.
+func Use() {
+	if r, ok := shared.As[interface{ run() }](any(bitem{})); ok {
+		r.run()
+	}
+}
+-- target/main.go --
+// Command target runs both packages.
+package main
+
+import (
+	"example.com/target/a"
+	"example.com/target/b"
+)
+
+func main() {
+	a.Use()
+	b.Use()
+}
+-- target/shared/shared.go --
+// Package shared asserts.
+package shared
+
+// As asserts T on x.
+func As[T any](x any) (T, bool) {
+	t, ok := x.(T)
+	return t, ok
+}

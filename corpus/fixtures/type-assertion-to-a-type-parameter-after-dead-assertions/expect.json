@@ -1,0 +1,102 @@
+{
+  "name": "type-assertion-to-a-type-parameter-after-dead-assertions",
+  "description": "A type assertion to a type parameter in a live function, preceded by more assertions of the same interface in functions nothing calls than any bound on derived sites. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Run",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "dead01",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead02",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead03",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead04",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead05",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead06",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead07",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead08",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead09",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead10",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead11",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead12",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead13",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead14",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead15",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead16",
+      "report": "DS1002",
+      "confidence": "certain"
+    },
+    {
+      "symbol": "dead17",
+      "report": "DS1002",
+      "confidence": "certain"
+    }
+  ]
+}

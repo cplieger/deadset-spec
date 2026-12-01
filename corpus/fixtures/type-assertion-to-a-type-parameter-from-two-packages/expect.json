@@ -1,0 +1,24 @@
+{
+  "name": "type-assertion-to-a-type-parameter-from-two-packages",
+  "description": "A type assertion to a type parameter that two packages instantiate with interface literals declaring an unexported method of their own package, which spell alike and are distinct types. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "aitem.run",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "bitem.run",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+The Go rendering: a generic helper calls errors.AsType with its own type parameter.
+
+-- fixture.json --
+{
+  "symbols": {
+    "paused.Resume": { "file": "target/main.go", "line": 17 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target resumes an error through a generic helper.
+package main
+
+import "errors"
+
+type resumer interface {
+	error
+	Resume()
+}
+
+type paused struct{}
+
+// Error makes paused an error.
+func (paused) Error() string { return "paused" }
+
+// Resume is called only through the generic helper's result.
+func (paused) Resume() { println("resume") }
+
+func find[V error](err error) (V, bool) { return errors.AsType[V](err) }
+
+func main() {
+	var err error = paused{}
+	if r, ok := find[resumer](err); ok {
+		r.Resume()
+	}
+}

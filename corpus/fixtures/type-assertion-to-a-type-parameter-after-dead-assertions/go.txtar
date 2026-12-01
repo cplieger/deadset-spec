@@ -1,0 +1,78 @@
+The Go rendering: seventeen functions nothing calls assert an interface before a live generic
+helper asserts its type parameter, instantiated with that interface.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/main.go", "line": 9 },
+    "dead01": { "file": "target/main.go", "line": 11 },
+    "dead02": { "file": "target/main.go", "line": 13 },
+    "dead03": { "file": "target/main.go", "line": 15 },
+    "dead04": { "file": "target/main.go", "line": 17 },
+    "dead05": { "file": "target/main.go", "line": 19 },
+    "dead06": { "file": "target/main.go", "line": 21 },
+    "dead07": { "file": "target/main.go", "line": 23 },
+    "dead08": { "file": "target/main.go", "line": 25 },
+    "dead09": { "file": "target/main.go", "line": 27 },
+    "dead10": { "file": "target/main.go", "line": 29 },
+    "dead11": { "file": "target/main.go", "line": 31 },
+    "dead12": { "file": "target/main.go", "line": 33 },
+    "dead13": { "file": "target/main.go", "line": 35 },
+    "dead14": { "file": "target/main.go", "line": 37 },
+    "dead15": { "file": "target/main.go", "line": 39 },
+    "dead16": { "file": "target/main.go", "line": 41 },
+    "dead17": { "file": "target/main.go", "line": 43 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target runs an item through a generic helper that many dead functions precede.
+package main
+
+type ranged interface{ Run() }
+
+type item struct{}
+
+// Run is called only through the generic helper.
+func (item) Run() { println("run") }
+
+func dead01(x any) ranged { return x.(ranged) }
+
+func dead02(x any) ranged { return x.(ranged) }
+
+func dead03(x any) ranged { return x.(ranged) }
+
+func dead04(x any) ranged { return x.(ranged) }
+
+func dead05(x any) ranged { return x.(ranged) }
+
+func dead06(x any) ranged { return x.(ranged) }
+
+func dead07(x any) ranged { return x.(ranged) }
+
+func dead08(x any) ranged { return x.(ranged) }
+
+func dead09(x any) ranged { return x.(ranged) }
+
+func dead10(x any) ranged { return x.(ranged) }
+
+func dead11(x any) ranged { return x.(ranged) }
+
+func dead12(x any) ranged { return x.(ranged) }
+
+func dead13(x any) ranged { return x.(ranged) }
+
+func dead14(x any) ranged { return x.(ranged) }
+
+func dead15(x any) ranged { return x.(ranged) }
+
+func dead16(x any) ranged { return x.(ranged) }
+
+func dead17(x any) ranged { return x.(ranged) }
+
+func as[T any](x any) T { return x.(T) }
+
+func main() { as[ranged](item{}).Run() }

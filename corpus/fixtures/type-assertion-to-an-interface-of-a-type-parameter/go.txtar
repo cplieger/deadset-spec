@@ -1,4 +1,5 @@
-The Go rendering: a generic helper asserts a generic interface instantiated with its type parameter on an interface value, and the value's type implements that interface for the helper's type argument.
+The Go rendering: a generic helper asserts a generic interface instantiated with its type
+parameter on an interface value.
 
 -- fixture.json --
 {

@@ -1,0 +1,42 @@
+The Go rendering: a library's exported type embeds a private type whose generic method asserts
+its type parameter; the library instantiates it once itself.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Other": { "file": "target/lib.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/lib.go --
+// Package target hands out a value and a service that asserts on it.
+package target
+
+type impl struct{}
+
+// As asserts T on x.
+func (impl) As[T any](x any) T {
+	t, _ := x.(T)
+	return t
+}
+
+// Service promotes As.
+type Service struct{ impl }
+
+type freer interface{ Free() int }
+
+type item struct{ n int }
+
+func (i item) Free() int { return i.n }
+
+// Other is called only by a program outside the library.
+func (i item) Other() int { return i.n }
+
+// Value is an item.
+func Value() any { return item{n: 1} }
+
+// Free reads Value through the service.
+func Free() int { return Service{}.As[freer](Value()).Free() }

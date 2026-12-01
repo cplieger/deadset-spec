@@ -1,12 +1,12 @@
-The Go rendering: a generic helper asserts an interface it declares itself, whose
-method set mentions its type parameter, on an interface value, and the value's type
-implements that interface for the helper's type argument.
+The Go rendering: a generic helper asserts an interface it declares inside its body, whose
+method set mentions its type parameter; the value's type also declares a generic method.
 
 -- fixture.json --
 {
   "symbols": {
     "holder.Range": { "file": "target/main.go", "line": 8 },
-    "counter.Reset": { "file": "target/main.go", "line": 20 }
+    "holder.Extra": { "file": "target/main.go", "line": 14 },
+    "counter.Reset": { "file": "target/main.go", "line": 23 }
   }
 }
 -- target/go.mod --
@@ -25,6 +25,9 @@ func (h holder) Range() int { return h.n }
 
 // Hold completes the helper's interface for its type argument int.
 func (holder) Hold(int) {}
+
+// Extra is a generic method nothing calls.
+func (holder) Extra[U any](u U) U { return u }
 
 // counter is a type the program never converts to an interface.
 type counter struct{ n int }

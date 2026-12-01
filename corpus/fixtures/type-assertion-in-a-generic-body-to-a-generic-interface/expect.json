@@ -1,0 +1,17 @@
+{
+  "name": "type-assertion-in-a-generic-body-to-a-generic-interface",
+  "description": "A type assertion inside a generic function whose asserted type, getter[V], and whose boxed value's type, cell[V], are both built from the function's type parameter. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "cell.Get",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "errors-as-target-of-an-alias-of-a-type-parameter-pointer",
+  "description": "A call errors.As(err, p) whose target p has a type an alias names, out[V] = *V with V a type parameter, asserts V, which each instantiation decides. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "paused.Resume",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "type-assertion-with-no-type-parameter-keeps-unasserted-methods-reported",
+  "description": "Type assertions and type switch cases whose asserted types and operands mention no type parameter retain only the methods by which a type whose value reaches the operand implements the asserted interface: a method no asserted interface declares, and a method of a type the program never converts to an interface, are reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "seq.Range",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "seq.Get",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "seq.Spare",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}

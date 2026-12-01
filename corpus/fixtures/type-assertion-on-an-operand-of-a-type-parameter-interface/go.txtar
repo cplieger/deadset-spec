@@ -1,0 +1,32 @@
+The Go rendering: a generic function asserts an interface on an operand whose interface type is
+built from its type parameter.
+
+-- fixture.json --
+{
+  "symbols": {
+    "pair.Read": { "file": "target/main.go", "line": 11 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target reads a value through two generic interfaces.
+package main
+
+// pair is the type the program passes in.
+type pair struct{ n int }
+
+// Key completes the operand's interface.
+func (p pair) Key() int { return p.n }
+
+// Read is called only through the asserted interface.
+func (p pair) Read() int { return p.n }
+
+// use asserts interface{ Read() V } on an interface{ Key() V } value.
+func use[V any](x interface{ Key() V }) V {
+	return x.(interface{ Read() V }).Read()
+}
+
+func main() { println(use[int](pair{n: 3})) }

@@ -1,0 +1,60 @@
+The Go rendering: a type assertion, a type switch case, a generic interface instantiated with a
+concrete type, and an interface a non-generic function declares, none naming a type parameter.
+
+-- fixture.json --
+{
+  "symbols": {
+    "seq.Range": { "file": "target/main.go", "line": 12 },
+    "seq.Get": { "file": "target/main.go", "line": 15 },
+    "seq.Spare": { "file": "target/main.go", "line": 18 },
+    "counter.Reset": { "file": "target/main.go", "line": 27 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target reads values through assertions that name no type parameter.
+package main
+
+type ranged interface{ Range() int }
+
+type getter[V any] interface{ Get() V }
+
+// seq is the type the program converts to any.
+type seq struct{ n int }
+
+// Range is called through ranged.
+func (s seq) Range() int { return s.n }
+
+// Get is called through getter[int].
+func (s seq) Get() int { return s.n }
+
+// Spare is never called.
+func (s seq) Spare() int { return s.n }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	var x any = seq{n: 3}
+	if r, ok := x.(ranged); ok {
+		println(r.Range())
+	}
+	switch v := x.(type) {
+	case getter[int]:
+		println(v.Get())
+	}
+	type local interface{ Range() int }
+	if l, ok := x.(local); ok {
+		println(l.Range())
+	}
+	println(counter{n: 1}.count())
+}

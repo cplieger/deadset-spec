@@ -1,4 +1,5 @@
-The Go rendering: a generic helper names its type parameter as a case of a type switch on an interface value, and is instantiated with an interface whose method the value's type implements.
+The Go rendering: a generic helper names its type parameter as a case of a type switch on an
+interface value, and is instantiated with an interface whose method the value's type implements.
 
 -- fixture.json --
 {

@@ -1,0 +1,30 @@
+The Go rendering: a generic helper instantiated with any is the only route from the value's
+interface to the empty interface, which a second assertion then narrows.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/main.go", "line": 12 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target runs an item through two assertions.
+package main
+
+type tagged interface{ Tag() }
+
+type item struct{}
+
+// Tag completes tagged.
+func (item) Tag() {}
+
+// Run is called only through the second assertion.
+func (item) Run() { println("run") }
+
+func as[T any](x tagged) T { return x.(T) }
+
+func main() { as[any](item{}).(interface{ Run() }).Run() }

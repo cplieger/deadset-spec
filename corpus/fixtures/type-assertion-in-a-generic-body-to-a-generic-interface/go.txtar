@@ -1,0 +1,33 @@
+The Go rendering: a generic function boxes a value of a generic type instantiated with its own
+type parameter and asserts a generic interface instantiated with the same parameter.
+
+-- fixture.json --
+{
+  "symbols": {
+    "cell.Get": { "file": "target/main.go", "line": 11 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target reads a generic value through a generic interface.
+package main
+
+// getter is the interface the function asserts.
+type getter[V any] interface{ Get() V }
+
+// cell is the generic type the function boxes.
+type cell[V any] struct{ v V }
+
+// Get is called only through the asserted interface.
+func (c cell[V]) Get() V { return c.v }
+
+// use boxes a cell[V] and asserts getter[V] on it.
+func use[V any](v V) V {
+	var x any = cell[V]{v: v}
+	return x.(getter[V]).Get()
+}
+
+func main() { println(use[int](3)) }

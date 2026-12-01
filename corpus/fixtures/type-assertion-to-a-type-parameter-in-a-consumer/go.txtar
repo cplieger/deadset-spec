@@ -1,0 +1,53 @@
+The Go rendering: a target package hands out a value through an interface result, and a loaded
+consumer asserts on it through its own generic helper.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/box/box.go", "line": 8 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/box/box.go --
+// Package box hands out a value through an interface result.
+package box
+
+// item is the type Value boxes.
+type item struct{}
+
+// Run is called only by the consumer, through its assertion.
+func (item) Run() { println("run") }
+
+// Value is an item.
+func Value() any { return item{} }
+-- target/main.go --
+// Command target uses the package the consumer reads.
+package main
+
+import "example.com/target/box"
+
+func main() { println(box.Value() != nil) }
+-- consumer/go.mod --
+module example.com/consumer
+
+go 1.27.0
+
+require example.com/target v0.0.0
+
+replace example.com/target => ../target
+-- consumer/main.go --
+// Command consumer runs what the target hands out.
+package main
+
+import "example.com/target/box"
+
+// as asserts T on x.
+func as[T any](x any) T {
+	t, _ := x.(T)
+	return t
+}
+
+func main() { as[interface{ Run() }](box.Value()).Run() }
