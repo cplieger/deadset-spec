@@ -1,0 +1,58 @@
+The Go rendering: a command that panics with a value of a type whose String
+method has a value receiver and with a pointer to a type whose String method has
+a pointer receiver, each String method called only by a test.
+
+-- fixture.json --
+{
+  "symbols": {
+    "code.String": { "file": "target/main.go", "line": 12 },
+    "label.String": { "file": "target/main.go", "line": 19 },
+    "label.name": { "file": "target/main.go", "line": 16 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with a code or a label, by its argument count.
+package main
+
+import (
+	"os"
+	"strconv"
+)
+
+// code is a status the command can panic with.
+type code int
+
+func (c code) String() string { return "code " + strconv.Itoa(int(c)) }
+
+// label is a name the command can panic with.
+type label struct {
+	name string
+}
+
+func (l *label) String() string { return l.name }
+
+func main() {
+	switch len(os.Args) {
+	case 2:
+		panic(code(2))
+	case 3:
+		panic(&label{name: os.Args[2]})
+	}
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestStrings(t *testing.T) {
+	if code(1).String() != "code 1" {
+		t.Fatal("the code does not print its number")
+	}
+	if (&label{name: "a"}).String() != "a" {
+		t.Fatal("the label does not print its name")
+	}
+}
