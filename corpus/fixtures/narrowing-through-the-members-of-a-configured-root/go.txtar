@@ -1,23 +1,27 @@
 The Go rendering: an application whose package wire no package of the
 application imports, so only the configured roots keep it. The configuration
 roots Envelope, Wrapper, Sealed, Holder, Serve, decode, Read, Bag, Dec.decode,
-Amb and Shade by their references. Envelope's exported field names Body, whose exported method Page
+Tree, Wrapped, Reading, Open, Plain, Hooks.decode and Codec.unpack by their
+references. Envelope's exported field names Body, whose exported method Page
 returns Cursor; Wrapper embeds Frame, whose method Next is promoted and returns
 Token; Sealed embeds the unexported struct inner, which promotes its exported
-field Data of type Payload and its method Total returning Sum. Holder's
-exported field is of the generic alias Slot instantiated with Item. decode is
-unexported and returns Packet; Read is generic, constrained to slices of Unit,
-and so is Bag, constrained to slices of Grain.
-Dec's unexported method decode is rooted by its reference and returns Frame2.
-Amb embeds two unexported structs that both declare a field X, so Amb.X
-selects nothing, and Shade's own field X hides the X of its embedded shadeIn.
-The controls: Spare and its method Peek returning Glance are named by an
-unexported field of Envelope only, Secret by an unexported field of Sealed,
-Cached by an unexported field of Holder, Blob by an unrooted unexported
-function, Spool by an unrooted unexported method, AmbA and AmbB by the
-ambiguous X, ShadeX by the hidden X, and Count, constrained to slices of Tick, is rooted by nothing.
-Nothing imports anything outside the standard library, so the rendering loads
-with no network access.
+field Data of type Payload and its method Total returning Sum. Holder's exported
+field is of the generic alias Slot instantiated with Item. decode is unexported
+and returns Packet; Read is generic, constrained to slices of Unit, and so is
+Bag, constrained to slices of Grain. Dec's unexported method decode is rooted by
+its reference and returns Frame2. Tree holds itself through a struct with no
+name and names Leaf. Wrapped embeds cell[Content], whose method Get is promoted
+returning Content; Reading embeds the unexported interface reader, whose method
+Read returns Chunk. Open returns a struct with no name embedding opened, whose
+method Step returns Mark. Plain's method Show, declared through the alias
+PlainAlias, returns Shown. The rooted field Hooks.decode takes Frame3 and the
+rooted interface method Codec.unpack returns Frame4. Bag is a generic alias. The
+controls: Spare and its method Peek returning Glance are named by an unexported
+field of Envelope only, Secret by an unexported field of Sealed, Cached by an
+unexported field of Holder, Blob by an unrooted unexported function, Spool by an
+unrooted unexported method, Spill by an unrooted unexported field, and Count,
+constrained to slices of Tick, is rooted by nothing. Nothing imports anything
+outside the standard library, so the rendering loads with no network access.
 
 -- fixture.json --
 {
@@ -158,29 +162,85 @@ with no network access.
       "file": "target/internal/wire/wire.go",
       "line": 114
     },
-    "Amb": {
+    "Tree": {
       "file": "target/internal/wire/wire.go",
       "line": 117
     },
-    "AmbA": {
+    "Leaf": {
       "file": "target/internal/wire/wire.go",
-      "line": 127
+      "line": 123
     },
-    "AmbB": {
+    "Wrapped": {
       "file": "target/internal/wire/wire.go",
-      "line": 130
+      "line": 126
     },
-    "Shade": {
+    "Get": {
       "file": "target/internal/wire/wire.go",
-      "line": 133
+      "line": 131
     },
-    "ShadeX": {
+    "Content": {
       "file": "target/internal/wire/wire.go",
-      "line": 141
+      "line": 134
+    },
+    "Reading": {
+      "file": "target/internal/wire/wire.go",
+      "line": 137
+    },
+    "Chunk": {
+      "file": "target/internal/wire/wire.go",
+      "line": 142
+    },
+    "Open": {
+      "file": "target/internal/wire/wire.go",
+      "line": 145
+    },
+    "Step": {
+      "file": "target/internal/wire/wire.go",
+      "line": 150
+    },
+    "Mark": {
+      "file": "target/internal/wire/wire.go",
+      "line": 153
+    },
+    "Plain": {
+      "file": "target/internal/wire/wire.go",
+      "line": 156
+    },
+    "PlainAlias": {
+      "file": "target/internal/wire/wire.go",
+      "line": 159
+    },
+    "Show": {
+      "file": "target/internal/wire/wire.go",
+      "line": 162
+    },
+    "Shown": {
+      "file": "target/internal/wire/wire.go",
+      "line": 165
+    },
+    "Hooks": {
+      "file": "target/internal/wire/wire.go",
+      "line": 168
+    },
+    "Frame3": {
+      "file": "target/internal/wire/wire.go",
+      "line": 174
+    },
+    "Spill": {
+      "file": "target/internal/wire/wire.go",
+      "line": 177
+    },
+    "Codec": {
+      "file": "target/internal/wire/wire.go",
+      "line": 180
+    },
+    "Frame4": {
+      "file": "target/internal/wire/wire.go",
+      "line": 185
     },
     "Serve": {
       "file": "target/internal/wire/wire.go",
-      "line": 144
+      "line": 188
     }
   }
 }
@@ -279,8 +339,8 @@ func Read[T ~[]Unit](v T) int { return len(v) }
 // Unit is the element of the slices Read's constraint admits.
 type Unit int
 
-// Bag is rooted by its reference.
-type Bag[T ~[]Grain] struct{ Items T }
+// Bag is a generic alias rooted by its reference.
+type Bag[T ~[]Grain] = struct{ Items T }
 
 // Grain is the element of the slices Bag's constraint admits.
 type Grain int
@@ -304,32 +364,76 @@ type Frame2 struct{ N int }
 // Spool is the result of the unexported method Dec.encode, which no root names.
 type Spool struct{ N int }
 
-// Amb is rooted by its reference and embeds two structs that both declare X.
-type Amb struct {
-	ambA
-	ambB
+// Tree is rooted by its reference and holds itself through a struct with no name.
+type Tree struct {
+	Child struct{ *Tree }
+	Leaf  Leaf
 }
 
-type ambA struct{ X AmbA }
+// Leaf is the type of Tree.Leaf.
+type Leaf struct{ N int }
 
-type ambB struct{ X AmbB }
+// Wrapped is rooted by its reference and embeds an instance of cell.
+type Wrapped struct{ cell[Content] }
 
-// AmbA is the type of the X that ambA would promote to Amb.
-type AmbA struct{ N int }
+type cell[T any] struct{ v T }
 
-// AmbB is the type of the X that ambB would promote to Amb.
-type AmbB struct{ N int }
+// Get is promoted to Wrapped, where it returns Content.
+func (c cell[T]) Get() T { return c.v }
 
-// Shade is rooted by its reference, and its own X hides the X of shadeIn.
-type Shade struct {
-	X int
-	shadeIn
+// Content is the type argument of the cell Wrapped embeds.
+type Content struct{ N int }
+
+// Reading is rooted by its reference and embeds an unexported interface.
+type Reading struct{ reader }
+
+type reader interface{ Read() Chunk }
+
+// Chunk is the result of the method reader promotes to Reading.
+type Chunk struct{ N int }
+
+// Open is rooted by its reference and returns a struct with no name.
+func Open() struct{ opened } { return struct{ opened }{} }
+
+type opened struct{}
+
+// Step is promoted to the struct Open returns.
+func (opened) Step() Mark { return Mark{} }
+
+// Mark is the result of opened.Step.
+type Mark struct{ N int }
+
+// Plain is rooted by its reference.
+type Plain int
+
+// PlainAlias is an alias of Plain.
+type PlainAlias = Plain
+
+// Show is declared through the alias of Plain.
+func (PlainAlias) Show() Shown { return Shown{} }
+
+// Shown is the result of Plain.Show.
+type Shown struct{ N int }
+
+// Hooks holds a callback field the configuration roots by its reference.
+type Hooks struct {
+	decode func(Frame3)
+	encode func(Spill)
 }
 
-type shadeIn struct{ X ShadeX }
+// Frame3 is the parameter of the rooted field Hooks.decode.
+type Frame3 int
 
-// ShadeX is the type of the X that Shade's own X hides.
-type ShadeX struct{ N int }
+// Spill is the parameter of the field Hooks.encode, which no root names.
+type Spill int
+
+// Codec declares a method the configuration roots by its reference.
+type Codec interface {
+	unpack() Frame4
+}
+
+// Frame4 is the result of the rooted method Codec.unpack.
+type Frame4 struct{ N int }
 
 // Serve uses every declaration of the package.
 func Serve() int {
@@ -340,7 +444,19 @@ func Serve() int {
 		Sealed{}.Data.V + Sealed{}.Total().V + Sealed{}.secret.V +
 		decode().N + encode().N + Read([]Unit{1}) + Count([]Tick{1}) +
 		len(Bag[[]Grain]{}.Items) + Dec{}.decode().N + Dec{}.encode().N +
-		Amb{}.ambA.X.N + Amb{}.ambB.X.N + Shade{}.X + Shade{}.shadeIn.X.N
+		Tree{}.Leaf.N + len([]*Tree{Tree{}.Child.Tree}) + Wrapped{}.Get().N + reading(Reading{}) + Open().Step().N +
+		Plain(0).Show().N + hooks(Hooks{}) + unpack(nil)
+}
+
+func reading(r Reading) int { return r.Read().N }
+
+func hooks(h Hooks) int {
+	h.decode(Frame3(0))
+	h.encode(Spill(0))
+	return 0
+}
+
+func unpack(c Codec) int { return c.unpack().N
 }
 -- target/main.go --
 // Command app serves nothing yet.

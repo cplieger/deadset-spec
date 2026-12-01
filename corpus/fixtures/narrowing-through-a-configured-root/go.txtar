@@ -7,7 +7,7 @@ and RowDoc as the type argument of List; RootDoc names CountDoc as an element
 and RowDoc names LabelDoc as a pointer map value. UnidentifiedDoc's exported
 methods Page and Seek name PageDoc as a result and CursorDoc as a parameter.
 Hidden is the type of an unexported field alone and Local is named only in its
-own file. Package api, a handler, builds the ItemDoc of package doc and reads
+own file. Package api, a handler, builds the ItemDoc of package doc and selects
 its field File without spelling FileDoc. Nothing imports anything outside the
 standard library, so the rendering loads with no network access.
 
@@ -84,7 +84,7 @@ standard library, so the rendering loads with no network access.
     },
     "Item": {
       "file": "target/internal/api/api.go",
-      "line": 11
+      "line": 7
     }
   }
 }
@@ -167,7 +167,7 @@ func (u *UnidentifiedDoc) Seek(c CursorDoc) { u.Root.Counts = make([]CountDoc, c
 package doc
 
 // FileDoc is the type of the exported field ItemDoc.File.
-type FileDoc struct{ Name string }
+type FileDoc struct{}
 
 // ItemDoc is the document package api answers with.
 type ItemDoc struct {
@@ -177,16 +177,12 @@ type ItemDoc struct {
 // Package api answers the item endpoint.
 package api
 
-import (
-	"fmt"
+import "example.com/app/internal/doc"
 
-	"example.com/app/internal/doc"
-)
-
-// Item prints the item document's file name.
+// Item builds the item document and selects its file.
 func Item() {
 	item := doc.ItemDoc{}
-	fmt.Println(item.File.Name)
+	_ = item.File
 }
 -- target/main.go --
 // Command app serves the API.

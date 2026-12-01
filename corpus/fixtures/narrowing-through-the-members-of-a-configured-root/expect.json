@@ -1,6 +1,6 @@
 {
   "name": "narrowing-through-the-members-of-a-configured-root",
-  "description": "An application, a closed world, whose rooted package no package of the application imports. A configured root counts as a reference from outside the package, and the reach passes on through every exported member code holding the root's values can select: an exported method of the type of an exported field, and the type it returns; a method promoted through an embedded field and its result type; a field and a method promoted through an unexported embedded struct, and their types; the type argument of a generic alias an exported field instantiates. An exact root on an unexported function or method reaches the types its signature names, and the method's receiver, and a root on a generic function or type reaches the types its type parameters' constraints name. None of those is reported as a candidate for unexporting. A type only an unexported field names, with its method and the method's result, a type only an unexported field's type argument names, the result of an unexported function or method no root names, the types of a field name two embedded structs promote at one depth and of a promoted field a shallower field hides, which no selector reaches, and an unrooted generic function with the type its constraint names, are reported.",
+  "description": "An application, a closed world, whose rooted package no package of the application imports. A configured root counts as a reference from outside the package, and the reach passes on through every exported member code holding the root's values can select: an exported method of the type of an exported field, and the type it returns; a method promoted through an embedded field and its result type; a field and a method promoted through an unexported embedded struct, and their types; the type argument of a generic alias an exported field instantiates. An exact root on an unexported function or method reaches the types its signature names, and the method's receiver, and a root on a generic function or type reaches the types its type parameters' constraints name. The walk from a root reaches each type once, so a type that holds itself through a struct with no name ends it; it reaches a method an instance's embedding promotes with the signature it has on the outer type, a method an unexported embedded interface promotes, a method promoted to a struct with no name a root returns, a method declared through an alias of the receiver, the type of a rooted unexported field and the signature of a rooted unexported interface method, and the constraints of a generic alias. Code that selects a rooted member holds a value of the type that declares it, so that type is reached too. None of those is reported as a candidate for unexporting. A type only an unexported field names, with its method and the method's result, a type only an unexported field's type argument names, the result of an unexported function or method no root names, the parameter of an unexported field no root names, an alias only the receiver of a method names, and an unrooted generic function with the type its constraint names, are reported.",
   "languages": [
     "go"
   ],
@@ -15,8 +15,13 @@
     "ReadReference": "go://example.com/app/internal/wire#Read",
     "BagReference": "go://example.com/app/internal/wire#Bag",
     "DecDecodeReference": "go://example.com/app/internal/wire#Dec.decode",
-    "AmbReference": "go://example.com/app/internal/wire#Amb",
-    "ShadeReference": "go://example.com/app/internal/wire#Shade"
+    "TreeReference": "go://example.com/app/internal/wire#Tree",
+    "WrappedReference": "go://example.com/app/internal/wire#Wrapped",
+    "ReadingReference": "go://example.com/app/internal/wire#Reading",
+    "OpenReference": "go://example.com/app/internal/wire#Open",
+    "PlainReference": "go://example.com/app/internal/wire#Plain",
+    "HooksDecodeReference": "go://example.com/app/internal/wire#Hooks.decode",
+    "CodecUnpackReference": "go://example.com/app/internal/wire#Codec.unpack"
   },
   "expect": [
     {
@@ -56,11 +61,31 @@
       "report": "none"
     },
     {
-      "symbol": "AmbReference",
+      "symbol": "TreeReference",
       "report": "none"
     },
     {
-      "symbol": "ShadeReference",
+      "symbol": "WrappedReference",
+      "report": "none"
+    },
+    {
+      "symbol": "ReadingReference",
+      "report": "none"
+    },
+    {
+      "symbol": "OpenReference",
+      "report": "none"
+    },
+    {
+      "symbol": "PlainReference",
+      "report": "none"
+    },
+    {
+      "symbol": "HooksDecodeReference",
+      "report": "none"
+    },
+    {
+      "symbol": "CodecUnpackReference",
       "report": "none"
     },
     {
@@ -164,11 +189,71 @@
       "report": "none"
     },
     {
-      "symbol": "Amb",
+      "symbol": "Tree",
       "report": "none"
     },
     {
-      "symbol": "Shade",
+      "symbol": "Leaf",
+      "report": "none"
+    },
+    {
+      "symbol": "Wrapped",
+      "report": "none"
+    },
+    {
+      "symbol": "Get",
+      "report": "none"
+    },
+    {
+      "symbol": "Content",
+      "report": "none"
+    },
+    {
+      "symbol": "Reading",
+      "report": "none"
+    },
+    {
+      "symbol": "Chunk",
+      "report": "none"
+    },
+    {
+      "symbol": "Open",
+      "report": "none"
+    },
+    {
+      "symbol": "Step",
+      "report": "none"
+    },
+    {
+      "symbol": "Mark",
+      "report": "none"
+    },
+    {
+      "symbol": "Plain",
+      "report": "none"
+    },
+    {
+      "symbol": "Show",
+      "report": "none"
+    },
+    {
+      "symbol": "Shown",
+      "report": "none"
+    },
+    {
+      "symbol": "Frame3",
+      "report": "none"
+    },
+    {
+      "symbol": "Frame4",
+      "report": "none"
+    },
+    {
+      "symbol": "Hooks",
+      "report": "none"
+    },
+    {
+      "symbol": "Codec",
       "report": "none"
     },
     {
@@ -266,7 +351,7 @@
       }
     },
     {
-      "symbol": "AmbA",
+      "symbol": "Spill",
       "report": "DS1501",
       "confidence": "certain",
       "reachability_class": "certain",
@@ -276,17 +361,7 @@
       }
     },
     {
-      "symbol": "AmbB",
-      "report": "DS1501",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "type",
-      "details": {
-        "narrower_visibility": "file"
-      }
-    },
-    {
-      "symbol": "ShadeX",
+      "symbol": "PlainAlias",
       "report": "DS1501",
       "confidence": "certain",
       "reachability_class": "certain",
