@@ -1,0 +1,25 @@
+{
+  "name": "type-switch-case-of-a-type-parameter",
+  "description": "A type switch case naming a type parameter of the generic function the switch is written in asserts, in each instantiation, the type argument that instantiation gives it, which the parameter's constraint does not name, so a helper instantiated with an interface reaches a method of a type the program converts to the switched interface only through that case and the method is retained, while a method of a type the program never converts to an interface is reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "seq.Range",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}
