@@ -372,6 +372,7 @@
     "panic-printer-error-method",
     "panic-printer-interface-argument",
     "panic-printer-string-method",
+    "panic-printer-type-argument",
     "parameter-property-injected",
     "parameter-property-suppression",
     "parameter-property-unread",
