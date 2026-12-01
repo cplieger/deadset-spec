@@ -1,0 +1,224 @@
+{
+  "name": "narrowing-through-the-members-of-a-configured-root",
+  "description": "An application, a closed world, whose rooted package no package of the application imports. A configured root counts as a reference from outside the package, and the reach passes on through every exported member code holding the root's values can select: an exported method of the type of an exported field, and the type it returns; a method promoted through an embedded field and its result type; a field and a method promoted through an unexported embedded struct, and their types; the type argument of a generic alias an exported field instantiates. An exact root on an unexported function reaches the types its signature names, and a root on a generic function or type reaches the types its type parameters' constraints name. None of those is reported as a candidate for unexporting. A type only an unexported field names, with its method and the method's result, a type only an unexported field's type argument names, the result of an unexported function no root names, and an unrooted generic function with the type its constraint names, are reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "configured_roots": {
+    "EnvelopeReference": "go://example.com/app/internal/wire#Envelope",
+    "WrapperReference": "go://example.com/app/internal/wire#Wrapper",
+    "SealedReference": "go://example.com/app/internal/wire#Sealed",
+    "HolderReference": "go://example.com/app/internal/wire#Holder",
+    "ServeReference": "go://example.com/app/internal/wire#Serve",
+    "decodeReference": "go://example.com/app/internal/wire#decode",
+    "ReadReference": "go://example.com/app/internal/wire#Read",
+    "BagReference": "go://example.com/app/internal/wire#Bag"
+  },
+  "expect": [
+    {
+      "symbol": "EnvelopeReference",
+      "report": "none"
+    },
+    {
+      "symbol": "WrapperReference",
+      "report": "none"
+    },
+    {
+      "symbol": "SealedReference",
+      "report": "none"
+    },
+    {
+      "symbol": "HolderReference",
+      "report": "none"
+    },
+    {
+      "symbol": "ServeReference",
+      "report": "none"
+    },
+    {
+      "symbol": "decodeReference",
+      "report": "none"
+    },
+    {
+      "symbol": "ReadReference",
+      "report": "none"
+    },
+    {
+      "symbol": "BagReference",
+      "report": "none"
+    },
+    {
+      "symbol": "Envelope",
+      "report": "none"
+    },
+    {
+      "symbol": "Body",
+      "report": "none"
+    },
+    {
+      "symbol": "Page",
+      "report": "none"
+    },
+    {
+      "symbol": "Cursor",
+      "report": "none"
+    },
+    {
+      "symbol": "Wrapper",
+      "report": "none"
+    },
+    {
+      "symbol": "Frame",
+      "report": "none"
+    },
+    {
+      "symbol": "Next",
+      "report": "none"
+    },
+    {
+      "symbol": "Token",
+      "report": "none"
+    },
+    {
+      "symbol": "Sealed",
+      "report": "none"
+    },
+    {
+      "symbol": "inner.Total",
+      "report": "none"
+    },
+    {
+      "symbol": "Payload",
+      "report": "none"
+    },
+    {
+      "symbol": "Sum",
+      "report": "none"
+    },
+    {
+      "symbol": "Slot",
+      "report": "none"
+    },
+    {
+      "symbol": "Holder",
+      "report": "none"
+    },
+    {
+      "symbol": "Item",
+      "report": "none"
+    },
+    {
+      "symbol": "decode",
+      "report": "none"
+    },
+    {
+      "symbol": "Packet",
+      "report": "none"
+    },
+    {
+      "symbol": "encode",
+      "report": "none"
+    },
+    {
+      "symbol": "Read",
+      "report": "none"
+    },
+    {
+      "symbol": "Unit",
+      "report": "none"
+    },
+    {
+      "symbol": "Bag",
+      "report": "none"
+    },
+    {
+      "symbol": "Grain",
+      "report": "none"
+    },
+    {
+      "symbol": "Serve",
+      "report": "none"
+    },
+    {
+      "symbol": "Spare",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Peek",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Glance",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Secret",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Cached",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Blob",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Count",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Tick",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    }
+  ]
+}

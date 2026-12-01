@@ -1,0 +1,82 @@
+The Go rendering: a library module whose published package api declares
+Response, which the configuration roots by its reference, and Other, which no
+root names. Each has an exported field whose type is declared in the second
+published package model. The consumer module calls api.Open alone. Nothing
+imports anything outside the standard library, so the rendering loads with no
+network access.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Response": {
+      "file": "target/api/api.go",
+      "line": 7
+    },
+    "Other": {
+      "file": "target/api/api.go",
+      "line": 12
+    },
+    "Open": {
+      "file": "target/api/api.go",
+      "line": 17
+    },
+    "Payload": {
+      "file": "target/model/model.go",
+      "line": 5
+    },
+    "Extra": {
+      "file": "target/model/model.go",
+      "line": 8
+    }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/api/api.go --
+// Package api is the target's published package.
+package api
+
+import "example.com/target/model"
+
+// Response is rooted by its reference.
+type Response struct {
+	Data model.Payload
+}
+
+// Other is rooted by nothing.
+type Other struct {
+	Data model.Extra
+}
+
+// Open is called by the consumer.
+func Open() int { return Response{}.Data.V + Other{}.Data.V }
+-- target/model/model.go --
+// Package model is a second published package of the target.
+package model
+
+// Payload is the type of Response.Data.
+type Payload struct{ V int }
+
+// Extra is the type of Other.Data.
+type Extra struct{ V int }
+-- consumer/go.mod --
+module example.com/consumer
+
+go 1.27.0
+
+require example.com/target v0.0.0
+
+replace example.com/target => ../target
+-- consumer/main.go --
+// Command consumer calls the target's one exported function.
+package main
+
+import "example.com/target/api"
+
+func main() {
+	if api.Open() != 0 {
+		panic("the target answered")
+	}
+}

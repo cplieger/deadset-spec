@@ -1,0 +1,55 @@
+{
+  "name": "narrowing-across-packages-through-a-configured-root",
+  "description": "A library whose consumer set the fixture declares complete, so its published packages are a closed world. A configured root counts as a reference from outside the target module, and the reach passes on to the type of its exported field though another package of the target declares that type, so the type is not reported as a candidate for moving behind an internal boundary. The same field shape on a type no root names, which only its own file references, leaves the field's type a candidate for moving behind an internal boundary, and the type itself a candidate for unexporting.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "library",
+  "consumers": [
+    "consumer"
+  ],
+  "closed_world": [
+    "consumers"
+  ],
+  "configured_roots": {
+    "ResponseReference": "go://example.com/target/api#Response"
+  },
+  "expect": [
+    {
+      "symbol": "ResponseReference",
+      "report": "none"
+    },
+    {
+      "symbol": "Response",
+      "report": "none"
+    },
+    {
+      "symbol": "Payload",
+      "report": "none"
+    },
+    {
+      "symbol": "Open",
+      "report": "none"
+    },
+    {
+      "symbol": "Other",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Extra",
+      "report": "DS1502",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "module"
+      }
+    }
+  ]
+}

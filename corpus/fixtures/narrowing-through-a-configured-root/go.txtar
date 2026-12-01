@@ -1,14 +1,15 @@
 The Go rendering: an application whose package wire declares nested documents
-and encodes them. The configuration roots ChangesDoc by a pattern and
-UnidentifiedDoc by its reference, and nothing outside package wire names either.
-Their exported fields name RootDoc as a slice element, a pointer target and a
-field, and RowDoc as the type argument of List; RootDoc names CountDoc as an
-element and RowDoc names LabelDoc as a pointer map value. Package api, a
-handler, reads ItemDoc and its field of type FileDoc. UnidentifiedDoc's exported
+and encodes them, and which no package of the application imports, so only the
+configured roots keep it. The configuration roots ChangesDoc by a pattern that
+matches the type alone, UnidentifiedDoc and Encode by their references. Their
+exported fields name RootDoc as a slice element, a pointer target and a field,
+and RowDoc as the type argument of List; RootDoc names CountDoc as an element
+and RowDoc names LabelDoc as a pointer map value. UnidentifiedDoc's exported
 methods Page and Seek name PageDoc as a result and CursorDoc as a parameter.
 Hidden is the type of an unexported field alone and Local is named only in its
-own file. Nothing imports anything outside the standard library, so the
-rendering loads with no network access.
+own file. Package api, a handler, builds the ItemDoc of package doc and reads
+its field File without spelling FileDoc. Nothing imports anything outside the
+standard library, so the rendering loads with no network access.
 
 -- fixture.json --
 {
@@ -49,37 +50,41 @@ rendering loads with no network access.
       "file": "target/internal/wire/wire.go",
       "line": 44
     },
-    "FileDoc": {
+    "Size": {
       "file": "target/internal/wire/wire.go",
       "line": 49
     },
-    "ItemDoc": {
+    "Encode": {
       "file": "target/internal/wire/wire.go",
       "line": 52
     },
-    "Size": {
-      "file": "target/internal/wire/wire.go",
-      "line": 57
-    },
-    "Encode": {
+    "PageDoc": {
       "file": "target/internal/wire/wire.go",
       "line": 60
     },
-    "PageDoc": {
-      "file": "target/internal/wire/wire.go",
-      "line": 67
-    },
     "CursorDoc": {
       "file": "target/internal/wire/wire.go",
-      "line": 70
+      "line": 63
     },
     "Page": {
       "file": "target/internal/wire/wire.go",
-      "line": 73
+      "line": 66
     },
     "Seek": {
       "file": "target/internal/wire/wire.go",
-      "line": 76
+      "line": 69
+    },
+    "FileDoc": {
+      "file": "target/internal/doc/doc.go",
+      "line": 5
+    },
+    "ItemDoc": {
+      "file": "target/internal/doc/doc.go",
+      "line": 8
+    },
+    "Item": {
+      "file": "target/internal/api/api.go",
+      "line": 11
     }
   }
 }
@@ -135,14 +140,6 @@ type UnidentifiedDoc struct {
 	Root RootDoc
 }
 
-// FileDoc is the type of the exported field ItemDoc.File.
-type FileDoc struct{ Name string }
-
-// ItemDoc is the document package api answers with.
-type ItemDoc struct {
-	File FileDoc
-}
-
 // Size reads the unexported field.
 func (c ChangesDoc) Size() int { return c.hidden.n }
 
@@ -150,7 +147,8 @@ func (c ChangesDoc) Size() int { return c.hidden.n }
 func Encode() ([]byte, error) {
 	var u UnidentifiedDoc
 	u.Seek(CursorDoc{At: 1})
-	return json.Marshal([]any{ChangesDoc{hidden: Hidden{n: Local{v: 1}.v}}, u, u.Page(), ItemDoc{}})
+	c := ChangesDoc{hidden: Hidden{n: Local{v: 1}.v}}
+	return json.Marshal([]any{c, c.Size(), u, u.Page()})
 }
 
 // PageDoc is the result of an exported method of UnidentifiedDoc alone.
@@ -164,6 +162,17 @@ func (u UnidentifiedDoc) Page() PageDoc { return PageDoc{Next: u.Root.Title} }
 
 // Seek moves the document to the cursor.
 func (u *UnidentifiedDoc) Seek(c CursorDoc) { u.Root.Counts = make([]CountDoc, c.At) }
+-- target/internal/doc/doc.go --
+// Package doc holds the item document.
+package doc
+
+// FileDoc is the type of the exported field ItemDoc.File.
+type FileDoc struct{ Name string }
+
+// ItemDoc is the document package api answers with.
+type ItemDoc struct {
+	File FileDoc
+}
 -- target/internal/api/api.go --
 // Package api answers the item endpoint.
 package api
@@ -171,14 +180,13 @@ package api
 import (
 	"fmt"
 
-	"example.com/app/internal/wire"
+	"example.com/app/internal/doc"
 )
 
-// Item prints the item document and the encoded documents.
+// Item prints the item document's file name.
 func Item() {
-	doc := wire.ItemDoc{File: wire.FileDoc{Name: "a.srt"}}
-	b, err := wire.Encode()
-	fmt.Println(doc.File.Name, len(b), err)
+	item := doc.ItemDoc{}
+	fmt.Println(item.File.Name)
 }
 -- target/main.go --
 // Command app serves the API.
