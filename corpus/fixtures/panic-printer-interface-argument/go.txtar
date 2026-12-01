@@ -1,0 +1,70 @@
+The Go rendering: a command that panics again with an interface-typed value a
+helper returns, so the analysis cannot tell which type the panic carries, beside
+a type with an Error method only a test calls that the program never converts
+to an interface.
+
+-- fixture.json --
+{
+  "symbols": {
+    "wrapped.Error": { "file": "target/main.go", "line": 14 },
+    "wrapped.v": { "file": "target/main.go", "line": 11 },
+    "note.Error": { "file": "target/main.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics again with a wrapped value and prints a note's size.
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+// wrapped holds a value a function panicked with.
+type wrapped struct {
+	v any
+}
+
+func (w wrapped) Error() string { return fmt.Sprint(w.v) }
+
+// note is never converted to an interface.
+type note struct {
+	size int
+}
+
+// Error is called only by a test.
+func (n note) Error() string { return "note " + strconv.Itoa(n.size) }
+
+func wrap(v any) any { return wrapped{v: v} }
+
+func run(fn func()) {
+	defer func() {
+		if v := recover(); v != nil {
+			x := wrap(v)
+			panic(x)
+		}
+	}()
+	fn()
+}
+
+func main() {
+	run(func() {})
+	fmt.Println(note{size: 3}.size)
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMessages(t *testing.T) {
+	if (wrapped{v: "a"}).Error() != "a" {
+		t.Fatal("the wrapped value does not print")
+	}
+	if (note{size: 1}).Error() != "note 1" {
+		t.Fatal("the note does not print")
+	}
+}
