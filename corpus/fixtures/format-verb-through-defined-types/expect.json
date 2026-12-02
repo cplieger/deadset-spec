@@ -1,6 +1,6 @@
 {
   "name": "format-verb-through-defined-types",
-  "description": "A formatting function prints the exported fields of the value it formats at any depth, through the fields of a defined struct type and of a struct type with no name, and calls the Error or String method of each field's type, so those methods are retained. A method no printer calls, of the type of an unexported field, is reported, because the field is printed without a method call.",
+  "description": "A formatting function prints the exported fields of the value it formats at any depth, through the fields of a defined struct type and of a struct type with no name, and calls the Error or String method of each field's type, so those methods are retained. A method no printer calls, of the type of an unexported field, is reported, because the field is printed without a method call. Every String and Error method is retained whatever the walk does, so this control checks only that the walk retains no method of another name.",
   "languages": [
     "go"
   ],

@@ -1,6 +1,6 @@
 {
   "name": "format-verb-operand",
-  "description": "A String method no call site names is retained by the format-verb-contract class when a value of its receiver's type is an operand of a formatting function under a verb that calls it. A method no printer calls, on a type declared the same way whose values are never formatted, is reported.",
+  "description": "A String method no call site names is retained by the format-verb-contract class when a value of its receiver's type is an operand of a formatting function under a verb that calls it. A method no printer calls, on a type declared the same way whose values are never formatted, is reported. Every String and Error method is retained whatever the walk does, so this control checks only that the walk retains no method of another name.",
   "languages": ["go"],
   "target_kind": "library",
   "consumers": ["consumer"],
