@@ -1,0 +1,55 @@
+{
+  "name": "narrowing-through-a-generic-helper-of-a-configured-root",
+  "description": "An application, a closed world, whose rooted package no package of the application imports. A configured root returns an interface value and a reflect.Type that a generic helper produces from a value of its type parameter, so the walk cannot name the concrete type the value carries and reaches every exported declaration of the target: the exported methods of the types the helpers receive are not reported as candidates for unexporting though only their own file calls them. narrowing-through-the-dynamic-values-of-a-configured-root holds the control, a concrete conversion whose unconverted type stays reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "configured_roots": {
+    "OpenReference": "go://example.com/app/internal/wire#Open",
+    "KindReference": "go://example.com/app/internal/wire#Kind",
+    "UseReference": "go://example.com/app/internal/wire#Use"
+  },
+  "expect": [
+    {
+      "symbol": "OpenReference",
+      "report": "none"
+    },
+    {
+      "symbol": "KindReference",
+      "report": "none"
+    },
+    {
+      "symbol": "UseReference",
+      "report": "none"
+    },
+    {
+      "symbol": "Open",
+      "report": "none"
+    },
+    {
+      "symbol": "Kind",
+      "report": "none"
+    },
+    {
+      "symbol": "Use",
+      "report": "none"
+    },
+    {
+      "symbol": "Payload",
+      "report": "none"
+    },
+    {
+      "symbol": "Payload.WireTag",
+      "report": "none"
+    },
+    {
+      "symbol": "Probe",
+      "report": "none"
+    },
+    {
+      "symbol": "Probe.WireTag",
+      "report": "none"
+    }
+  ]
+}

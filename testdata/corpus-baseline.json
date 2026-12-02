@@ -332,6 +332,7 @@
     "narrowing-closed-by-the-language",
     "narrowing-from-configured-roots-on-members",
     "narrowing-through-a-configured-root",
+    "narrowing-through-a-generic-helper-of-a-configured-root",
     "narrowing-through-a-published-declaration",
     "narrowing-through-a-type-that-holds-itself",
     "narrowing-through-an-exported-declaration",
