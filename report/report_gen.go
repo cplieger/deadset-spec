@@ -60,7 +60,6 @@ const (
 	NoteKindComputedLoad           NoteKind = "computed-load"
 	NoteKindGenerationConfigUnread NoteKind = "generation-config-unread"
 	NoteKindModuleNotLoaded        NoteKind = "module-not-loaded"
-	NoteKindNarrowingIncomplete    NoteKind = "narrowing-incomplete"
 	NoteKindPublishedPackage       NoteKind = "published-package"
 	NoteKindSchemaFindingsWithheld NoteKind = "schema-findings-withheld"
 	NoteKindSchemaUnparsed         NoteKind = "schema-unparsed"

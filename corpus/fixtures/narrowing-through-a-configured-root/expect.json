@@ -1,66 +1,29 @@
 {
   "name": "narrowing-through-a-configured-root",
-  "description": "An application, a closed world. A configured root, an entry of roots.patterns that matches a declaration by a pattern or by its reference, names a declaration code outside the analysis uses, so it counts as a reference from outside the package: the rooted type is not reported as a candidate for unexporting though only its own package references it, and neither are the types its exported fields name, as a slice element, a pointer target, a field and a type argument, nor the types their own exported fields name in turn, because that code holds values of them, and neither are the rooted type's exported methods nor the types their signatures name, because that code can call them. The pattern matches the type alone, so its fields and methods are reached through it, and no package of the application imports the rooted package. A type a handler in another package reaches through an exported field of the type it builds, without spelling it, is not reported, as without a configured root. A type only an unexported field of a rooted type names, and one only its own file names, are reported.",
+  "description": "An application, a closed world, whose configuration roots every declaration of one package by a pattern, a package no other package of the application imports. A configured root states that code outside the analysis uses the target in ways the run does not see, so the consumer set is open: the run reports no candidate for unexporting anywhere in the target, neither the rooted documents and the types their fields name nor a type of another package that only its own file names. The ignore entry recording one of those findings is dormant rather than stale, so it is not in effect and the run reports no stale suppression. The other kinds report as they do without a configured root: an unexported function nothing calls is reported.",
   "languages": [
     "go"
   ],
   "target_kind": "application",
   "configured_roots": {
-    "ChangesPattern": "go://example.com/app/internal/wire#ChangesDo?",
-    "UnidentifiedReference": "go://example.com/app/internal/wire#UnidentifiedDoc",
-    "EncodeReference": "go://example.com/app/internal/wire#Encode"
+    "WirePattern": "go://example.com/app/internal/wire#*"
   },
+  "suppressions_in_effect": 0,
   "expect": [
     {
-      "symbol": "ChangesPattern",
+      "symbol": "WirePattern",
       "report": "none"
     },
     {
-      "symbol": "UnidentifiedReference",
+      "symbol": "Doc",
       "report": "none"
     },
     {
-      "symbol": "EncodeReference",
+      "symbol": "Row",
       "report": "none"
     },
     {
-      "symbol": "ChangesDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "UnidentifiedDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "RootDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "CountDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "RowDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "LabelDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "List",
-      "report": "none"
-    },
-    {
-      "symbol": "ItemDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "FileDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "Item",
+      "symbol": "Count",
       "report": "none"
     },
     {
@@ -68,44 +31,19 @@
       "report": "none"
     },
     {
-      "symbol": "Encode",
-      "report": "none"
-    },
-    {
-      "symbol": "Page",
-      "report": "none"
-    },
-    {
-      "symbol": "Seek",
-      "report": "none"
-    },
-    {
-      "symbol": "PageDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "CursorDoc",
-      "report": "none"
-    },
-    {
-      "symbol": "Hidden",
-      "report": "DS1501",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "type",
-      "details": {
-        "narrower_visibility": "file"
-      }
-    },
-    {
       "symbol": "Local",
-      "report": "DS1501",
+      "report": "none"
+    },
+    {
+      "symbol": "Read",
+      "report": "none"
+    },
+    {
+      "symbol": "unused",
+      "report": "DS1002",
       "confidence": "certain",
       "reachability_class": "certain",
-      "symbol_kind": "type",
-      "details": {
-        "narrower_visibility": "file"
-      }
+      "symbol_kind": "function"
     }
   ]
 }

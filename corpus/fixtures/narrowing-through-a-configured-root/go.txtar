@@ -1,90 +1,42 @@
-The Go rendering: an application whose package wire declares nested documents
-and encodes them, and which no package of the application imports, so only the
-configured roots keep it. The configuration roots ChangesDoc by a pattern that
-matches the type alone, UnidentifiedDoc and Encode by their references. Their
-exported fields name RootDoc as a slice element, a pointer target and a field,
-and RowDoc as the type argument of List; RootDoc names CountDoc as an element
-and RowDoc names LabelDoc as a pointer map value. UnidentifiedDoc's exported
-methods Page and Seek name PageDoc as a result and CursorDoc as a parameter.
-Hidden is the type of an unexported field alone and Local is named only in its
-own file. Package api, a handler, builds the ItemDoc of package doc and selects
-its field File without spelling FileDoc. Nothing imports anything outside the
-standard library, so the rendering loads with no network access.
+The Go rendering: an application whose package wire declares the documents an
+API answers with, nested through fields, and which no package of the
+application imports: the configuration roots every declaration of wire by a
+pattern, as a target does whose outside callers the run does not load. Package
+store, which the command imports, declares Local, named only in its own file,
+and the unexported function unused, which nothing calls. An ignore entry records
+DS1501 on wire's Doc. Nothing imports anything outside the standard library, so
+the rendering loads with no network access.
 
 -- fixture.json --
 {
   "symbols": {
-    "List": {
+    "Doc": {
       "file": "target/internal/wire/wire.go",
-      "line": 7
+      "line": 5
     },
-    "RootDoc": {
+    "Row": {
       "file": "target/internal/wire/wire.go",
-      "line": 13
+      "line": 11
     },
-    "CountDoc": {
+    "Count": {
       "file": "target/internal/wire/wire.go",
-      "line": 19
-    },
-    "RowDoc": {
-      "file": "target/internal/wire/wire.go",
-      "line": 22
-    },
-    "LabelDoc": {
-      "file": "target/internal/wire/wire.go",
-      "line": 27
-    },
-    "Hidden": {
-      "file": "target/internal/wire/wire.go",
-      "line": 30
-    },
-    "Local": {
-      "file": "target/internal/wire/wire.go",
-      "line": 33
-    },
-    "ChangesDoc": {
-      "file": "target/internal/wire/wire.go",
-      "line": 36
-    },
-    "UnidentifiedDoc": {
-      "file": "target/internal/wire/wire.go",
-      "line": 44
+      "line": 14
     },
     "Size": {
       "file": "target/internal/wire/wire.go",
-      "line": 49
+      "line": 17
     },
-    "Encode": {
-      "file": "target/internal/wire/wire.go",
-      "line": 52
-    },
-    "PageDoc": {
-      "file": "target/internal/wire/wire.go",
-      "line": 60
-    },
-    "CursorDoc": {
-      "file": "target/internal/wire/wire.go",
-      "line": 63
-    },
-    "Page": {
-      "file": "target/internal/wire/wire.go",
-      "line": 66
-    },
-    "Seek": {
-      "file": "target/internal/wire/wire.go",
-      "line": 69
-    },
-    "FileDoc": {
-      "file": "target/internal/doc/doc.go",
+    "Local": {
+      "file": "target/internal/store/store.go",
       "line": 5
     },
-    "ItemDoc": {
-      "file": "target/internal/doc/doc.go",
+    "Read": {
+      "file": "target/internal/store/store.go",
       "line": 8
     },
-    "Item": {
-      "file": "target/internal/api/api.go",
-      "line": 7
+    "unused": {
+      "file": "target/internal/store/store.go",
+      "line": 10
     }
   }
 }
@@ -96,98 +48,47 @@ go 1.27.0
 // Package wire holds the documents the API answers with.
 package wire
 
-import "encoding/json"
-
-// List is a page of one type's items.
-type List[T any] struct {
-	Items []T
-	Next  string
+// Doc is a document the API answers with.
+type Doc struct {
+	Rows []Row
+	Last *Row
 }
 
-// RootDoc is the element and the pointer target of ChangesDoc's exported fields.
-type RootDoc struct {
-	Title  string
-	Counts []CountDoc
-}
+// Row is the element of Doc.Rows.
+type Row struct{ Count Count }
 
-// CountDoc is the element of RootDoc.Counts.
-type CountDoc struct{ Items int }
+// Count is the type of Row.Count.
+type Count struct{ N int }
 
-// RowDoc is the type argument of ChangesDoc.Rows.
-type RowDoc struct {
-	Labels map[string]*LabelDoc
-}
-
-// LabelDoc is the map value, through a pointer, of RowDoc.Labels.
-type LabelDoc struct{ Name string }
-
-// Hidden is the type of an unexported field of ChangesDoc only.
-type Hidden struct{ n int }
+// Size counts the rows of a document.
+func Size(d Doc) int { return len(d.Rows) + d.Rows[0].Count.N }
+-- target/internal/store/store.go --
+// Package store keeps the state.
+package store
 
 // Local is referenced only inside this file.
-type Local struct{ v int }
+type Local struct{ N int }
 
-// ChangesDoc is a document the configuration roots by a pattern.
-type ChangesDoc struct {
-	Upserts []RootDoc
-	Last    *RootDoc
-	Rows    List[RowDoc]
-	hidden  Hidden
-}
+// Read reads the state.
+func Read() int { return Local{N: 1}.N }
 
-// UnidentifiedDoc is a document the configuration roots by its reference.
-type UnidentifiedDoc struct {
-	Root RootDoc
-}
-
-// Size reads the unexported field.
-func (c ChangesDoc) Size() int { return c.hidden.n }
-
-// Encode answers every document an endpoint answers with.
-func Encode() ([]byte, error) {
-	var u UnidentifiedDoc
-	u.Seek(CursorDoc{At: 1})
-	c := ChangesDoc{hidden: Hidden{n: Local{v: 1}.v}}
-	return json.Marshal([]any{c, c.Size(), u, u.Page()})
-}
-
-// PageDoc is the result of an exported method of UnidentifiedDoc alone.
-type PageDoc struct{ Next string }
-
-// CursorDoc is the parameter of an exported method of UnidentifiedDoc alone.
-type CursorDoc struct{ At int }
-
-// Page returns the page after the document.
-func (u UnidentifiedDoc) Page() PageDoc { return PageDoc{Next: u.Root.Title} }
-
-// Seek moves the document to the cursor.
-func (u *UnidentifiedDoc) Seek(c CursorDoc) { u.Root.Counts = make([]CountDoc, c.At) }
--- target/internal/doc/doc.go --
-// Package doc holds the item document.
-package doc
-
-// FileDoc is the type of the exported field ItemDoc.File.
-type FileDoc struct{}
-
-// ItemDoc is the document package api answers with.
-type ItemDoc struct {
-	File FileDoc
-}
--- target/internal/api/api.go --
-// Package api answers the item endpoint.
-package api
-
-import "example.com/app/internal/doc"
-
-// Item builds the item document and selects its file.
-func Item() {
-	item := doc.ItemDoc{}
-	_ = item.File
-}
+func unused() int { return 2 }
 -- target/main.go --
-// Command app serves the API.
+// Command app reads the state.
 package main
 
-import "example.com/app/internal/api"
+import "example.com/app/internal/store"
 
-func main() { api.Item() }
+func main() { println(store.Read()) }
+-- target/deadset-ignore.json --
+{
+  "description": "One entry recording a narrowing finding on a rooted document.",
+  "ignore": [
+    {
+      "code": "DS1501",
+      "symbol": "go://example.com/app/internal/wire#Doc",
+      "path": "internal/wire/wire.go",
+      "reason": "outside callers hold the documents"
+    }
+  ]
+}

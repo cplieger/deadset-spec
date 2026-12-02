@@ -52,7 +52,7 @@ type Withholding string
 // first: a hold, the dials, then the record that matches it.
 const (
 	WithheldByTypeError      Withholding = "a type error"
-	WithheldByUnfinishedWalk Withholding = "an unfinished walk of the configured roots"
+	WithheldByConfiguredRoot Withholding = "a configured root"
 	WithheldBySeverity       Withholding = "severity allow"
 	WithheldByMinConfidence  Withholding = "analysis.min_confidence"
 	WithheldByInline         Withholding = "an inline directive"

@@ -1,0 +1,59 @@
+{
+  "name": "narrowing-under-an-exact-configured-root",
+  "description": "A library whose consumer set the fixture declares complete, the program of narrowing-through-an-exported-signature, whose configuration also roots one exported function by its exact reference. A configured root states that code outside the analysis uses the target in ways the run does not see, so the consumer set is open, and the run reports no candidate for unexporting and none for moving behind an internal boundary: the type only its own file references and the type only another package of the module names, which narrowing-through-an-exported-signature reports, are not reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "library",
+  "consumers": [
+    "consumer"
+  ],
+  "closed_world": [
+    "consumers"
+  ],
+  "expect": [
+    {
+      "symbol": "OpenReference",
+      "report": "none"
+    },
+    {
+      "symbol": "Reference",
+      "report": "none"
+    },
+    {
+      "symbol": "Document",
+      "report": "none"
+    },
+    {
+      "symbol": "Load",
+      "report": "none"
+    },
+    {
+      "symbol": "Own",
+      "report": "none"
+    },
+    {
+      "symbol": "Helper",
+      "report": "none"
+    },
+    {
+      "symbol": "Handle",
+      "report": "none"
+    },
+    {
+      "symbol": "Open",
+      "report": "none"
+    },
+    {
+      "symbol": "Shared",
+      "report": "none"
+    },
+    {
+      "symbol": "Reached",
+      "report": "none"
+    }
+  ],
+  "configured_roots": {
+    "OpenReference": "go://example.com/target/api#Open"
+  }
+}
