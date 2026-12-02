@@ -1,0 +1,70 @@
+The Go rendering: a nested module below the target imports it from an ordinary package, and its lone
+tools/gen.go, built only under ignore && !cgo, calls a method the interface result it reads does not
+declare, so the file does not type-check on its own.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/lib/lib.go", "line": 8 },
+    "counter.Reset": { "file": "target/main.go", "line": 13 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/lib/lib.go --
+// Package lib hands out a value through an interface result.
+package lib
+
+// item is the type Value boxes.
+type item struct{}
+
+// Run is called by nothing the run reads.
+func (item) Run() int { return 7 }
+
+// Value is an item.
+func Value() any { return item{} }
+-- target/main.go --
+// Command target boxes an item.
+package main
+
+import "example.com/target/lib"
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	println(lib.Value() != nil)
+	println(counter{n: 1}.count())
+}
+-- target/nested/go.mod --
+module example.com/nested
+
+go 1.27.0
+
+require example.com/target v0.0.0
+
+replace example.com/target => ../
+-- target/nested/tools/gen.go --
+//go:build ignore && !cgo
+
+package main
+
+import "example.com/target/lib"
+
+func main() { println(lib.Value().Run()) }
+-- target/nested/use/use.go --
+// Package use imports the target.
+package use
+
+import "example.com/target/lib"
+
+// Has reports whether the target hands out a value.
+func Has() bool { return lib.Value() != nil }

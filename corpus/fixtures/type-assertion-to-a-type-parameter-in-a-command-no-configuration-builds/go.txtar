@@ -1,0 +1,56 @@
+The Go rendering: a command built under linux && arm64 && foo, a tag combination no derived
+configuration sets, asserts through a generic helper on a value a package of the target boxes.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/lib/lib.go", "line": 8 },
+    "counter.Reset": { "file": "target/main.go", "line": 13 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/cmd/p9/main.go --
+//go:build linux && arm64 && foo
+
+// Command p9 runs what lib hands out.
+package main
+
+import "example.com/target/lib"
+
+func as[T any](x any) T { return x.(T) }
+
+func main() { println(as[interface{ Run() int }](lib.Value()).Run()) }
+-- target/lib/lib.go --
+// Package lib hands out a value through an interface result.
+package lib
+
+// item is the type Value boxes.
+type item struct{}
+
+// Run is called only by the command, through its assertion.
+func (item) Run() int { return 7 }
+
+// Value is an item.
+func Value() any { return item{} }
+-- target/main.go --
+// Command target boxes an item.
+package main
+
+import "example.com/target/lib"
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	println(lib.Value() != nil)
+	println(counter{n: 1}.count())
+}

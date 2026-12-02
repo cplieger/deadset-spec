@@ -1,0 +1,73 @@
+The Go rendering: two modules. A dependency's constructor returns an instance of its generic type,
+named only in its signature, and the instance's method converts the held value to any and asserts on it;
+the target calls the method on the constructor's result and never spells the instance.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/main.go", "line": 10 },
+    "item.Spare": { "file": "target/main.go", "line": 13 },
+    "counter.Reset": { "file": "target/main.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target runs an item held by a dependency.
+package main
+
+import "example.com/dep"
+
+// item is the type the dependency holds.
+type item struct{ n int }
+
+// Run is called only by Box.Do, through its assertion.
+func (i item) Run() int { return i.n }
+
+// Spare is never called.
+func (i item) Spare() int { return i.n }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	dep.New(item{n: 3}).Do()
+	println(counter{n: 1}.count())
+}
+-- dep/dep.go --
+// Package dep holds values.
+package dep
+
+type runner interface{ Run() int }
+
+// Box holds a value.
+type Box[T any] struct{ v T }
+
+// Do runs the value when it is a runner.
+func (b Box[T]) Do() {
+	if r, ok := any(b.v).(runner); ok {
+		println(r.Run())
+	}
+}
+
+// New boxes v, naming Box[T] only in its signature.
+func New[T any](v T) (b Box[T]) {
+	b.v = v
+	return
+}
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0

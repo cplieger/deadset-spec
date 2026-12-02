@@ -1,0 +1,18 @@
+{
+  "name": "type-assertion-to-a-type-parameter-assumed-in-a-nested-module-script-that-does-not-check",
+  "description": "A file of package main in a nested module that no configuration the run reads compiles, here one that would not check on its own either, calling a method an interface result does not declare, is a program a person may run whose code the run could not read: its own module's build list decides what it imports, and the run reads none for it. The run counts it as an unread program that may assert any interface, and the rule for an assertion to a type parameter fires. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Run",
+      "report": "none"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    }
+  ]
+}
