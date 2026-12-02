@@ -1,6 +1,6 @@
 {
   "name": "narrowing-under-an-exact-configured-root",
-  "description": "A library whose consumer set the fixture declares complete, the program of narrowing-through-an-exported-signature, whose configuration also roots one exported function by its exact reference. A configured root states that code outside the analysis uses the target in ways the run does not see, so the consumer set is open, and the run reports no candidate for unexporting and none for moving behind an internal boundary: the type only its own file references and the type only another package of the module names, which narrowing-through-an-exported-signature reports, are not reported.",
+  "description": "A library whose consumer set the fixture declares complete, the program of narrowing-through-an-exported-signature, whose configuration also roots one exported function by its exact reference. A configured root states that code outside the analysis uses the target in ways the run does not see, so the consumer set is open, and the run reports no candidate for unexporting and none for moving behind an internal boundary: the type only its own file references and the type only another package of the module names, which narrowing-through-an-exported-signature reports, are not reported. A second exact root names nothing and is reported as an unmatched root, and the narrowing findings stay absent at the lowest minimum confidence.",
   "languages": [
     "go"
   ],
@@ -11,10 +11,18 @@
   "closed_world": [
     "consumers"
   ],
+  "min_confidence": "possible",
   "expect": [
     {
       "symbol": "OpenReference",
       "report": "none"
+    },
+    {
+      "symbol": "AbsentReference",
+      "report": "DS9004",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "root"
     },
     {
       "symbol": "Reference",
@@ -54,6 +62,7 @@
     }
   ],
   "configured_roots": {
-    "OpenReference": "go://example.com/target/api#Open"
+    "OpenReference": "go://example.com/target/api#Open",
+    "AbsentReference": "go://example.com/target/api#Gone"
   }
 }

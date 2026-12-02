@@ -87,6 +87,37 @@ func TestDecideHoldsADialledRecordDormant(t *testing.T) {
 	}
 }
 
+// A record whose code a hold withholds as a whole is dormant whatever it matches:
+// one claiming a held finding, a second naming the same finding, one bound to a
+// declaration that produced no finding, and one bound to nothing, in every
+// mechanism. A record of another code is decided as ever.
+func TestDecideHoldsARecordOfAHeldCodeDormant(t *testing.T) {
+	t.Parallel()
+
+	found := declaration(vocab.UnnecessaryExport, "go://x#F", 3)
+	found.Withheld = WithheldByConfiguredRoot
+	dials := Dials{
+		Allows: func(vocab.Code) bool { return false },
+		Holds: func(code vocab.Code) bool {
+			return code == vocab.UnnecessaryExport || code == vocab.UnnecessaryExposure
+		},
+	}
+	records := []Record{
+		record(vocab.UnnecessaryExport, "go://x#F", found.Decl, Inline, 2),
+		record(vocab.UnnecessaryExport, "go://x#F", found.Decl, Ignore, 1),
+		record(vocab.UnnecessaryExposure, "go://x#G", "a.go:9:6", Baseline, 1),
+		record(vocab.UnnecessaryExport, "go://x#gone", "", Ignore, 2),
+		record(vocab.UnusedExported, "go://x#gone", "", Baseline, 2),
+	}
+	got := Decide(records, []Finding{found}, &dials).Verdicts
+	if want := []Verdict{Dormant, Dormant, Dormant, Dormant, Stale}; !slices.Equal(got, want) {
+		t.Errorf("Decide = %v, want %v", got, want)
+	}
+	if got := Decide(records[:2], []Finding{found}, &noDials).Verdicts; !slices.Equal(got, []Verdict{Dormant, Stale}) {
+		t.Errorf("Decide without the hold = %v, want [dormant stale]", got)
+	}
+}
+
 // A dependency row is reached by an entry naming its reference and file, never
 // by a directive, and no record reaches another row of a document.
 func TestDecideReachesADependencyRowByItsReferenceAlone(t *testing.T) {

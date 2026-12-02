@@ -494,6 +494,7 @@ var mergeTracePoints = []string{
 	traceDroppedBesideDeadPair + mergeStateAbsent,
 	traceEdgeAbsent,
 	traceRootMatchedElsewhere,
+	traceRootedNarrowing,
 	tracePromotedOnce,
 	traceJoinedConfidence,
 	"two configurations entries whose identity members differ",

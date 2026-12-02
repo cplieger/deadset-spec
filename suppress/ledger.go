@@ -72,6 +72,11 @@ type Dials struct {
 	// Allows reports whether the configuration sets one code's severity to
 	// allow.
 	Allows func(code vocab.Code) bool
+
+	// Holds reports whether a hold withholds every finding of one code this run,
+	// as a configured root withholds the narrowing kinds' ([WithheldByConfiguredRoot]);
+	// nil holds none.
+	Holds func(code vocab.Code) bool
 }
 
 // Verdict is what a record did.
@@ -112,7 +117,9 @@ func (l *Ledger) withholding(finding *Finding) Withholding {
 // record claims every finding it names that no earlier record claimed, so a
 // later one naming only claimed findings is stale. A record is dormant when
 // something withholds every finding it claims, or when it is bound, claims none,
-// and its code's severity is allow.
+// and its code's severity is allow. A record whose code a hold withholds as a whole
+// ([Dials.Holds]) is dormant whatever it matches: before the verdicts that a record
+// matching nothing, or matching only what an earlier record claimed, is stale.
 func Decide(records []Record, would []Finding, dials *Dials) *Ledger {
 	ledger := &Ledger{taken: map[string]Mechanism{}, Verdicts: make([]Verdict, 0, len(records))}
 	bound := map[string][]string{}
@@ -133,6 +140,7 @@ func Decide(records []Record, would []Finding, dials *Dials) *Ledger {
 // and is the record's verdict. bound is every declaration the record's entry or
 // row resolved to, its own included.
 func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *Dials) Verdict {
+	held := dials != nil && dials.Holds != nil && dials.Holds(record.Code)
 	var claimed []*Finding
 	for j := range would {
 		if found := &would[j]; !l.Withheld(found) && pairs(record, bound, found) {
@@ -140,7 +148,7 @@ func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *
 		}
 	}
 	if len(claimed) == 0 {
-		if record.Bound != "" && dials.Allows(record.Code) {
+		if held || record.Bound != "" && dials.Allows(record.Code) {
 			return Dormant
 		}
 		return Stale
@@ -150,7 +158,7 @@ func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *
 		l.taken[found.claim()] = record.Mechanism
 		withheld = withheld && found.Withheld != ""
 	}
-	if withheld {
+	if withheld || held {
 		return Dormant
 	}
 	return InEffect

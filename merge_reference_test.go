@@ -389,6 +389,7 @@ type mergeCaller struct {
 	ContractVersion string            `json:"contract_version"`
 	FailOn          string            `json:"fail_on"`
 	MinConfidence   string            `json:"min_confidence"`
+	RootedLanguages []string          `json:"rooted_languages"`
 	Analyzer        struct {
 		Conformance json.RawMessage `json:"conformance"`
 		Name        string          `json:"name"`
@@ -470,6 +471,7 @@ const (
 	traceDroppedBesideDeadPair   = "a component pending beside a dead pair, dropped by a pair that is "
 	traceEdgeAbsent              = "an edge side every evaluation reports absent"
 	traceRootMatchedElsewhere    = "an unmatched root another analyzer reading it matched, not carried"
+	traceRootedNarrowing         = "a narrowing finding of a rooted language, withheld"
 	tracePromotedOnce            = "a finding two dead evaluations carry, promoted once"
 	traceJoinedConfidence        = "a joined component's finding lowered to its roots' lowest confidence"
 	traceFreeTextMerged          = "two entries under one id whose free text alone differs, the first kept, in "
@@ -508,7 +510,7 @@ func referenceMerge(inputs []mergeInput, accepted []string, caller mergeCaller, 
 	if len(inputs) > 1 && len(evaluations) == 0 {
 		trace.hit(traceNoEdges)
 	}
-	findings, promoted, joined, pass, err := resolveStep(inputs, evaluations, caller.MinConfidence, trace)
+	findings, promoted, joined, pass, err := resolveStep(inputs, evaluations, caller.MinConfidence, caller.RootedLanguages, trace)
 	if err != nil {
 		return nil, mergeFailureExit, err
 	}
@@ -519,7 +521,7 @@ func referenceMerge(inputs []mergeInput, accepted []string, caller mergeCaller, 
 			factMembers[id] = append(factMembers[id], jsonObjectOf("ref", p.finding.at("symbol", "ref").clone(), "name", p.finding.at("symbol", "name").clone(), "position", p.finding.get("position").clone()))
 		}
 	}
-	withheld := withheldBelow(inputs, evaluations, caller.MinConfidence, promoted, trace)
+	withheld := withheldBelow(inputs, evaluations, caller.MinConfidence, caller.RootedLanguages, promoted, trace)
 	staleEdge := staleEdges(evaluations, caller.Analyzer.Name, kinds)
 	if len(staleEdge) > 0 {
 		trace.hit(traceEdgeAbsent)
@@ -557,13 +559,14 @@ func referenceMerge(inputs []mergeInput, accepted []string, caller mergeCaller, 
 // resolveStep runs step 4 under one minimum confidence: it returns every carried finding of no
 // dropped component and every promoted finding, rewritten by the component union, the promoted
 // findings, the surviving identifier of every component the union reached, and the binding pass.
-func resolveStep(inputs []mergeInput, evaluations []referenceEvaluation, minimum string, trace mergeTrace) ([]*jsonValue, []promotion, map[string]string, *bindingPass, error) {
+func resolveStep(inputs []mergeInput, evaluations []referenceEvaluation, minimum string, rooted []string, trace mergeTrace) ([]*jsonValue, []promotion, map[string]string, *bindingPass, error) {
 	pass := &bindingPass{all: bindingsOf(inputs), minimum: minimum}
 	promoted, dropped, err := resolveEvaluations(evaluations, pass, trace)
 	if err != nil {
 		return nil, nil, nil, nil, err
 	}
 	promoted = promoteBindings(promoted, pass, trace)
+	promoted = slices.DeleteFunc(promoted, func(p promotion) bool { return rootedNarrowing(p.finding, rooted, trace) })
 	matched := matchedRoots(inputs)
 	var findings []*jsonValue
 	for _, in := range inputs {
@@ -578,6 +581,9 @@ func resolveStep(inputs []mergeInput, evaluations []referenceEvaluation, minimum
 				trace.hit(traceRootMatchedElsewhere)
 				continue
 			}
+			if rootedNarrowing(f, rooted, trace) {
+				continue
+			}
 			findings = append(findings, carried(f, in.name, "details"))
 		}
 	}
@@ -589,10 +595,22 @@ func resolveStep(inputs []mergeInput, evaluations []referenceEvaluation, minimum
 	return findings, promoted, joined, pass, nil
 }
 
+// rootedNarrowing reports whether the merge withholds f as the rooted-languages
+// paragraph of merge.md's step 4 states: a finding of unnecessary-export or
+// unnecessary-exposure whose language the caller's rooted_languages names.
+func rootedNarrowing(f *jsonValue, rooted []string, trace mergeTrace) bool {
+	code := f.get("code").str()
+	if (code != "DS1501" && code != "DS1502") || !slices.Contains(rooted, f.get("language").str()) {
+		return false
+	}
+	trace.hit(traceRootedNarrowing)
+	return true
+}
+
 // withheldBelow is binding rule 3's withheld count: for each confidence below the minimum, from
 // the highest, every finding a merge with that minimum promotes and no merge with a higher one
 // does, counted at that confidence.
-func withheldBelow(inputs []mergeInput, evaluations []referenceEvaluation, minimum string, promoted []promotion, trace mergeTrace) map[string]int {
+func withheldBelow(inputs []mergeInput, evaluations []referenceEvaluation, minimum string, rooted []string, promoted []promotion, trace mergeTrace) map[string]int {
 	counts := map[string]int{}
 	if minimum == "" {
 		return counts
@@ -605,7 +623,7 @@ func withheldBelow(inputs []mergeInput, evaluations []referenceEvaluation, minim
 		if classRank[level] <= classRank[minimum] {
 			continue
 		}
-		_, lower, _, _, err := resolveStep(inputs, evaluations, level, nil)
+		_, lower, _, _, err := resolveStep(inputs, evaluations, level, rooted, nil)
 		if err != nil {
 			continue
 		}

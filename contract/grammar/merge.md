@@ -31,6 +31,7 @@ The caller also hands the function the facts no input report carries, because th
 - for each input report, the digest of the analyzer artifact that wrote it, which the merged report's `merged_from` entry for that report carries;
 - `fail_on`, the lowest severity at which a finding fails the run, which is the merging product's resolved `reporters.fail_on` and which step 7 reads;
 - `min_confidence`, the merging product's resolved `analysis.min_confidence`, which binding rule 3 reads; absent, the merge withholds nothing.
+- `rooted_languages`, every language whose analysis reads an entry of the target's resolved `roots.patterns`, by the rule step 2 gives for `DS9004` (an entry whose text before its first `://` is absent, holds a wildcard, or names the language), each once and ordered bytewise; absent or empty, no language is rooted. The kinds of `unnecessary-export` and `unnecessary-exposure` report nothing in a run whose target roots the language ([`kinds.json`](../kinds.json)), so the merge withholds every finding of those two codes whose `language` this list names, whatever analyzer wrote it, as the rooted-languages paragraph of step 4 states.
 
 The accepted range is the list of finding-schema versions the caller admits, in ascending order. The merge reads it as given: step 1 admits a report whose `schema_version` the list names, and the merged report's `analyzer.schema_versions_accepted` is the list unchanged.
 
@@ -108,6 +109,8 @@ The binding joins take part in the component union below, before the edge joins,
 
 Exit code: 3 under rule 1; otherwise none.
 
+**Rooted languages.** Once every finding is carried and every pending finding is resolved, remove from `findings` every finding of `unnecessary-export` or `unnecessary-exposure` whose `language` the caller's `rooted_languages` names, a carried one and a promoted one alike, so an analyzer that implements an earlier contract cannot publish narrowing advice for a rooted target. The removal follows the fixpoint and precedes the component union, so a pending narrowing finding still decides its edge as a dead side, the finding of a paired side it promotes stays reported, and no removed finding joins a component. Nothing else changes: the components, the totals and the verdict are computed over what remains. Exit code: none.
+
 ### Step 5: Stale edges
 
 For each edge in the index, in bytewise order of the edge identifier: if at least one side of the edge holds at least one evaluation and every evaluation of that side is `absent`, emit one `DS9005` finding for the edge. The edge names a symbol that no analyzer claiming its language enumerates. One finding per edge, however many sides are absent.
@@ -157,7 +160,8 @@ Codes 2, 3 and 4 cannot arise here. Code 3 is returned in steps 1 and 4 only; co
 
 ```text
 merge(reports, accepted_schema_range, caller) -> (report, exit_code)
-    caller = {schema_version, contract_version, analyzer, digests, fail_on}
+    caller = {schema_version, contract_version, analyzer, digests, fail_on,
+              min_confidence?, rooted_languages?}
 
 1. Admission.   for each r in reports:
                   r.schema_version not in accepted_schema_range -> exit 3
@@ -205,6 +209,8 @@ merge(reports, accepted_schema_range, caller) -> (report, exit_code)
                     no schema record of i, or one reads live, or
                     an implementer its via names reads live
                                          -> add comp(i) to dropped
+                withhold every DS1501 and DS1502 finding, carried or
+                promoted, whose language caller.rooted_languages names
                 count in withheld, at each confidence c below the
                 minimum from the highest, every finding a resolution
                 with minimum c promotes and none with a higher one does
