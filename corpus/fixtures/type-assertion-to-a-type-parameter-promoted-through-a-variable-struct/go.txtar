@@ -1,0 +1,55 @@
+The Go rendering: a package variable of an anonymous struct type embeds an interface, and a generic
+helper asserts its type parameter on that variable, so the promoted call dispatches through the
+embedded interface's method.
+
+-- fixture.json --
+{
+  "symbols": {
+    "inner.Show": { "file": "target/main.go", "line": 11 },
+    "counter.Reset": { "file": "target/main.go", "line": 31 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target runs methods promoted from a variable's anonymous struct.
+package main
+
+// impl carries a method of its own.
+type impl struct{}
+
+// Run is called through the assertion.
+func (impl) Run() int { return 7 }
+
+// inner is the interface the variable's struct embeds.
+type inner interface{ Show() int }
+
+// shower is the value inner holds.
+type shower struct{}
+
+// Show runs through inner.Show.
+func (shower) Show() int { return 3 }
+
+var holder = struct {
+	impl
+	inner
+}{impl{}, shower{}}
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func as[T any](x any) T { return x.(T) }
+
+func main() {
+	println(as[interface{ Run() int }](holder).Run())
+	println(as[interface{ Show() int }](holder).Show())
+	println(counter{n: 1}.count())
+}

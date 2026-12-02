@@ -1,0 +1,55 @@
+The Go rendering: a file under the ignore tag is the only Go file of its directory, run with
+go run tools/gen.go, and asserts through a generic helper on a value a package of the target boxes.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/lib/lib.go", "line": 8 },
+    "counter.Reset": { "file": "target/main.go", "line": 13 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/lib/lib.go --
+// Package lib hands out a value through an interface result.
+package lib
+
+// item is the type Value boxes.
+type item struct{}
+
+// Run is called only by the tool, through its assertion.
+func (item) Run() int { return 7 }
+
+// Value is an item.
+func Value() any { return item{} }
+-- target/main.go --
+// Command target boxes an item.
+package main
+
+import "example.com/target/lib"
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	println(lib.Value() != nil)
+	println(counter{n: 1}.count())
+}
+-- target/tools/gen.go --
+//go:build ignore
+
+package main
+
+import "example.com/target/lib"
+
+func as[T any](x any) T { return x.(T) }
+
+func main() { println(as[interface{ Run() int }](lib.Value()).Run()) }

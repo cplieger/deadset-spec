@@ -1,0 +1,39 @@
+The Go rendering: a generic helper asserts its type parameter, instantiated with a struct type
+literal whose field names match an anonymous struct field of a program type.
+
+-- fixture.json --
+{
+  "symbols": {
+    "holder.P.key": { "file": "target/main.go", "line": 5 },
+    "counter.Reset": { "file": "target/main.go", "line": 14 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target tells whether a field's value matches a struct type argument.
+package main
+
+// holder holds a field of an anonymous struct type.
+type holder struct{ P struct{ key int } }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func is[T any](x any) bool {
+	_, ok := x.(T)
+	return ok
+}
+
+func main() {
+	println(is[struct{ key int }](holder{}.P))
+	println(counter{n: 1}.count())
+}
