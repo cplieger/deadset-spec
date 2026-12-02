@@ -90,7 +90,7 @@ type beside struct {
 
 // withholdings is every withholding a finding can carry, nothing first.
 var withholdings = []Withholding{
-	"", WithheldByTypeError, WithheldBySeverity, WithheldByMinConfidence,
+	"", WithheldByTypeError, WithheldByUnfinishedWalk, WithheldBySeverity, WithheldByMinConfidence,
 	WithheldByInline, WithheldByIgnore, WithheldByBaseline,
 }
 

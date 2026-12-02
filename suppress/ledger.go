@@ -51,12 +51,13 @@ type Withholding string
 // The withholdings, in the order a finding two of them withhold is named by the
 // first: a hold, the dials, then the record that matches it.
 const (
-	WithheldByTypeError     Withholding = "a type error"
-	WithheldBySeverity      Withholding = "severity allow"
-	WithheldByMinConfidence Withholding = "analysis.min_confidence"
-	WithheldByInline        Withholding = "an inline directive"
-	WithheldByIgnore        Withholding = "an ignore entry"
-	WithheldByBaseline      Withholding = "a baseline row"
+	WithheldByTypeError      Withholding = "a type error"
+	WithheldByUnfinishedWalk Withholding = "an unfinished walk of the configured roots"
+	WithheldBySeverity       Withholding = "severity allow"
+	WithheldByMinConfidence  Withholding = "analysis.min_confidence"
+	WithheldByInline         Withholding = "an inline directive"
+	WithheldByIgnore         Withholding = "an ignore entry"
+	WithheldByBaseline       Withholding = "a baseline row"
 )
 
 // withheldBy is the withholding a record of mechanism m is.

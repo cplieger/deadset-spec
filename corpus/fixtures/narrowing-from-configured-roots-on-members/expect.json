@@ -1,0 +1,86 @@
+{
+  "name": "narrowing-from-configured-roots-on-members",
+  "description": "An application, a closed world, whose rooted package no package of the application imports. A configured root on a member counts as a reference from outside wherever the member is declared: a field of the struct an alias names, a field of a struct with no name a slice field holds, and a type parameter of an unexported generic function. The walk starts at the member and at every declaration it is declared in, so the types the member names and the declarations holding it are not reported as candidates for unexporting. The same shapes rooted by nothing leave the types they name reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "configured_roots": {
+    "HooksDecode": "go://example.com/app/internal/wire#Hooks.decode",
+    "RowsDecode": "go://example.com/app/internal/wire#Rows.rows.decode",
+    "ReadT": "go://example.com/app/internal/wire#read[T]",
+    "UseReference": "go://example.com/app/internal/wire#Use"
+  },
+  "expect": [
+    {
+      "symbol": "HooksDecode",
+      "report": "none"
+    },
+    {
+      "symbol": "RowsDecode",
+      "report": "none"
+    },
+    {
+      "symbol": "ReadT",
+      "report": "none"
+    },
+    {
+      "symbol": "UseReference",
+      "report": "none"
+    },
+    {
+      "symbol": "Hooks",
+      "report": "none"
+    },
+    {
+      "symbol": "Packet",
+      "report": "none"
+    },
+    {
+      "symbol": "Rows",
+      "report": "none"
+    },
+    {
+      "symbol": "Frame",
+      "report": "none"
+    },
+    {
+      "symbol": "Unit",
+      "report": "none"
+    },
+    {
+      "symbol": "Use",
+      "report": "none"
+    },
+    {
+      "symbol": "Cold",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Ice",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    },
+    {
+      "symbol": "Tick",
+      "report": "DS1501",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "type",
+      "details": {
+        "narrower_visibility": "file"
+      }
+    }
+  ]
+}
