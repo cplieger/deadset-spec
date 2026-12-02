@@ -1,0 +1,33 @@
+{
+  "name": "generic-type-of-a-type-parameter-boxed-into-a-dependency-call",
+  "description": "A value whose type is or holds a type parameter, converted to an interface, may be a value of any type, so a pointer to every defined type of the target counts as converted to that interface there, whatever an instantiation binds: an assertion on the interface it reaches retains the methods each type implements the asserted interface by, while a method no asserted interface declares stays reported. A generic type's instance built from a type parameter is such a value, so the generic type's methods that answer the callee's assertions by name are retained.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "box.Run",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "box.Spare",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}

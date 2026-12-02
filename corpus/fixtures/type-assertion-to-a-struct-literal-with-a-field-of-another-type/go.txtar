@@ -1,0 +1,24 @@
+The Go rendering: a struct literal of one field type is asserted on a value of a struct type whose field
+has the same name and another type, so the assertion fails whatever the field holds.
+
+-- fixture.json --
+{
+  "symbols": {
+    "holder.P.k": { "file": "target/main.go", "line": 5 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target asserts a struct shape that never matches.
+package main
+
+// holder holds a field of an anonymous struct type.
+type holder struct{ P struct{ k string } }
+
+func main() {
+	_, ok := any(holder{}.P).(struct{ k int })
+	println(ok)
+}

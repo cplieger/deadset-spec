@@ -1,6 +1,6 @@
 {
   "name": "value-of-a-type-parameter-boxed-under-an-unknown-binding",
-  "description": "A value of a type parameter's type converted to an interface where the parameter's binding is unknown, here an argument built from another type parameter, converts every defined type of the target there, so an assertion on the result retains each method every type implements the asserted interface by, one of a type the program never converts included, while a method no asserted interface declares stays reported.",
+  "description": "A value whose type is or holds a type parameter, converted to an interface, may be a value of any type, so a pointer to every defined type of the target counts as converted to that interface there, whatever an instantiation binds: an assertion on the interface it reaches retains the methods each type implements the asserted interface by, while a method no asserted interface declares stays reported. A type the program never converts, here other, is one of them, so its Run is retained too.",
   "languages": [
     "go"
   ],

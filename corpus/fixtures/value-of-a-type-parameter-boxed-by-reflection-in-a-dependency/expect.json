@@ -1,6 +1,6 @@
 {
   "name": "value-of-a-type-parameter-boxed-by-reflection-in-a-dependency",
-  "description": "A value of a type parameter's type converted to an interface converts each type argument an instantiation binds the parameter to, at that site, so an assertion on the interface it reaches retains the methods that type implements it by, while a method no asserted interface declares, and a method of a type never converted, stays reported. A generic of a package outside the program that hands such a value to a parameter of type any, as reflect.ValueOf takes it, converts it there.",
+  "description": "A value whose type is or holds a type parameter, converted to an interface, may be a value of any type, so a pointer to every defined type of the target counts as converted to that interface there, whatever an instantiation binds: an assertion on the interface it reaches retains the methods each type implements the asserted interface by, while a method no asserted interface declares stays reported. A generic of a package outside the program that hands such a value to a parameter of type any, as reflect.ValueOf takes it, converts it there.",
   "languages": [
     "go"
   ],

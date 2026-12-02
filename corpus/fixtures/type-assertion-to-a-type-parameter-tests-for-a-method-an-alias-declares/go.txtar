@@ -1,0 +1,44 @@
+The Go rendering: an interface embeds an alias of an interface type literal, and a generic helper
+tells whether a value satisfies it; nothing calls the literal's method, and deleting it changes the answer
+for a value without it.
+
+-- fixture.json --
+{
+  "symbols": {
+    "base.Run": { "file": "target/main.go", "line": 4 },
+    "counter.Reset": { "file": "target/main.go", "line": 21 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target tells which values satisfy outer.
+package main
+
+type base = interface{ Run() int }
+
+type outer interface{ base }
+
+// item satisfies outer.
+type item struct{}
+
+// Run is what outer requires.
+func (item) Run() int { return 1 }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func is[T any](x any) bool { _, ok := x.(T); return ok }
+
+func main() {
+	println(is[outer](item{}), is[outer](0))
+	println(counter{n: 1}.count())
+}

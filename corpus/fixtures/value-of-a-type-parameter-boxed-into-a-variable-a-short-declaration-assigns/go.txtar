@@ -1,0 +1,52 @@
+The Go rendering: a short variable declaration assigns a value of its type parameter's type to a variable of
+type any it declared before, and the generic asserts a fixed interface on that variable.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/main.go", "line": 10 },
+    "item.Spare": { "file": "target/main.go", "line": 13 },
+    "counter.Reset": { "file": "target/main.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target runs an item a generic boxes.
+package main
+
+type runner interface{ Run() int }
+
+// item is the type the program boxes.
+type item struct{ n int }
+
+// Run is called only through the assertion on the boxed value.
+func (i item) Run() int { return i.n }
+
+// Spare is never called.
+func (i item) Spare() int { return i.n }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func run[T any](x T) {
+	var a any
+	a, fresh := x, 0
+	_ = fresh
+	if r, ok := a.(runner); ok {
+		println(r.Run())
+	}
+}
+
+func main() {
+	run(item{n: 3})
+	println(counter{n: 1}.count())
+}

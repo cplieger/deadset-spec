@@ -1,0 +1,65 @@
+The Go rendering: two modules. A generic of the target passes an instance of its own generic type,
+built from its type parameter, to a dependency generic that converts it to any and asserts the dependency's interface on it.
+
+-- fixture.json --
+{
+  "symbols": {
+    "box.Run": { "file": "target/main.go", "line": 10 },
+    "box.Spare": { "file": "target/main.go", "line": 13 },
+    "counter.Reset": { "file": "target/main.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target hands a generic box to a dependency.
+package main
+
+import "example.com/dep"
+
+// box holds a value.
+type box[T any] struct{ v T }
+
+// Run is called only by dep.Use, through its assertion.
+func (b box[T]) Run() int { _ = b.v; return 1 }
+
+// Spare is never called.
+func (box[T]) Spare() int { return 0 }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func wrap[T any](v T) { dep.Use(box[T]{v: v}) }
+
+func main() {
+	wrap(0)
+	println(counter{n: 1}.count())
+}
+-- dep/dep.go --
+// Package dep runs values.
+package dep
+
+type runner interface{ Run() int }
+
+// Use runs v when it is a runner.
+func Use[T any](v T) {
+	if r, ok := any(v).(runner); ok {
+		println(r.Run())
+	}
+}
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0

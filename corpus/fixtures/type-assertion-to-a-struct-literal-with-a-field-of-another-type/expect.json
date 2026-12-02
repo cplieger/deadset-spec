@@ -1,0 +1,15 @@
+{
+  "name": "type-assertion-to-a-struct-literal-with-a-field-of-another-type",
+  "description": "A type assertion to a struct type literal reads the fields of a struct type the program writes only where the two can be identical, field types included: a field of another type is never compared, so its finding stays.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "holder.P.k",
+      "report": "DS1003",
+      "confidence": "certain"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "type-assertion-to-a-type-parameter-tests-for-a-method-an-alias-declares",
+  "description": "When the rule for an assertion to a type parameter fires, every method an interface type the target writes declares is retained, an alias's interface type literal included, because an instantiation can test for it through any interface embedding it: deleting base's Run makes is[outer](0) answer true. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "base.Run",
+      "report": "none"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    }
+  ]
+}

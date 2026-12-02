@@ -1,0 +1,71 @@
+The Go rendering: two modules. A dependency's two generics call each other, and the first returns a
+pointer to its parameter as any; the target instantiates the first with int, then asserts a fixed
+interface on what the second returns for an item whose method has a pointer receiver.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/main.go", "line": 12 },
+    "item.Spare": { "file": "target/main.go", "line": 15 },
+    "counter.Reset": { "file": "target/main.go", "line": 24 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target runs an item boxed by pointer through two generics.
+package main
+
+import "example.com/dep"
+
+type runner interface{ Run() int }
+
+// item is the type the dependency boxes.
+type item struct{ n int }
+
+// Run is called only through the assertion on the boxed pointer.
+func (i *item) Run() int { return i.n }
+
+// Spare is never called.
+func (i *item) Spare() int { return i.n }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	_ = dep.A(0, 0)
+	if r, ok := dep.B(item{n: 3}, 0).(runner); ok {
+		println(r.Run())
+	}
+	println(counter{n: 1}.count())
+}
+-- dep/dep.go --
+// Package dep boxes through two generics that call each other.
+package dep
+
+// A returns a pointer to v as any at depth zero, else hands v to B.
+func A[T any](v T, n int) any {
+	if n == 0 {
+		return &v
+	}
+	return B(v, n-1)
+}
+
+// B hands v back to A.
+func B[T any](v T, n int) any { return A(v, n) }
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0

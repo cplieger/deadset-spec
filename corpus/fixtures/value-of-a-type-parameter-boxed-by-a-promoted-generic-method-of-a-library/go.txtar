@@ -1,0 +1,58 @@
+The Go rendering: a library's exported Service embeds a private type whose generic method converts its
+parameter to any and asserts a fixed interface on it; the library calls it with an int only, and an
+outside caller may pass the value NewItem returns.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/lib.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/lib.go --
+// Package lib runs values.
+package lib
+
+type runner interface{ Run() int }
+
+type core struct{}
+
+// Handle runs v when it is a runner.
+func (core) Handle[T any](v T) int {
+	if r, ok := any(v).(runner); ok {
+		return r.Run()
+	}
+	return 0
+}
+
+// Service handles values.
+type Service struct{ core }
+
+type item struct{}
+
+// Run is called only through Handle's assertion.
+func (item) Run() int { return 1 }
+
+// Spare is never called.
+func (item) Spare() int { return 0 }
+
+// NewItem returns an item.
+func NewItem() item { return item{} }
+
+// Zero handles an int.
+func Zero() int { return Service{}.Handle(0) }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+// Count counts.
+func Count() int { return counter{n: 1}.count() }
