@@ -1,0 +1,23 @@
+{
+  "name": "test-used-by-a-package-named-like-its-external-test-listed-first",
+  "description": "The rendering of test-used-by-a-package-named-like-its-external-test in the other order: the package p imports the ordinary package at p_test, so the load lists p_test first, and a function of p only p_test's test files call keeps the test-only use at possible.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Fetch",
+      "report": "DS1102",
+      "confidence": "possible",
+      "reachability_class": "possible",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Mark",
+      "report": "none"
+    }
+  ]
+}

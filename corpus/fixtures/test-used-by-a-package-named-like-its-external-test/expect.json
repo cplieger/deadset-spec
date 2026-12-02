@@ -1,0 +1,23 @@
+{
+  "name": "test-used-by-a-package-named-like-its-external-test",
+  "description": "A test file of an ordinary package whose import path is a package's path followed by _test, in another directory, is no test file of that package, so a function only it calls keeps the test-only use at possible, whichever of the two packages the load lists first.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Fetch",
+      "report": "DS1102",
+      "confidence": "possible",
+      "reachability_class": "possible",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Mark",
+      "report": "none"
+    }
+  ]
+}

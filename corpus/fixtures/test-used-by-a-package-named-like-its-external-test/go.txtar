@@ -1,0 +1,52 @@
+The Go rendering: a package p with an in-package test calling nothing, and an
+ordinary package at p_test, in its own directory, both internal,, which the command calls and
+whose in-package test calls p's function; p comes first in import path order. Nothing imports anything outside the standard library, so the rendering
+loads with no network access.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Fetch": { "file": "target/internal/p/p.go", "line": 4 },
+    "Mark": { "file": "target/internal/p_test/ptest.go", "line": 4 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+package main
+
+import "example.com/target/internal/p_test"
+
+func main() { println(ptest.Mark()) }
+-- target/internal/p/p.go --
+package p
+
+// Fetch is called by a test of another package alone.
+func Fetch() int { return 2 }
+-- target/internal/p/p_test.go --
+package p
+
+import "testing"
+
+func TestNothing(t *testing.T) {}
+-- target/internal/p_test/ptest.go --
+package ptest
+
+// Mark is what the command calls.
+func Mark() int { return 1 }
+-- target/internal/p_test/ptest_test.go --
+package ptest
+
+import (
+	"testing"
+
+	"example.com/target/internal/p"
+)
+
+func TestFetch(t *testing.T) {
+	if p.Fetch()+Mark() != 3 {
+		t.Fail()
+	}
+}

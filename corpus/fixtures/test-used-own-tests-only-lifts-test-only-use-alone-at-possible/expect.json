@@ -1,0 +1,43 @@
+{
+  "name": "test-used-own-tests-only-lifts-test-only-use-alone-at-possible",
+  "description": "The rendering of test-used-own-tests-only-lifts-test-only-use-alone at the minimum confidence possible: the function the package's own tests call is reported at certain, the type only it names is unreachable at possible, and the test calling it is a test of dead code at possible.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Configure",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Settings",
+      "report": "DS1101",
+      "confidence": "possible",
+      "reachability_class": "possible",
+      "symbol_kind": "type",
+      "liveness_relation": "reachability"
+    },
+    {
+      "symbol": "Settings.Level",
+      "report": "none"
+    },
+    {
+      "symbol": "TestConfigure",
+      "report": "DS1103",
+      "confidence": "possible",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Get",
+      "report": "none"
+    }
+  ]
+}

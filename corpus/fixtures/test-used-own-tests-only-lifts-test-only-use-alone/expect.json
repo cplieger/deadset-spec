@@ -1,0 +1,34 @@
+{
+  "name": "test-used-own-tests-only-lifts-test-only-use-alone",
+  "description": "In a package only its own test files reach, the test-only cap is lifted from test-only use alone: a function only those tests call is reported at certain, while the type only that function names keeps its reachability finding at possible and the test of dead code keeps its confidence at possible, so the default minimum confidence withholds both. A field the function writes and the test reads is no subject of its own.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "Configure",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Settings",
+      "report": "none"
+    },
+    {
+      "symbol": "Settings.Level",
+      "report": "none"
+    },
+    {
+      "symbol": "TestConfigure",
+      "report": "none"
+    },
+    {
+      "symbol": "Get",
+      "report": "none"
+    }
+  ]
+}

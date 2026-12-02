@@ -1,0 +1,43 @@
+{
+  "name": "test-used-by-own-and-another-packages-tests",
+  "description": "A function its own package's tests and another package's tests both call is shared test-only use, so it stays at possible.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Fetch",
+      "report": "DS1102",
+      "confidence": "possible",
+      "reachability_class": "possible",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Unused",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Get",
+      "report": "none"
+    },
+    {
+      "symbol": "TestFetch",
+      "report": "DS1103",
+      "confidence": "possible",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "TestGet",
+      "report": "none"
+    }
+  ]
+}

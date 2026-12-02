@@ -1,0 +1,67 @@
+The Go rendering: the package of test-used-own-tests-only-package, and a third
+internal package whose function only the command package's internal live
+package's test calls. Nothing imports anything outside the standard library, so the rendering
+loads with no network access.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Fetch": { "file": "target/internal/githubrest/fetch.go", "line": 4 },
+    "Unused": { "file": "target/internal/githubrest/fetch.go", "line": 7 },
+    "Get": { "file": "target/internal/live/live.go", "line": 4 },
+    "New": { "file": "target/internal/fake/fake.go", "line": 4 },
+    "TestFetch": { "file": "target/internal/githubrest/fetch_test.go", "line": 5 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+package main
+
+import "example.com/target/internal/live"
+
+func main() { println(live.Get()) }
+-- target/internal/live/live.go --
+package live
+
+// Get is what the command calls.
+func Get() int { return 1 }
+-- target/internal/githubrest/fetch.go --
+package githubrest
+
+// Fetch is called by its own package's tests alone.
+func Fetch() int { return 2 }
+
+// Unused is called by nothing.
+func Unused() int { return 3 }
+-- target/internal/githubrest/fetch_test.go --
+package githubrest
+
+import "testing"
+
+func TestFetch(t *testing.T) {
+	if Fetch() != 2 {
+		t.Fail()
+	}
+}
+-- target/internal/fake/fake.go --
+package fake
+
+// New is called by another package's tests alone.
+func New() int { return 4 }
+-- target/internal/live/live_test.go --
+package live
+
+import (
+	"testing"
+
+	"example.com/target/internal/fake"
+)
+
+func TestGet(t *testing.T) {
+	if Get()+fake.New() != 5 {
+		t.Fail()
+	}
+}

@@ -83,7 +83,7 @@ What lowers its confidence:
 - `possible` ([`confidence.14`](../../contract/grammar/analysis/confidence.md)): A field the encoding-reflection class records only as filled by a callee outside the analyzed program.
 - `possible` ([`confidence.19`](../../contract/grammar/analysis/confidence.md)): A member of a type the program only decodes into, where a callee outside the analysis, or an any or unknown value, fills it.
 - `possible` ([`confidence.20`](../../contract/grammar/analysis/confidence.md)): A declaration of a TypeScript file only tests reach that is no test-support file, and each dead declaration it reaches through dead declarations.
-- `possible` ([`confidence.21`](../../contract/grammar/analysis/confidence.md)): A declaration of a Go package only tests reach that is no test-support package and that test code references, and each dead declaration it reaches or holds.
+- `possible` ([`confidence.21`](../../contract/grammar/analysis/confidence.md)): A declaration of a Go package only tests reach that is no test-support package and that another package's test code uses, that test code references, and each dead declaration it reaches or holds.
 - `possible` ([`confidence.23`](../../contract/grammar/analysis/confidence.md)): A member that only records of exemption classes whose confidence is possible hold.
 - `probable` ([`confidence.25`](../../contract/grammar/analysis/confidence.md)): A TypeScript declaration found dead under reachability alone, or a file only dead code imports, while ts.roots_complete is not true.
 - `probable` ([`confidence.26`](../../contract/grammar/analysis/confidence.md)): A finding the roots cap applies to, in a configuration that compiles a load by a computed path.
@@ -123,7 +123,7 @@ What lowers its confidence:
 - `possible` ([`confidence.14`](../../contract/grammar/analysis/confidence.md)): A field the encoding-reflection class records only as filled by a callee outside the analyzed program.
 - `possible` ([`confidence.19`](../../contract/grammar/analysis/confidence.md)): A member of a type the program only decodes into, where a callee outside the analysis, or an any or unknown value, fills it.
 - `possible` ([`confidence.20`](../../contract/grammar/analysis/confidence.md)): A declaration of a TypeScript file only tests reach that is no test-support file, and each dead declaration it reaches through dead declarations.
-- `possible` ([`confidence.21`](../../contract/grammar/analysis/confidence.md)): A declaration of a Go package only tests reach that is no test-support package and that test code references, and each dead declaration it reaches or holds.
+- `possible` ([`confidence.21`](../../contract/grammar/analysis/confidence.md)): A declaration of a Go package only tests reach that is no test-support package and that another package's test code uses, that test code references, and each dead declaration it reaches or holds.
 - `possible` ([`confidence.23`](../../contract/grammar/analysis/confidence.md)): A member that only records of exemption classes whose confidence is possible hold.
 - `probable` ([`confidence.25`](../../contract/grammar/analysis/confidence.md)): A TypeScript declaration found dead under reachability alone, or a file only dead code imports, while ts.roots_complete is not true.
 - `probable` ([`confidence.26`](../../contract/grammar/analysis/confidence.md)): A finding the roots cap applies to, in a configuration that compiles a load by a computed path.
@@ -163,7 +163,7 @@ What lowers its confidence:
 - `possible` ([`confidence.14`](../../contract/grammar/analysis/confidence.md)): A field the encoding-reflection class records only as filled by a callee outside the analyzed program.
 - `possible` ([`confidence.19`](../../contract/grammar/analysis/confidence.md)): A member of a type the program only decodes into, where a callee outside the analysis, or an any or unknown value, fills it.
 - `possible` ([`confidence.20`](../../contract/grammar/analysis/confidence.md)): A declaration of a TypeScript file only tests reach that is no test-support file, and each dead declaration it reaches through dead declarations.
-- `possible` ([`confidence.21`](../../contract/grammar/analysis/confidence.md)): A declaration of a Go package only tests reach that is no test-support package and that test code references, and each dead declaration it reaches or holds.
+- `possible` ([`confidence.21`](../../contract/grammar/analysis/confidence.md)): A declaration of a Go package only tests reach that is no test-support package and that another package's test code uses, that test code references, and each dead declaration it reaches or holds.
 - `possible` ([`confidence.23`](../../contract/grammar/analysis/confidence.md)): A member that only records of exemption classes whose confidence is possible hold.
 - `probable` ([`confidence.25`](../../contract/grammar/analysis/confidence.md)): A TypeScript declaration found dead under reachability alone, or a file only dead code imports, while ts.roots_complete is not true.
 - `probable` ([`confidence.26`](../../contract/grammar/analysis/confidence.md)): A finding the roots cap applies to, in a configuration that compiles a load by a computed path.

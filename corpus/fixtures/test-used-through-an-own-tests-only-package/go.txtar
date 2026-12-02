@@ -1,0 +1,121 @@
+The Go rendering: an internal package whose unexported helper only its own test
+calls, which calls an exported function calling a third internal package, beside
+functions only an example, an example without output, a fuzz callback, a
+benchmark and an uncalled test helper call. Nothing imports anything outside the standard library, so the rendering
+loads with no network access.
+
+-- fixture.json --
+{
+  "symbols": {
+    "helper": { "file": "target/internal/githubrest/helper.go", "line": 6 },
+    "Fetch": { "file": "target/internal/githubrest/helper.go", "line": 9 },
+    "Shown": { "file": "target/internal/githubrest/helper.go", "line": 12 },
+    "Compiled": { "file": "target/internal/githubrest/helper.go", "line": 15 },
+    "Fuzzed": { "file": "target/internal/githubrest/helper.go", "line": 18 },
+    "Timed": { "file": "target/internal/githubrest/helper.go", "line": 21 },
+    "Helped": { "file": "target/internal/githubrest/helper.go", "line": 24 },
+    "Do": { "file": "target/internal/inner/inner.go", "line": 4 },
+    "Sibling": { "file": "target/internal/inner/inner.go", "line": 7 },
+    "TestHelper": { "file": "target/internal/githubrest/helper_test.go", "line": 8 },
+    "ExampleShown": { "file": "target/internal/githubrest/helper_test.go", "line": 14 },
+    "ExampleCompiled": { "file": "target/internal/githubrest/helper_test.go", "line": 19 },
+    "FuzzFuzzed": { "file": "target/internal/githubrest/helper_test.go", "line": 23 },
+    "BenchmarkTimed": { "file": "target/internal/githubrest/helper_test.go", "line": 32 },
+    "unusedHelper": { "file": "target/internal/githubrest/helper_test.go", "line": 40 },
+    "Get": { "file": "target/internal/live/live.go", "line": 4 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+package main
+
+import "example.com/target/internal/live"
+
+func main() { println(live.Get()) }
+-- target/internal/live/live.go --
+package live
+
+// Get is what the command calls.
+func Get() int { return 1 }
+-- target/internal/githubrest/helper.go --
+package githubrest
+
+import "example.com/target/internal/inner"
+
+// helper is called by its own package's test alone.
+func helper() int { return Fetch() }
+
+// Fetch is called by helper alone.
+func Fetch() int { return inner.Do() }
+
+// Shown is called by an example with an output directive alone.
+func Shown() int { return 5 }
+
+// Compiled is called by an example without an output directive alone.
+func Compiled() int { return 6 }
+
+// Fuzzed is called by a fuzz callback alone.
+func Fuzzed(n int) int { return n }
+
+// Timed is called by a benchmark alone.
+func Timed() int { return 7 }
+
+// Helped is called by a test helper nothing calls.
+func Helped() int { return 8 }
+-- target/internal/githubrest/helper_test.go --
+package githubrest
+
+import (
+	"fmt"
+	"testing"
+)
+
+func TestHelper(t *testing.T) {
+	if helper() != 1 {
+		t.Fail()
+	}
+}
+
+func ExampleShown() {
+	fmt.Println(Shown())
+	// Output: 5
+}
+
+func ExampleCompiled() {
+	fmt.Println(Compiled())
+}
+
+func FuzzFuzzed(f *testing.F) {
+	f.Add(1)
+	f.Fuzz(func(t *testing.T, n int) {
+		if Fuzzed(n) != n {
+			t.Fail()
+		}
+	})
+}
+
+func BenchmarkTimed(b *testing.B) {
+	for b.Loop() {
+		if Timed() != 7 {
+			b.Fail()
+		}
+	}
+}
+
+func unusedHelper(t *testing.T) {
+	t.Helper()
+	if Helped() != 8 {
+		t.Fail()
+	}
+}
+-- target/internal/inner/inner.go --
+package inner
+
+// Do is called by githubrest.Fetch alone.
+func Do() int { return 1 }
+
+// Sibling is called by nothing.
+func Sibling() int { return 2 }

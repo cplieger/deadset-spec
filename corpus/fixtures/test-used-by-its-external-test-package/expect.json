@@ -1,0 +1,30 @@
+{
+  "name": "test-used-by-its-external-test-package",
+  "description": "The test files of a package's external test package in its directory are its own test files, so a function only they call is reported as test-only use at certain under the default minimum confidence.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "Fetch",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Unused",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Get",
+      "report": "none"
+    }
+  ]
+}

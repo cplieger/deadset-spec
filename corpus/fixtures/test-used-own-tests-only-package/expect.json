@@ -1,0 +1,30 @@
+{
+  "name": "test-used-own-tests-only-package",
+  "description": "An application package only its own test files reach, carrying no test evidence, is application code its own tests exercise: a function only those tests call is reported as test-only use at the class reachability gives it, certain, and is reported under the default minimum confidence, a function of it nothing calls is an unreachable export at certain, and the test calling only the first stays a test of dead code at possible, which the default withholds, and the function the command calls is reported nothing.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "Fetch",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Unused",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Get",
+      "report": "none"
+    }
+  ]
+}

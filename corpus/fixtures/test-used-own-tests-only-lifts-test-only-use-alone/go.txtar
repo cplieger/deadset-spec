@@ -1,0 +1,54 @@
+The Go rendering: an internal package whose function, which only its own test
+calls, writes a field that only that test reads. Nothing imports anything outside the standard library, so the rendering
+loads with no network access.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Configure": { "file": "target/internal/githubrest/store.go", "line": 10 },
+    "Settings": { "file": "target/internal/githubrest/store.go", "line": 4 },
+    "Settings.Level": { "file": "target/internal/githubrest/store.go", "line": 5 },
+    "TestConfigure": { "file": "target/internal/githubrest/store_test.go", "line": 5 },
+    "Get": { "file": "target/internal/live/live.go", "line": 4 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+package main
+
+import "example.com/target/internal/live"
+
+func main() { println(live.Get()) }
+-- target/internal/live/live.go --
+package live
+
+// Get is what the command calls.
+func Get() int { return 1 }
+-- target/internal/githubrest/store.go --
+package githubrest
+
+// Settings is what Configure returns.
+type Settings struct {
+	Level int
+}
+
+// Configure is called by its own package's tests alone and writes a field only
+// those tests read.
+func Configure() *Settings {
+	s := &Settings{}
+	s.Level = 1
+	return s
+}
+-- target/internal/githubrest/store_test.go --
+package githubrest
+
+import "testing"
+
+func TestConfigure(t *testing.T) {
+	if Configure().Level != 1 {
+		t.Fail()
+	}
+}
