@@ -50,6 +50,10 @@ func TestStaleMessageNamesWhatTheDeclarationReports(t *testing.T) {
 	held := []Finding{
 		{Code: "DS1802", Decl: "a.proto:4:3", Confidence: vocab.Probable, Withheld: WithheldByTypeError},
 	}
+	rooted := []Finding{
+		{Code: "DS1802", Decl: "a.proto:4:3", Confidence: vocab.Certain, Withheld: WithheldBySeverity},
+		{Code: "DS1802", Decl: "a.proto:4:3", Confidence: vocab.Certain, Withheld: WithheldByConfiguredRoot},
+	}
 	for _, c := range []struct {
 		name  string
 		site  []Record
@@ -60,6 +64,8 @@ func TestStaleMessageNamesWhatTheDeclarationReports(t *testing.T) {
 			"DS1802 at certain; DS1802 at certain, withheld by severity allow; DS1802 at possible, withheld by analysis.min_confidence; and DS1805 at certain"},
 		{name: "one-beside", site: site[:1], would: would[:1], want: "inline directive for DS1803 matches no current finding, and its declaration reports DS1802 at possible, withheld by analysis.min_confidence"},
 		{name: "held", site: site[:1], would: held, want: "inline directive for DS1803 matches no current finding, and its declaration reports DS1802 at probable, withheld by a type error"},
+		{name: "rooted", site: site[:1], would: rooted, want: "inline directive for DS1803 matches no current finding, and its declaration reports " +
+			"DS1802 at certain, withheld by a configured root; and DS1802 at certain, withheld by severity allow"},
 		{name: "nothing-beside", site: site[:1], would: would[6:], want: "inline directive for DS1803 matches no current finding"},
 		{name: "bound-to-nothing", site: []Record{{Code: "DS1801", Mechanism: Baseline}}, would: would, want: "baseline row for DS1801 matches no current finding"},
 	} {
