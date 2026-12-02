@@ -1,0 +1,61 @@
+The Go rendering: two modules. A dependency's generic returns its parameter as any, and the target
+asserts a fixed interface on the result.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/main.go", "line": 12 },
+    "item.Spare": { "file": "target/main.go", "line": 15 },
+    "counter.Reset": { "file": "target/main.go", "line": 24 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target runs an item boxed by the dependency.
+package main
+
+import "example.com/dep"
+
+type runner interface{ Run() int }
+
+// item is the type the program boxes.
+type item struct{ n int }
+
+// Run is called only through the assertion on the boxed value.
+func (i item) Run() int { return i.n }
+
+// Spare is never called.
+func (i item) Spare() int { return i.n }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	if r, ok := dep.Box(item{n: 3}).(runner); ok {
+		println(r.Run())
+	}
+	println(counter{n: 1}.count())
+}
+-- dep/dep.go --
+// Package dep boxes values.
+package dep
+
+// Box returns v as any.
+func Box[T any](v T) any { return v }
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0

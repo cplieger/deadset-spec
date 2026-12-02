@@ -1,0 +1,40 @@
+{
+  "name": "value-of-a-type-parameter-boxed-under-an-unknown-binding",
+  "description": "A value of a type parameter's type converted to an interface where the parameter's binding is unknown, here an argument built from another type parameter, converts every defined type of the target there, so an assertion on the result retains each method every type implements the asserted interface by, one of a type the program never converts included, while a method no asserted interface declares stays reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Run",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "item.Spare",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "other.Run",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "program-run-on-its-own-with-a-generic-and-no-assertion",
+  "description": "A program run on its own is part of the program: a generic it declares and instantiates is no package of unknown origin, so with no assertion to a type parameter anywhere the rule does not fire and a method nothing calls stays reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}

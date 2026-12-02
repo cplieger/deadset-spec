@@ -1,0 +1,35 @@
+The Go rendering: a file run on its own under the ignore tag declares and instantiates a generic of
+its own that asserts nothing.
+
+-- fixture.json --
+{
+  "symbols": {
+    "counter.Reset": { "file": "target/main.go", "line": 11 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target counts.
+package main
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() { println(counter{n: 1}.count()) }
+-- target/tool.go --
+//go:build ignore
+
+package main
+
+func id[T any](v T) T { return v }
+
+func main() { println(id(1)) }

@@ -1,0 +1,23 @@
+{
+  "name": "errors-as-taken-as-a-value-in-an-unused-test-helper",
+  "description": "A reference to errors.As other than as a call's callee fires the rule for an assertion to a type parameter wherever it is written, an unused helper of a test file included, and the retention it makes has production standing, so a method a test file declares is retained under a production run too. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    },
+    {
+      "symbol": "probe.Spare",
+      "report": "none"
+    },
+    {
+      "symbol": "helper",
+      "report": "DS1002",
+      "confidence": "certain"
+    }
+  ]
+}

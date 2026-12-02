@@ -1,0 +1,47 @@
+The Go rendering: database/sql's Null[T].Value converts the value it holds to any and asserts
+driver.Valuer on it, so the held type's Value method runs only through that standard-library code.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Value": { "file": "target/main.go", "line": 13 },
+    "item.Spare": { "file": "target/main.go", "line": 16 },
+    "counter.Reset": { "file": "target/main.go", "line": 25 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target reads a value through sql.Null.
+package main
+
+import (
+	"database/sql"
+	"database/sql/driver"
+)
+
+// item is the type sql.Null holds.
+type item struct{ n int }
+
+// Value is called only by sql.Null[item].Value, through its assertion.
+func (i item) Value() (driver.Value, error) { return int64(i.n), nil }
+
+// Spare is never called.
+func (i item) Spare() int { return i.n }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	v, err := sql.Null[item]{V: item{n: 3}, Valid: true}.Value()
+	println(v.(int64), err == nil)
+	println(counter{n: 1}.count())
+}

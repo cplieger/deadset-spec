@@ -1,0 +1,45 @@
+The Go rendering: a generic helper tells whether a value satisfies an interface it is instantiated
+with; nothing calls the interface's method, and deleting it changes the answer for a value without it.
+
+-- fixture.json --
+{
+  "symbols": {
+    "runner.Run": { "file": "target/main.go", "line": 5 },
+    "counter.Reset": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target tells which values satisfy runner.
+package main
+
+// runner is the interface the helper is instantiated with.
+type runner interface{ Run() }
+
+// item satisfies runner.
+type item struct{}
+
+// Run makes item a runner.
+func (item) Run() { println("run") }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func is[T any](x any) bool {
+	_, ok := x.(T)
+	return ok
+}
+
+func main() {
+	println(is[runner](item{}), is[runner](0))
+	println(counter{n: 1}.count())
+}

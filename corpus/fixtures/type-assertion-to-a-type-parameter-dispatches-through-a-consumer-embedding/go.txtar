@@ -1,0 +1,54 @@
+The Go rendering: a loaded consumer embeds the target's interface in a struct and calls its promoted
+method through a generic helper's assertion.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Shower.Show": { "file": "target/api/api.go", "line": 5 },
+    "item.Show": { "file": "target/api/api.go", "line": 10 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/api/api.go --
+// Package api declares an interface and a value of it.
+package api
+
+// Shower is embedded by the consumer.
+type Shower interface{ Show() int }
+
+type item struct{}
+
+// Show is called only through the consumer's promoted call.
+func (item) Show() int { return 3 }
+
+// Value is a Shower.
+func Value() Shower { return item{} }
+-- target/main.go --
+// Command target hands out a value of its interface.
+package main
+
+import "example.com/target/api"
+
+func main() { println(api.Value() != nil) }
+-- consumer/go.mod --
+module example.com/consumer
+
+go 1.27.0
+
+require example.com/target v0.0.0
+
+replace example.com/target => ../target
+-- consumer/main.go --
+// Command consumer calls the target's method through its own embedding.
+package main
+
+import "example.com/target/api"
+
+type relay struct{ api.Shower }
+
+func as[T any](x any) T { return x.(T) }
+
+func main() { println(as[interface{ Show() int }](relay{api.Value()}).Show()) }

@@ -1,0 +1,18 @@
+{
+  "name": "type-assertion-to-a-type-parameter-in-an-ignore-tool-with-custom-tag",
+  "description": "A file of package main whose build constraint names the ignore tag together with another condition, here ignore && tools, can run by name though no configuration the run reads compiles it, so the run counts it as an unread program that may assert any interface, and the rule for an assertion to a type parameter fires. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Run",
+      "report": "none"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    }
+  ]
+}

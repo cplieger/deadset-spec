@@ -1,0 +1,33 @@
+{
+  "name": "value-of-a-type-parameter-boxed-by-a-standard-library-method",
+  "description": "A method of a standard-library generic type that converts its type parameter's value to an interface, as sql.Null[T].Value does, converts the type argument at each instantiation the program writes, held by the code that instantiates it, and the package's own assertions on that value retain the methods the type implements them by, while a method no assertion reaches stays reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Value",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "item.Spare",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}

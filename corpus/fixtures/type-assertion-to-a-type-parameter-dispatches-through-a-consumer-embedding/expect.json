@@ -1,0 +1,21 @@
+{
+  "name": "type-assertion-to-a-type-parameter-dispatches-through-a-consumer-embedding",
+  "description": "When the rule fires, a method of a target interface is retained though only a loaded consumer's struct embeds the interface and dispatches its promoted call through an assertion to a type parameter. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "consumers": [
+    "consumer"
+  ],
+  "expect": [
+    {
+      "symbol": "Shower.Show",
+      "report": "none"
+    },
+    {
+      "symbol": "item.Show",
+      "report": "none"
+    }
+  ]
+}

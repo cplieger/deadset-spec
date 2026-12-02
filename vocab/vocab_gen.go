@@ -780,7 +780,7 @@ const (
 )
 
 var exemptionClasses = []ExemptionClass{
-	{Name: InterfaceSatisfaction, Languages: []Language{Go, TS}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"method", "field"}, TS: []string{"method", "class-member"}}},
+	{Name: InterfaceSatisfaction, Languages: []Language{Go, TS}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"method", "field", "interface-method"}, TS: []string{"method", "class-member"}}},
 	{Name: EncodingReflection, Languages: []Language{Go}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"field", "method"}}},
 	{Name: FormatVerbContract, Languages: []Language{Go}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"method", "field"}}},
 	{Name: ErrorsDuckTyping, Languages: []Language{Go}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"method"}}},

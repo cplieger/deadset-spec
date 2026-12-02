@@ -1,0 +1,51 @@
+The Go rendering: a test file's helper nothing calls takes errors.As as a value, and the test file
+declares a type with a method nothing calls.
+
+-- fixture.json --
+{
+  "symbols": {
+    "counter.Reset": { "file": "target/main.go", "line": 11 },
+    "probe.Spare": { "file": "target/main_test.go", "line": 10 },
+    "helper": { "file": "target/main_test.go", "line": 12 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target counts.
+package main
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() { println(counter{n: 1}.count()) }
+-- target/main_test.go --
+package main
+
+import (
+	"errors"
+	"testing"
+)
+
+type probe struct{}
+
+func (probe) Spare() {}
+
+func helper() bool {
+	as := errors.As
+	return as(nil, new(error))
+}
+
+func TestCount(t *testing.T) {
+	if (counter{n: 2}).count() != 2 {
+		t.Fatal("count")
+	}
+}

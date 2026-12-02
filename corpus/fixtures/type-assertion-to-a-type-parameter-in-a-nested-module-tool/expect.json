@@ -1,0 +1,18 @@
+{
+  "name": "type-assertion-to-a-type-parameter-in-a-nested-module-tool",
+  "description": "A program run on its own in a nested module below the target counts as the target's own programs do: its assertion to a type parameter, or the run's not reading it, fires the rule. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Run",
+      "report": "none"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    }
+  ]
+}

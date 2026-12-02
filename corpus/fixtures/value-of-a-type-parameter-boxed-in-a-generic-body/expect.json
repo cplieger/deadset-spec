@@ -1,0 +1,33 @@
+{
+  "name": "value-of-a-type-parameter-boxed-in-a-generic-body",
+  "description": "A value of a type parameter's type converted to an interface converts each type argument an instantiation binds the parameter to, at that site, so an assertion on the interface it reaches retains the methods that type implements it by, while a method no asserted interface declares, and a method of a type never converted, stays reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Run",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "item.Spare",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}
