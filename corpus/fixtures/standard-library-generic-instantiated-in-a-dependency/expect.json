@@ -1,0 +1,24 @@
+{
+  "name": "standard-library-generic-instantiated-in-a-dependency",
+  "description": "A dependency's call instantiating a standard-library generic with a type parameter, where that function asserts on its type parameter, fires the rule as the same call in the program's own source does. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "label.Show",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    }
+  ]
+}

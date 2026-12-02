@@ -1,0 +1,65 @@
+The Go rendering: two modules. A dependency's generic function instantiates encoding/json/v2's
+MarshalFunc with its own type parameter, and the target instantiates it with an interface.
+
+-- fixture.json --
+{
+  "symbols": {
+    "label.Show": { "file": "target/main.go", "line": 13 },
+    "counter.Reset": { "file": "target/main.go", "line": 25 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target marshals a document through the dependency's encoder.
+package main
+
+import "example.com/dep"
+
+// shower is the interface the encoder is instantiated with.
+type shower interface{ Show() string }
+
+// label is the field type the encoder formats.
+type label struct{ s string }
+
+// Show is called only through MarshalFunc's assertion.
+func (l label) Show() string { return "<" + l.s + ">" }
+
+// doc is the document the program marshals.
+type doc struct{ L label }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	b, err := dep.Encode[shower](doc{L: label{s: "x"}}, func(s shower) string { return s.Show() })
+	println(string(b), err == nil)
+	println(counter{n: 1}.count())
+}
+-- dep/dep.go --
+// Package dep encodes through a marshal function.
+package dep
+
+import "encoding/json/v2"
+
+// Encode marshals v, formatting every T it holds with f.
+func Encode[T any](v any, f func(T) string) ([]byte, error) {
+	m := json.MarshalFunc(func(t T) ([]byte, error) { return []byte(`"` + f(t) + `"`), nil })
+	return json.Marshal(v, json.WithMarshalers(m))
+}
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0

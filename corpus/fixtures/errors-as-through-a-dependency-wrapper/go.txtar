@@ -1,0 +1,62 @@
+The Go rendering: two modules. A dependency's non-generic function hands errors.As a target typed
+any, which the target fills with a pointer to an interface.
+
+-- fixture.json --
+{
+  "symbols": {
+    "failure.Resume": { "file": "target/main.go", "line": 13 },
+    "counter.Reset": { "file": "target/main.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target resumes an error through the dependency's wrapper.
+package main
+
+import "example.com/dep"
+
+// failure is the error the program wraps.
+type failure struct{}
+
+// Error makes failure an error.
+func (failure) Error() string { return "failure" }
+
+// Resume is called only through the target errors.As fills.
+func (failure) Resume() int { return 7 }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	var err error = failure{}
+	var r interface{ Resume() int }
+	if dep.AsAny(err, &r) {
+		println(r.Resume())
+	}
+	println(counter{n: 1}.count())
+}
+-- dep/dep.go --
+// Package dep wraps errors.As.
+package dep
+
+import "errors"
+
+// AsAny is errors.As with a target of any type.
+func AsAny(err error, target any) bool { return errors.As(err, target) }
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0
