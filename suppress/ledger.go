@@ -70,7 +70,7 @@ func (f *Finding) claim() string { return string(f.Code) + "\x00" + f.ID }
 // finding; what withholds a finding it claims is the finding's Withheld.
 type Dials struct {
 	// Allows reports whether the configuration sets one code's severity to
-	// allow.
+	// allow; nil sets none.
 	Allows func(code vocab.Code) bool
 
 	// Holds reports whether a hold withholds every finding of one code this run,
@@ -78,6 +78,13 @@ type Dials struct {
 	// nil holds none.
 	Holds func(code vocab.Code) bool
 }
+
+// allows reads the severity dial of d for code; a nil d or a nil Allows sets
+// no code to allow.
+func allows(d *Dials, code vocab.Code) bool { return d != nil && d.Allows != nil && d.Allows(code) }
+
+// holds reads the hold of d for code; a nil d or a nil Holds holds no code.
+func holds(d *Dials, code vocab.Code) bool { return d != nil && d.Holds != nil && d.Holds(code) }
 
 // Verdict is what a record did.
 type Verdict string
@@ -140,7 +147,7 @@ func Decide(records []Record, would []Finding, dials *Dials) *Ledger {
 // and is the record's verdict. bound is every declaration the record's entry or
 // row resolved to, its own included.
 func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *Dials) Verdict {
-	held := dials != nil && dials.Holds != nil && dials.Holds(record.Code)
+	held := holds(dials, record.Code)
 	var claimed []*Finding
 	for j := range would {
 		if found := &would[j]; !l.Withheld(found) && pairs(record, bound, found) {
@@ -148,7 +155,7 @@ func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *
 		}
 	}
 	if len(claimed) == 0 {
-		if held || record.Bound != "" && dials.Allows(record.Code) {
+		if held || record.Bound != "" && allows(dials, record.Code) {
 			return Dormant
 		}
 		return Stale

@@ -2,10 +2,10 @@
   "schema_version": "9.0.0",
   "contract_version": "8.0.0",
   "analyzer": {
-    "name": "deadset-go",
+    "name": "deadset-ts",
     "version": "1.0.0",
     "languages": [
-      "go"
+      "ts"
     ],
     "schema_versions_accepted": [
       "9.0.0"
@@ -13,7 +13,7 @@
     "conformance": {
       "corpus_version": "1.0.0",
       "result": "pass",
-      "digest": "sha256:fb237604539ae340a82c566bac533eff435e19596423b1990a5f7533d07d6593"
+      "digest": "sha256:5d9fa39c056cdd7d8effd6e8add4ff8f80648c0a3a5ec0c1741085e82bf67937"
     }
   },
   "target": {
@@ -23,7 +23,7 @@
   },
   "configurations": [
     {
-      "id": "linux-amd64",
+      "id": "default",
       "os": "linux",
       "arch": "amd64",
       "tags": []
@@ -37,93 +37,89 @@
   },
   "findings": [
     {
-      "code": "DS1501",
-      "kind": "unnecessary-export",
-      "language": "go",
+      "code": "DS1002",
+      "kind": "unused-unexported",
+      "language": "ts",
       "position": {
-        "path": "internal/store/store.go",
-        "line": 4,
-        "column": 6,
-        "end_line": 4
+        "path": "web/src/decode.ts",
+        "line": 5,
+        "column": 10,
+        "end_line": 11
       },
       "symbol": {
-        "ref": "go://example.com/app/internal/store#Local",
-        "kind": "type",
-        "name": "Local",
-        "parent": "go://example.com/app/internal/store#",
-        "exported": true,
-        "size_lines": 1,
-        "objectpath": "Local"
+        "ref": "ts://@example/app/src/decode.ts#decodeServerEvent",
+        "kind": "function",
+        "name": "decodeServerEvent",
+        "parent": "ts://@example/app/src/decode.ts#",
+        "exported": false,
+        "size_lines": 7
       },
       "reachability_class": "certain",
       "confidence": "certain",
+      "liveness_relation": "reference-counting",
       "test_only": false,
       "generated": false,
       "component": {
-        "id": "deadset-go/c-2",
-        "root": true,
-        "symbol_count": 1,
-        "deletable_lines": 0
+        "id": "deadset-ts/c-1",
+        "root": false,
+        "symbol_count": 2,
+        "deletable_lines": 12
       },
       "retained_by": [],
       "configurations": [
-        "linux-amd64"
+        "default"
       ],
       "consumers_loaded": [],
-      "fixability": "narrowable",
-      "severity": "warn",
-      "message": "exported type Local is referenced only inside the file that declares it",
-      "details": {
-        "narrower_visibility": "file"
-      }
+      "fixability": "deletable",
+      "severity": "deny",
+      "message": "unexported function has no reference in the target",
+      "details": {}
     }
   ],
   "edge_evaluations": [
     {
       "edge": "wire/ServerEvent",
-      "side": "provides",
-      "symbol": "go://example.com/app/internal/wire#ServerEvent",
+      "side": "used_by",
+      "symbol": "ts://@example/app/src/wire.ts#ServerEvent",
       "state": "dead",
       "finding": {
-        "code": "DS1501",
-        "kind": "unnecessary-export",
-        "language": "go",
+        "code": "DS1001",
+        "kind": "unused-exported",
+        "language": "ts",
         "position": {
-          "path": "internal/wire/wire.go",
-          "line": 14,
-          "column": 6,
-          "end_line": 21
+          "path": "web/src/wire.ts",
+          "line": 8,
+          "column": 18,
+          "end_line": 12
         },
         "symbol": {
-          "ref": "go://example.com/app/internal/wire#ServerEvent",
-          "kind": "type",
+          "ref": "ts://@example/app/src/wire.ts#ServerEvent",
+          "kind": "interface",
           "name": "ServerEvent",
-          "parent": "go://example.com/app/internal/wire#",
+          "parent": "ts://@example/app/src/wire.ts#",
           "exported": true,
-          "size_lines": 8,
-          "objectpath": "ServerEvent"
+          "size_lines": 5
         },
         "reachability_class": "certain",
         "confidence": "certain",
+        "liveness_relation": "reference-counting",
         "test_only": false,
         "generated": false,
         "component": {
-          "id": "deadset-go/c-1",
+          "id": "deadset-ts/c-1",
           "root": true,
-          "symbol_count": 1,
-          "deletable_lines": 0
+          "symbol_count": 2,
+          "deletable_lines": 12
         },
         "retained_by": [],
         "configurations": [
-          "linux-amd64"
+          "default"
         ],
         "consumers_loaded": [],
-        "fixability": "narrowable",
-        "severity": "warn",
-        "message": "exported type ServerEvent is referenced only inside the package that declares it",
-        "details": {
-          "narrower_visibility": "package"
-        }
+        "fixability": "deletable",
+        "severity": "deny",
+        "message": "exported interface has no reference in the target and none from any loaded consumer",
+        "details": {}
       }
     }
   ],
@@ -132,8 +128,8 @@
   "excluded_by_cgo": [],
   "test_file_rules": [
     {
-      "rule": "go-test-suffix",
-      "matched": 3
+      "rule": "ts-test-suffix",
+      "matched": 2
     }
   ],
   "type_error_skips": [],
@@ -144,8 +140,8 @@
     "findings": 1,
     "by_severity": {
       "allow": 0,
-      "warn": 1,
-      "deny": 0
+      "warn": 0,
+      "deny": 1
     },
     "deletable_lines": 0,
     "suppressions_in_effect": 0,

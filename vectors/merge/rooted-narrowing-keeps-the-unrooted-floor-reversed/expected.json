@@ -118,14 +118,14 @@
         "size_lines": 7
       },
       "reachability_class": "certain",
-      "confidence": "certain",
+      "confidence": "possible",
       "liveness_relation": "reference-counting",
       "test_only": false,
       "generated": false,
       "component": {
-        "id": "deadset-ts/c-1",
+        "id": "deadset-go/c-1",
         "root": false,
-        "symbol_count": 2,
+        "symbol_count": 3,
         "deletable_lines": 12
       },
       "retained_by": [],
@@ -158,14 +158,14 @@
         "size_lines": 5
       },
       "reachability_class": "certain",
-      "confidence": "certain",
+      "confidence": "possible",
       "liveness_relation": "reference-counting",
       "test_only": false,
       "generated": false,
       "component": {
-        "id": "deadset-ts/c-1",
+        "id": "deadset-go/c-1",
         "root": true,
-        "symbol_count": 2,
+        "symbol_count": 3,
         "deletable_lines": 12
       },
       "retained_by": [],

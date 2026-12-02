@@ -53,6 +53,7 @@ For each input report, in any order:
 8. If it comes with a facts document whose `analyzer.name` or `analyzer.version` differs from its own, exit with code 3 and name the report and both values.
 9. If its facts document's `language` is not a language its `analyzer.languages` names, exit with code 3 and name the report and the language.
 10. If a finding its facts document carries, as a record's `finding` or in its `carried`, names a `component.id` or a `symbol.ref` that a finding of the report names, exit with code 3 and name the report, the identifier or the reference. A facts finding is by construction one the report does not hold ([`analysis/bindings.md`](analysis/bindings.md), `bindings.18`), so a document that restates, alters or duplicates a reported finding is refused rather than read.
+11. If a finding of its `findings`, the finding of an entry of its `edge_evaluations`, a finding its facts document carries, or a record of its `stale_suppressions` names a `language` its `analyzer.languages` does not name, exit with code 3 and name the report and the language. An edge side's `symbol`, a peer endpoint that may name another language, is not checked. A record of `stale_suppressions` names the language its `symbol`'s scheme names.
 
 The identity members of two entries are compared as JSON values: two objects are equal when they hold the same members with equal values, in any order, and two arrays when they hold equal elements in the same order. Admission runs over every report before any other step. A failure here produces no merged report. Exit code: 3.
 
@@ -109,7 +110,7 @@ The binding joins take part in the component union below, before the edge joins,
 
 Exit code: 3 under rule 1; otherwise none.
 
-**Rooted languages.** Once every finding is carried and every pending finding is resolved, remove from `findings` every finding of `unnecessary-export` or `unnecessary-exposure` whose `language` the caller's `rooted_languages` names, a carried one and a promoted one alike, so an analyzer that implements an earlier contract cannot publish narrowing advice for a rooted target. The removal follows the fixpoint and precedes the component union, so a pending narrowing finding still decides its edge as a dead side, the finding of a paired side it promotes stays reported, and no removed finding joins a component. Nothing else changes: the components, the totals and the verdict are computed over what remains. Exit code: none.
+**Rooted languages.** After the component union, remove from `findings` every `unnecessary-export` and `unnecessary-exposure` finding whose `language` the caller's `rooted_languages` names, carried or promoted, and every component listing no remaining finding names; and remove from `stale_suppressions` every record of either code whose symbol's scheme names such a language, because that record is dormant ([`suppression.md`](suppression.md)). Every step before this one runs as with no rooted language, so every edge, component identifier, count and confidence is the one an unrooted merge computes from the same admitted inputs. The `withheld` counts leave the removed findings out. The totals and the verdict are computed over what remains. Exit code: none.
 
 ### Step 5: Stale edges
 
@@ -184,6 +185,8 @@ merge(reports, accepted_schema_range, caller) -> (report, exit_code)
                   or a language r does not name                 -> exit 3
                   a finding r's facts carry names a component
                   or a symbol a finding of r names              -> exit 3
+                  a finding or stale record r owns names a
+                  language r.analyzer.languages does not        -> exit 3
 2. Union.       carry every finding, stale suppression and declared gap,
                 without deduplication, but no DS9004 for a configured
                 string a report that reads it holds no DS9004 for
@@ -209,8 +212,6 @@ merge(reports, accepted_schema_range, caller) -> (report, exit_code)
                     no schema record of i, or one reads live, or
                     an implementer its via names reads live
                                          -> add comp(i) to dropped
-                withhold every DS1501 and DS1502 finding, carried or
-                promoted, whose language caller.rooted_languages names
                 count in withheld, at each confidence c below the
                 minimum from the highest, every finding a resolution
                 with minimum c promotes and none with a higher one does
@@ -227,6 +228,10 @@ merge(reports, accepted_schema_range, caller) -> (report, exit_code)
                 a unioned component takes the lowest confidence of its
                 non-test-only roots; a component not dropped counts
                 no finding a dropped component also carries
+                after the union, withhold every DS1501 and DS1502
+                finding, carried or promoted, whose language
+                caller.rooted_languages names, and every DS9003 of
+                either code whose symbol's scheme it names
 5. Stale edges. for each edge with a side whose every evaluation is absent:
                   emit one DS9005
 6. Order.       sort findings, stale_suppressions and declared_gaps by the

@@ -118,6 +118,26 @@ func TestDecideHoldsARecordOfAHeldCodeDormant(t *testing.T) {
 	}
 }
 
+// A nil Dials, or a Dials with a nil predicate, reads every predicate as false:
+// a record of an unheld code that matches nothing is stale, and no field panics.
+func TestDecideReadsAMissingDialAsFalse(t *testing.T) {
+	t.Parallel()
+
+	found := declaration(vocab.UnusedExported, "go://x#F", 3)
+	records := []Record{
+		record(vocab.UnusedExported, "go://x#F", found.Decl, Ignore, 1),
+		record(vocab.UnusedUnexported, "go://x#g", "a.go:7:6", Ignore, 2),
+		record(vocab.UnnecessaryExport, "go://x#gone", "", Baseline, 1),
+	}
+	holdsNarrowing := Dials{Holds: func(code vocab.Code) bool { return code == vocab.UnnecessaryExport }}
+	if got, want := Decide(records, []Finding{found}, &holdsNarrowing).Verdicts, []Verdict{InEffect, Stale, Dormant}; !slices.Equal(got, want) {
+		t.Errorf("Decide with Holds alone = %v, want %v", got, want)
+	}
+	if got, want := Decide(records, []Finding{found}, nil).Verdicts, []Verdict{InEffect, Stale, Stale}; !slices.Equal(got, want) {
+		t.Errorf("Decide with nil dials = %v, want %v", got, want)
+	}
+}
+
 // A dependency row is reached by an entry naming its reference and file, never
 // by a directive, and no record reaches another row of a document.
 func TestDecideReachesADependencyRowByItsReferenceAlone(t *testing.T) {

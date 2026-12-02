@@ -1,0 +1,5 @@
+analyzer deadset-go 1.0.0
+analyzer deadset-ts 1.0.0
+deadset-ignore.json:10:5 DS9003 deadset-go
+deadset-ignore.json:16:5 DS9003 deadset-ts
+0 findings, 2 stale, 0 omitted

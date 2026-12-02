@@ -471,7 +471,9 @@ const (
 	traceDroppedBesideDeadPair   = "a component pending beside a dead pair, dropped by a pair that is "
 	traceEdgeAbsent              = "an edge side every evaluation reports absent"
 	traceRootMatchedElsewhere    = "an unmatched root another analyzer reading it matched, not carried"
-	traceRootedNarrowing         = "a narrowing finding of a rooted language, withheld"
+	traceRootedNarrowing         = "a narrowing finding of a rooted language, withheld after the union"
+	traceRootedRecord            = "a stale narrowing record of a rooted language, dormant"
+	traceForeignLanguage         = "a report owning a finding or a record of a language it does not name"
 	tracePromotedOnce            = "a finding two dead evaluations carry, promoted once"
 	traceJoinedConfidence        = "a joined component's finding lowered to its roots' lowest confidence"
 	traceFreeTextMerged          = "two entries under one id whose free text alone differs, the first kept, in "
@@ -495,6 +497,9 @@ func referenceMerge(inputs []mergeInput, accepted []string, caller mergeCaller, 
 	for _, in := range inputs {
 		for _, r := range in.report.get("stale_suppressions").items {
 			trace.hit(traceStaleSuppression)
+			if dormantNarrowingRecord(r, caller.RootedLanguages, trace) {
+				continue
+			}
 			stale = append(stale, carried(r, in.name, ""))
 		}
 		for _, r := range in.report.get("declared_gaps").items {
@@ -566,7 +571,6 @@ func resolveStep(inputs []mergeInput, evaluations []referenceEvaluation, minimum
 		return nil, nil, nil, nil, err
 	}
 	promoted = promoteBindings(promoted, pass, trace)
-	promoted = slices.DeleteFunc(promoted, func(p promotion) bool { return rootedNarrowing(p.finding, rooted, trace) })
 	matched := matchedRoots(inputs)
 	var findings []*jsonValue
 	for _, in := range inputs {
@@ -581,9 +585,6 @@ func resolveStep(inputs []mergeInput, evaluations []referenceEvaluation, minimum
 				trace.hit(traceRootMatchedElsewhere)
 				continue
 			}
-			if rootedNarrowing(f, rooted, trace) {
-				continue
-			}
 			findings = append(findings, carried(f, in.name, "details"))
 		}
 	}
@@ -592,20 +593,82 @@ func resolveStep(inputs []mergeInput, evaluations []referenceEvaluation, minimum
 		findings = append(findings, p.finding)
 	}
 	joined := unionComponents(findings, promoted, pass, trace)
+	findings = slices.DeleteFunc(findings, func(f *jsonValue) bool { return rootedNarrowing(f, rooted, trace) })
+	promoted = slices.DeleteFunc(promoted, func(p promotion) bool { return rootedNarrowing(p.finding, rooted, nil) })
 	return findings, promoted, joined, pass, nil
 }
 
 // rootedNarrowing reports whether the merge withholds f as the rooted-languages
-// paragraph of merge.md's step 4 states: a finding of unnecessary-export or
-// unnecessary-exposure whose language the caller's rooted_languages names.
+// paragraph of merge.md's step 4 states: after the component union, a finding of
+// unnecessary-export or unnecessary-exposure whose language the caller's
+// rooted_languages names.
 func rootedNarrowing(f *jsonValue, rooted []string, trace mergeTrace) bool {
-	code := f.get("code").str()
-	if (code != "DS1501" && code != "DS1502") || !slices.Contains(rooted, f.get("language").str()) {
+	if !narrowingCode(f.get("code").str()) || !slices.Contains(rooted, f.get("language").str()) {
 		return false
 	}
 	trace.hit(traceRootedNarrowing)
 	return true
 }
+
+// dormantNarrowingRecord reports whether the merge removes the stale record r as
+// the rooted-languages paragraph states: a record of either narrowing code whose
+// symbol's scheme names a rooted language is dormant, never stale. Every
+// reference names its scheme (finding.schema.json's reference pattern).
+func dormantNarrowingRecord(r *jsonValue, rooted []string, trace mergeTrace) bool {
+	if !narrowingCode(r.at("entry", "code").str()) || !slices.Contains(rooted, schemeOf(r.get("symbol").str())) {
+		return false
+	}
+	trace.hit(traceRootedRecord)
+	return true
+}
+
+// schemeOf is the language a symbol reference names by its scheme.
+func schemeOf(ref string) string {
+	scheme, _, _ := strings.Cut(ref, "://")
+	return scheme
+}
+
+// admitLanguages runs admission rule 11 over one input: every finding the report
+// owns, carried, pending on an edge or in its facts document, and every stale
+// record, names a language the report's analyzer.languages names. The symbol of
+// an edge side is a peer endpoint and is not read.
+func admitLanguages(in mergeInput, trace mergeTrace) error {
+	names := func(language string) bool {
+		return slices.ContainsFunc(in.report.at("analyzer", "languages").items, func(l *jsonValue) bool { return l.str() == language })
+	}
+	owned := slices.Clone(in.report.get("findings").items)
+	for _, e := range in.report.get("edge_evaluations").items {
+		if f := e.get("finding"); f != nil {
+			owned = append(owned, f)
+		}
+	}
+	if in.facts != nil {
+		for _, b := range in.facts.get("bindings").items {
+			if c := b.get("carried"); c != nil {
+				owned = append(owned, c.items...)
+			}
+			if f := b.get("finding"); f != nil {
+				owned = append(owned, f)
+			}
+		}
+	}
+	for _, f := range owned {
+		if language := f.get("language").str(); !names(language) {
+			trace.hit(traceForeignLanguage)
+			return fmt.Errorf("%s: it carries a %s finding of %s, a language its analyzer.languages does not name", in.file, f.get("code").str(), language)
+		}
+	}
+	for _, r := range in.report.get("stale_suppressions").items {
+		if language := schemeOf(r.get("symbol").str()); !names(language) {
+			trace.hit(traceForeignLanguage)
+			return fmt.Errorf("%s: it carries a stale record of %s, a language its analyzer.languages does not name", in.file, language)
+		}
+	}
+	return nil
+}
+
+// narrowingCode reports whether code is unnecessary-export or unnecessary-exposure.
+func narrowingCode(code string) bool { return code == "DS1501" || code == "DS1502" }
 
 // withheldBelow is binding rule 3's withheld count: for each confidence below the minimum, from
 // the highest, every finding a merge with that minimum promotes and no merge with a higher one
@@ -656,6 +719,9 @@ func admit(inputs []mergeInput, accepted []string, trace mergeTrace) error {
 			return fmt.Errorf("%s: %s omitted %d findings", in.file, in.name, omitted)
 		}
 		if err := admitFacts(in, trace); err != nil {
+			return err
+		}
+		if err := admitLanguages(in, trace); err != nil {
 			return err
 		}
 	}

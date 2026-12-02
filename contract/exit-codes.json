@@ -137,7 +137,7 @@
         {
           "class": "unadmitted-analyzer",
           "products": ["deadset"],
-          "meaning": "An analyzer the run would run is not admitted: its describe verb fails or prints no document the describe schema admits, the description names another analyzer, does not claim every language the run hands it, reads no report schema version the run accepts or records no conformance pass, or an acquired artifact's digest does not match the digest its provider entry names.",
+          "meaning": "An analyzer the run would run is not admitted: its describe verb fails or prints no document the describe schema admits, the description names another analyzer, does not claim every language the run hands it, reads no report schema version the run accepts or records no conformance pass, or an acquired artifact's digest does not match the digest its provider entry names, or its report names in `analyzer.languages` a language the run did not hand it.",
           "fix": "Name the analyzer and the check it fails, and tell the user to install a release of it the run admits."
         },
         {
