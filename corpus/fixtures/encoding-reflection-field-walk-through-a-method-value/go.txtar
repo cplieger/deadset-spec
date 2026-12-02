@@ -58,11 +58,11 @@ sibling the walk never reaches, and a value Interface returns that fmt prints.
       "file": "target/rows.go",
       "line": 109
     },
-    "R18.r18U.String": {
+    "R18.r18U.Label": {
       "file": "target/rows.go",
       "line": 113
     },
-    "R19.r19T.String": {
+    "R19.r19T.Label": {
       "file": "target/rows.go",
       "line": 122
     },
@@ -296,7 +296,7 @@ func (r18T) String() string { return "r18t" }
 
 type r18U struct{}
 
-func (r18U) String() string { return "r18u" }
+func (r18U) Label() string { return "r18u" }
 
 type r18S struct {
 	A r18T
@@ -305,7 +305,7 @@ type r18S struct {
 
 type r19T struct{}
 
-func (r19T) String() string { return "r19" }
+func (r19T) Label() string { return "r19" }
 
 type r19S struct{ A r19T }
 

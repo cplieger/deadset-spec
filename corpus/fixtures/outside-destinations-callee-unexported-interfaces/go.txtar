@@ -10,7 +10,7 @@ target requires and replaces, so the rendering loads with no network access.
     "config.JSONSchema": { "file": "target/main.go", "line": 10 },
     "config.JSONSchemaExtend": { "file": "target/main.go", "line": 13 },
     "config.Describe": { "file": "target/main.go", "line": 16 },
-    "config.String": { "file": "target/main.go", "line": 19 }
+    "config.Label": { "file": "target/main.go", "line": 19 }
   }
 }
 -- target/go.mod --
@@ -39,8 +39,8 @@ func (config) JSONSchemaExtend(s string) string { return s }
 // Describe implements an exported interface of a package the callee's package imports.
 func (config) Describe() string { return "config" }
 
-// String implements only an unexported interface of that imported package.
-func (config) String() string { return "config" }
+// Label implements only an unexported interface of that imported package.
+func (config) Label() string { return "config" }
 
 func main() {
 	println(schema.Reflect(config{}))
@@ -80,9 +80,9 @@ type Describer interface {
 	Describe() string
 }
 
-// stringer is an unexported interface of that package.
-type stringer interface {
-	String() string
+// labeler is an unexported interface of that package.
+type labeler interface {
+	Label() string
 }
 
 // Title renders the title of v.
@@ -90,8 +90,8 @@ func Title(v any) string {
 	if d, ok := v.(Describer); ok {
 		return d.Describe()
 	}
-	if s, ok := v.(stringer); ok {
-		return s.String()
+	if s, ok := v.(labeler); ok {
+		return s.Label()
 	}
 	return ""
 }

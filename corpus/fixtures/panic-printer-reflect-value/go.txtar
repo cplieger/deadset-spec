@@ -6,7 +6,8 @@ written, beside a String method that returns a number.
 {
   "symbols": {
     "code.String": { "file": "target/main.go", "line": 15 },
-    "quiet.String": { "file": "target/main.go", "line": 21 }
+    "quiet.String": { "file": "target/main.go", "line": 21 },
+    "quiet.Strings": { "file": "target/main.go", "line": 24 }
   }
 }
 -- target/go.mod --
@@ -36,6 +37,9 @@ type quiet int
 // String is called only by a test.
 func (q quiet) String() int { return int(q) }
 
+// Strings is called only by a test.
+func (q quiet) Strings() string { return "quiet " + strconv.Itoa(int(q)) }
+
 func main() {
 	if len(os.Args) > 1 {
 		panic(reflect.ValueOf([1]code{2}).Index(0).Interface())
@@ -48,7 +52,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if code(1).String() != "code 1" || quiet(1).String() != 1 {
+	if code(1).String() != "code 1" || quiet(1).String() != 1 || quiet(1).Strings() != "quiet 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

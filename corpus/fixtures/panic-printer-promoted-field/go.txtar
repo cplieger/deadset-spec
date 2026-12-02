@@ -1,6 +1,6 @@
 The Go rendering: a command that panics with a value of a defined struct type
-embedding a pointer to an error type, beside an error type that never reaches a
-panic.
+embedding a pointer to an error type, beside an Error method that takes a
+parameter.
 
 -- fixture.json --
 {
@@ -34,11 +34,11 @@ func (i *inner) Error() string { return "inner " + strconv.Itoa(i.code) }
 // wrapper has inner's Error by promotion.
 type wrapper struct{ *inner }
 
-// fault never reaches a panic or an interface.
+// fault has an Error method no printer calls.
 type fault struct{ code int }
 
-// Error is called only by a test.
-func (f *fault) Error() string { return "fault " + strconv.Itoa(f.code) }
+// Error takes a parameter, so no printer calls it, and only a test does.
+func (f *fault) Error(prefix string) string { return prefix + strconv.Itoa(f.code) }
 
 func main() {
 	if len(os.Args) > 1 {
@@ -52,7 +52,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if (&inner{code: 1}).Error() != "inner 1" || (&fault{code: 1}).Error() != "fault 1" {
+	if (&inner{code: 1}).Error() != "inner 1" || (&fault{code: 1}).Error("fault ") != "fault 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

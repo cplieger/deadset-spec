@@ -19,7 +19,7 @@
       "symbol_kind": "field"
     },
     {
-      "symbol": "settings.String",
+      "symbol": "settings.Label",
       "report": "DS1101",
       "confidence": "certain",
       "reachability_class": "certain",
@@ -40,7 +40,8 @@
       "symbol": "profile.String",
       "report": "none",
       "retained_by": [
-        "encoding-reflection"
+        "encoding-reflection",
+        "format-verb-contract"
       ]
     }
   ]

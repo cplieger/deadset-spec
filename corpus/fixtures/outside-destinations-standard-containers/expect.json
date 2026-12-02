@@ -7,7 +7,7 @@
   "target_kind": "application",
   "expect": [
     {
-      "symbol": "status.String",
+      "symbol": "status.Label",
       "report": "DS1101",
       "confidence": "certain",
       "reachability_class": "certain",
@@ -28,7 +28,7 @@
       "symbol_kind": "field"
     },
     {
-      "symbol": "role.String",
+      "symbol": "role.Label",
       "report": "DS1101",
       "confidence": "certain",
       "reachability_class": "certain",
@@ -42,7 +42,8 @@
       "symbol": "tracer.String",
       "report": "none",
       "retained_by": [
-        "encoding-reflection"
+        "encoding-reflection",
+        "format-verb-contract"
       ]
     }
   ]

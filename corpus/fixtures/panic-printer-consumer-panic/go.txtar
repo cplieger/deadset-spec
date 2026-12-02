@@ -5,7 +5,8 @@ library returns, beside a String method that returns a number.
 {
   "symbols": {
     "code.String": { "file": "target/target.go", "line": 10 },
-    "quiet.String": { "file": "target/target.go", "line": 16 }
+    "quiet.String": { "file": "target/target.go", "line": 16 },
+    "quiet.Strings": { "file": "target/target.go", "line": 19 }
   }
 }
 -- target/go.mod --
@@ -30,6 +31,9 @@ type quiet int
 // String is called only by a test.
 func (q quiet) String() int { return int(q) }
 
+// Strings is called only by a test.
+func (q quiet) Strings() string { return "quiet " + strconv.Itoa(int(q)) }
+
 // Value returns a status as an interface value.
 func Value() any { return code(1) }
 
@@ -41,7 +45,7 @@ package target
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if code(1).String() != "code 1" || quiet(1).String() != 1 {
+	if code(1).String() != "code 1" || quiet(1).String() != 1 || quiet(1).Strings() != "quiet 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

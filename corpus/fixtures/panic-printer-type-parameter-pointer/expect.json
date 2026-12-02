@@ -1,12 +1,18 @@
 {
   "name": "panic-printer-type-parameter-pointer",
-  "description": "In Go where production code passes the builtin panic a pointer to a value of a type parameter, a String method only a test calls is retained by the format-verb-contract class, because the pointer's method set holds the method the runtime prints the panic with. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102.",
+  "description": "In Go where production code passes the builtin panic a pointer to a value of a type parameter, a String method only a test calls is retained by the format-verb-contract class, because the pointer's method set holds the method the runtime prints the panic with. Every String and Error method of the program that takes nothing and returns a string is retained whatever reaches it, so the controls are a String method returning a number and a method named Strings, which no printer calls, and both are reported under DS1102.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
     { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract"] },
     {
       "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "quiet.Strings",
       "report": "DS1102",
       "confidence": "certain",
       "reachability_class": "certain"

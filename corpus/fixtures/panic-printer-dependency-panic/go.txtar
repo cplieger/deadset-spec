@@ -6,7 +6,8 @@ number.
 {
   "symbols": {
     "code.String": { "file": "target/main.go", "line": 16 },
-    "quiet.String": { "file": "target/main.go", "line": 22 }
+    "quiet.String": { "file": "target/main.go", "line": 22 },
+    "quiet.Strings": { "file": "target/main.go", "line": 25 }
   }
 }
 -- target/go.mod --
@@ -41,6 +42,9 @@ type quiet int
 // String is called only by a test.
 func (q quiet) String() int { return int(q) }
 
+// Strings is called only by a test.
+func (q quiet) Strings() string { return "quiet " + strconv.Itoa(int(q)) }
+
 func main() {
 	if len(os.Args) > 1 {
 		dep.Run(func() any { return code(2) })
@@ -53,7 +57,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if code(1).String() != "code 1" || quiet(1).String() != 1 {
+	if code(1).String() != "code 1" || quiet(1).String() != 1 || quiet(1).Strings() != "quiet 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

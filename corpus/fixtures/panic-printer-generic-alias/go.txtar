@@ -7,7 +7,8 @@ parameter, whose String method returns its type parameter.
   "symbols": {
     "msg.String": { "file": "target/main.go", "line": 14 },
     "msg.v": { "file": "target/main.go", "line": 11 },
-    "silent.String": { "file": "target/main.go", "line": 20 }
+    "quiet.String": { "file": "target/main.go", "line": 20 },
+    "quiet.Strings": { "file": "target/main.go", "line": 23 }
   }
 }
 -- target/go.mod --
@@ -30,11 +31,14 @@ type msg[T any] struct{ v T }
 // String is called only by a test, and by the runtime's panic printer.
 func (m msg[T]) String() T { return m.v }
 
-// silent never reaches a panic.
-type silent int
+// quiet prints as a number, so the panic printer never calls its String.
+type quiet int
 
 // String is called only by a test.
-func (s silent) String() string { return "silent " + strconv.Itoa(int(s)) }
+func (q quiet) String() int { return int(q) }
+
+// Strings is called only by a test.
+func (q quiet) Strings() string { return "quiet " + strconv.Itoa(int(q)) }
 
 func fail[T any](v T) {
 	type alias = T
@@ -45,7 +49,7 @@ func main() {
 	if len(os.Args) > 1 {
 		fail("boom")
 	}
-	fmt.Println(int(silent(1)))
+	fmt.Println(int(quiet(1)))
 }
 -- target/main_test.go --
 package main
@@ -53,7 +57,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if (msg[string]{v: "a"}).String() != "a" || silent(1).String() != "silent 1" {
+	if (msg[string]{v: "a"}).String() != "a" || quiet(1).String() != 1 || quiet(1).Strings() != "quiet 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

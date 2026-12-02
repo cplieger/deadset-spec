@@ -7,7 +7,8 @@ method that returns a number.
   "symbols": {
     "inner.Error": { "file": "target/main.go", "line": 14 },
     "wrapper.inner": { "file": "target/main.go", "line": 17 },
-    "quiet.String": { "file": "target/main.go", "line": 23 }
+    "quiet.String": { "file": "target/main.go", "line": 23 },
+    "quiet.Strings": { "file": "target/main.go", "line": 26 }
   }
 }
 -- target/go.mod --
@@ -39,6 +40,9 @@ type quiet int
 // String is called only by a test.
 func (q quiet) String() int { return int(q) }
 
+// Strings is called only by a test.
+func (q quiet) Strings() string { return "quiet " + strconv.Itoa(int(q)) }
+
 func box() any { return wrapper{&inner{n: 1}} }
 
 func main() {
@@ -53,7 +57,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if (&inner{n: 1}).Error() != "inner 1" || quiet(1).String() != 1 {
+	if (&inner{n: 1}).Error() != "inner 1" || quiet(1).String() != 1 || quiet(1).Strings() != "quiet 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

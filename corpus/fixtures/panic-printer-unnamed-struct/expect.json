@@ -1,6 +1,6 @@
 {
   "name": "panic-printer-unnamed-struct",
-  "description": "In Go where production code panics with a value of a struct type with no name, the Error method it has by promotion from an embedded field is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. An Error method only a test calls, on a type that never reaches a panic or an interface, is reported under DS1102.",
+  "description": "In Go where production code panics with a value of a struct type with no name, the Error method it has by promotion from an embedded field is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. An Error method taking a parameter, which no printer calls, is reported under DS1102.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [

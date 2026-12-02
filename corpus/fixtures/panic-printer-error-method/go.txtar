@@ -73,13 +73,13 @@ package coalesce
 
 import "strconv"
 
-// Fault is an error type no value of which reaches a panic or an interface.
+// Fault has an Error method that takes a parameter, so no printer calls it.
 type Fault struct {
 	Code int
 }
 
 // Error is called only by a test.
-func (f *Fault) Error() string { return "fault " + strconv.Itoa(f.Code) }
+func (f *Fault) Error(prefix string) string { return prefix + strconv.Itoa(f.Code) }
 
 // NewFault returns a fault with the code.
 func NewFault(code int) *Fault { return &Fault{Code: code} }
@@ -92,7 +92,7 @@ func TestMessages(t *testing.T) {
 	if (&PanicError{Value: "boom"}).Error() != "boom" {
 		t.Fatal("the panic error does not print its value")
 	}
-	if NewFault(1).Error() != "fault 1" {
+	if NewFault(1).Error("fault ") != "fault 1" {
 		t.Fatal("the fault does not print its message")
 	}
 }

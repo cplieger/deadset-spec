@@ -4,10 +4,10 @@ atomic.Value and one in a context, and reads each back.
 -- fixture.json --
 {
   "symbols": {
-    "status.String": { "file": "target/main.go", "line": 15 },
+    "status.Label": { "file": "target/main.go", "line": 15 },
     "entry.Status": { "file": "target/main.go", "line": 19 },
     "role.Name": { "file": "target/main.go", "line": 24 },
-    "role.String": { "file": "target/main.go", "line": 28 },
+    "role.Label": { "file": "target/main.go", "line": 28 },
     "key.ID": { "file": "target/main.go", "line": 32 },
     "tracer.String": { "file": "target/main.go", "line": 39 }
   }
@@ -30,8 +30,8 @@ import (
 // status is the type of a field of a value stored in a sync.Map.
 type status int
 
-// String implements no interface of package sync.
-func (status) String() string { return "status" }
+// Label implements no interface of package sync.
+func (status) Label() string { return "status" }
 
 // entry is stored in a sync.Map.
 type entry struct {
@@ -43,8 +43,8 @@ type role struct {
 	Name string
 }
 
-// String implements no interface of package sync/atomic.
-func (role) String() string { return "role" }
+// Label implements no interface of package sync/atomic.
+func (role) Label() string { return "role" }
 
 // key is the key of a context value, which the context compares.
 type key struct {

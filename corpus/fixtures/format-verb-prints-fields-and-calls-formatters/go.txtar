@@ -1,7 +1,7 @@
 The Go rendering: a command printing a line whose fields have a Format and a
 GoString method under %v and %#v, a struct whose unexported field holds a
 struct, a type with GoString under %v, a struct whose interface field holds a
-value with String, a struct whose field has String under %d, a type with
+value with a Label method, a struct whose field has one under %d, a type with
 GoString under four spellings of the # flag on v and under %#x, and a
 reflect.Value of a struct.
 
@@ -40,7 +40,7 @@ reflect.Value of a struct.
       "file": "target/main.go",
       "line": 47
     },
-    "P4.t4.String": {
+    "P4.t4.Label": {
       "file": "target/main.go",
       "line": 44
     },
@@ -52,7 +52,7 @@ reflect.Value of a struct.
       "file": "target/main.go",
       "line": 56
     },
-    "P5.label5.String": {
+    "P5.label5.Label": {
       "file": "target/main.go",
       "line": 53
     },
@@ -117,8 +117,8 @@ type t4 struct {
 	n int
 }
 
-// String names the value.
-func (t4) String() string { return "T#7" }
+// Label names the value.
+func (t4) Label() string { return "T#7" }
 
 type outer4 struct {
 	V any
@@ -126,8 +126,8 @@ type outer4 struct {
 
 type label5 int
 
-// String names the label.
-func (l label5) String() string { return fmt.Sprintf("L%d", int(l)) }
+// Label names the label.
+func (l label5) Label() string { return fmt.Sprintf("L%d", int(l)) }
 
 type count5 struct {
 	L label5

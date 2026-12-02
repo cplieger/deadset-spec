@@ -1,13 +1,14 @@
 The Go rendering: a command that panics with an error a helper returns, so the
-analysis cannot tell which type the panic carries, beside a type with a String
-method only a test calls and no Error method.
+analysis cannot tell which type the panic carries, beside a String method that
+returns a number.
 
 -- fixture.json --
 {
   "symbols": {
     "wrapped.Error": { "file": "target/main.go", "line": 14 },
     "wrapped.v": { "file": "target/main.go", "line": 11 },
-    "note.String": { "file": "target/main.go", "line": 20 }
+    "quiet.String": { "file": "target/main.go", "line": 20 },
+    "quiet.Strings": { "file": "target/main.go", "line": 23 }
   }
 }
 -- target/go.mod --
@@ -30,11 +31,14 @@ type wrapped struct{ v any }
 // Error is called only by a test, and by the runtime's panic printer.
 func (w wrapped) Error() string { return fmt.Sprint(w.v) }
 
-// note has no Error method, so it is never an error.
-type note struct{ size int }
+// quiet prints as a number, so the panic printer never calls its String.
+type quiet int
 
 // String is called only by a test.
-func (n note) String() string { return "note " + strconv.Itoa(n.size) }
+func (q quiet) String() int { return int(q) }
+
+// Strings is called only by a test.
+func (q quiet) Strings() string { return "quiet " + strconv.Itoa(int(q)) }
 
 func wrap(v any) error { return wrapped{v: v} }
 
@@ -42,7 +46,7 @@ func main() {
 	if len(os.Args) > 1 {
 		panic(wrap(os.Args[1]))
 	}
-	fmt.Println(note{size: 3}.size)
+	fmt.Println(int(quiet(1)))
 }
 -- target/main_test.go --
 package main
@@ -50,7 +54,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if (wrapped{v: "a"}).Error() != "a" || (note{size: 1}).String() != "note 1" {
+	if (wrapped{v: "a"}).Error() != "a" || quiet(1).String() != 1 || quiet(1).Strings() != "quiet 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

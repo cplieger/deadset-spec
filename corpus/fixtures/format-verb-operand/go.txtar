@@ -6,7 +6,7 @@ never formats, and the consumer module that calls both.
 {
   "symbols": {
     "Label.String": { "file": "target/label.go", "line": 11 },
-    "Tag.String": { "file": "target/tag.go", "line": 7 }
+    "Tag.Text": { "file": "target/tag.go", "line": 7 }
   }
 }
 -- target/go.mod --
@@ -34,8 +34,8 @@ package target
 // Tag is declared as Label is and is never formatted.
 type Tag string
 
-// String spells the tag, and nothing formats a Tag.
-func (t Tag) String() string { return "tag " + string(t) }
+// Text spells the tag, and nothing formats a Tag.
+func (t Tag) Text() string { return "tag " + string(t) }
 
 // NewTag returns a Tag to its caller.
 func NewTag() Tag { return Tag("one") }

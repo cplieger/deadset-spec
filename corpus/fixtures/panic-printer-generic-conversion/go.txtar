@@ -5,7 +5,8 @@ converts its type argument to, beside a String method that returns a number.
 {
   "symbols": {
     "mark.String": { "file": "target/main.go", "line": 14 },
-    "quiet.String": { "file": "target/main.go", "line": 20 }
+    "quiet.String": { "file": "target/main.go", "line": 20 },
+    "quiet.Strings": { "file": "target/main.go", "line": 23 }
   }
 }
 -- target/go.mod --
@@ -34,6 +35,9 @@ type quiet int
 // String is called only by a test.
 func (q quiet) String() int { return int(q) }
 
+// Strings is called only by a test.
+func (q quiet) Strings() string { return "quiet " + strconv.Itoa(int(q)) }
+
 func box[T fmt.Stringer](v T) fmt.Stringer { return v }
 
 func main() {
@@ -48,7 +52,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if mark(1).String() != "mark 1" || quiet(1).String() != 1 {
+	if mark(1).String() != "mark 1" || quiet(1).String() != 1 || quiet(1).Strings() != "quiet 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

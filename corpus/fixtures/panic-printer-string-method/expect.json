@@ -1,6 +1,6 @@
 {
   "name": "panic-printer-string-method",
-  "description": "In Go a String method that only a test calls is retained by the format-verb-contract class when production code passes a value of its receiver's type to the builtin panic, because the runtime calls it to print a panic nobody recovers. An Error method only a test calls, on a type that never reaches a panic or an interface, is reported under DS1102.",
+  "description": "In Go a String method that only a test calls is retained by the format-verb-contract class when production code passes a value of its receiver's type to the builtin panic, because the runtime calls it to print a panic nobody recovers. An Error method taking a parameter, which no printer calls, is reported under DS1102.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [

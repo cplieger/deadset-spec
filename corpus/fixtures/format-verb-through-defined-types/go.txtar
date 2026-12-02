@@ -1,6 +1,7 @@
 The Go rendering: a command that prints one value whose exported fields hold
 types with an Error method, one directly, one through a defined struct type and
-one through a struct type with no name, beside an unexported field.
+one through a struct type with no name, beside an unexported field whose type
+has a Label method.
 
 -- fixture.json --
 {
@@ -8,7 +9,7 @@ one through a struct type with no name, beside an unexported field.
     "level.Error": { "file": "target/main.go", "line": 10 },
     "code.Error": { "file": "target/main.go", "line": 16 },
     "tag.Error": { "file": "target/main.go", "line": 22 },
-    "hidden.Error": { "file": "target/main.go", "line": 28 }
+    "hidden.Label": { "file": "target/main.go", "line": 28 }
   }
 }
 -- target/go.mod --
@@ -42,8 +43,8 @@ func (tag) Error() string { return "tag" }
 // hidden is the type of an unexported field, which is printed without a method call.
 type hidden int
 
-// Error is never called, because the field holding a hidden is unexported.
-func (hidden) Error() string { return "hidden" }
+// Label is never called, and the field holding a hidden is unexported.
+func (hidden) Label() string { return "hidden" }
 
 // detail is a defined struct type an exported field holds.
 type detail struct {

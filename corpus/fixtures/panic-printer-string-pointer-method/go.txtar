@@ -1,5 +1,5 @@
 The Go rendering: a command that panics with a pointer to a type whose String
-method has a pointer receiver, beside an error type that never reaches a panic.
+method has a pointer receiver, beside an Error method that takes a parameter.
 
 -- fixture.json --
 {
@@ -29,11 +29,11 @@ type label struct{ name string }
 // String is called only by a test, and by the runtime's panic printer.
 func (l *label) String() string { return l.name }
 
-// fault never reaches a panic or an interface.
+// fault has an Error method no printer calls.
 type fault struct{ code int }
 
-// Error is called only by a test.
-func (f *fault) Error() string { return "fault " + strconv.Itoa(f.code) }
+// Error takes a parameter, so no printer calls it, and only a test does.
+func (f *fault) Error(prefix string) string { return prefix + strconv.Itoa(f.code) }
 
 func main() {
 	if len(os.Args) > 1 {
@@ -47,7 +47,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if (&label{name: "a"}).String() != "a" || (&fault{code: 1}).Error() != "fault 1" {
+	if (&label{name: "a"}).String() != "a" || (&fault{code: 1}).Error("fault ") != "fault 1" {
 		t.Fatal("a method does not print its value")
 	}
 }

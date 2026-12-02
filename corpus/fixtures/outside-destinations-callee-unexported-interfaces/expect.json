@@ -28,7 +28,7 @@
       ]
     },
     {
-      "symbol": "config.String",
+      "symbol": "config.Label",
       "report": "DS1101",
       "confidence": "certain",
       "reachability_class": "certain",

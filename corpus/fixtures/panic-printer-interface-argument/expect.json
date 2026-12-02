@@ -1,13 +1,19 @@
 {
   "name": "panic-printer-interface-argument",
-  "description": "In Go where production code passes the builtin panic an error whose type the analysis does not follow, every Error method of the program that takes nothing and returns a string is retained by the format-verb-contract class, because the runtime calls Error to print a panic nobody recovers, and the fields those methods read are read with them. The runtime never calls String on an error, so a String method only a test calls is still reported under DS1102.",
+  "description": "In Go where production code passes the builtin panic an error whose type the analysis does not follow, the Error method of the type it holds is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers, and the fields it reads are read with it. Every String and Error method of the program that takes nothing and returns a string is retained whatever reaches it, so the controls are a String method returning a number and a method named Strings, which no printer calls, and both are reported under DS1102.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
     { "symbol": "wrapped.Error", "report": "none", "retained_by": ["format-verb-contract", "interface-satisfaction"] },
     { "symbol": "wrapped.v", "report": "none" },
     {
-      "symbol": "note.String",
+      "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "quiet.Strings",
       "report": "DS1102",
       "confidence": "certain",
       "reachability_class": "certain"

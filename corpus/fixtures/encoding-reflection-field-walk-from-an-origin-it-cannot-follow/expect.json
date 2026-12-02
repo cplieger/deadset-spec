@@ -4,9 +4,9 @@
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
-    { "symbol": "R10.r10T.String", "report": "none", "retained_by": ["encoding-reflection"] },
-    { "symbol": "R10.r10bT.String", "report": "none", "retained_by": ["encoding-reflection"] },
-    { "symbol": "R11.r11T.String", "report": "none", "retained_by": ["encoding-reflection"] },
+    { "symbol": "R10.r10T.String", "report": "none", "retained_by": ["encoding-reflection", "format-verb-contract"] },
+    { "symbol": "R10.r10bT.String", "report": "none", "retained_by": ["encoding-reflection", "format-verb-contract"] },
+    { "symbol": "R11.r11T.String", "report": "none", "retained_by": ["encoding-reflection", "format-verb-contract"] },
     { "symbol": "R10.spare.hint", "report": "none", "retained_by": ["encoding-reflection"] }
   ]
 }

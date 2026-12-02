@@ -6,7 +6,7 @@ struct whose interface field holds a pointer it wrote.
 {
   "symbols": {
     "level.UnmarshalText": { "file": "target/main.go", "line": 25 },
-    "settings.String": { "file": "target/main.go", "line": 31 },
+    "settings.Label": { "file": "target/main.go", "line": 31 },
     "settings.base": { "file": "target/main.go", "line": 13 },
     "envelope.Data": { "file": "target/main.go", "line": 35 },
     "envelope.Note": { "file": "target/main.go", "line": 36 }
@@ -46,8 +46,8 @@ func (l *level) UnmarshalText(b []byte) error {
 	return nil
 }
 
-// String is a method of a type only a decoder reaches, and nothing calls it.
-func (settings) String() string { return "settings" }
+// Label is a method of a type only a decoder reaches, and nothing calls it.
+func (settings) Label() string { return "settings" }
 
 // envelope routes the decode into the value its Data field holds.
 type envelope struct {

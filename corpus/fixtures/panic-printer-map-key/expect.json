@@ -1,12 +1,18 @@
 {
   "name": "panic-printer-map-key",
-  "description": "In Go an indexed assignment into a map stores its key, so a key of an interface key type enters the conversion set and is retained by the interface-satisfaction class, and where production code panics with a key it ranges over the key's String method is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102. The fallback keeps the type whatever the conversion set holds; the conversion set's own record of this store is pinned by the interface-satisfaction class.",
+  "description": "In Go an indexed assignment into a map stores its key, so a key of an interface key type enters the conversion set and is retained by the interface-satisfaction class, and where production code panics with a key it ranges over the key's String method is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. Every String and Error method of the program that takes nothing and returns a string is retained whatever reaches it, so the controls are a String method returning a number and a method named Strings, which no printer calls, and both are reported under DS1102. The retention holds whatever the conversion set holds, and the conversion set's own record of this store is pinned by the interface-satisfaction class.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
     { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract", "interface-satisfaction"] },
     {
       "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "quiet.Strings",
       "report": "DS1102",
       "confidence": "certain",
       "reachability_class": "certain"

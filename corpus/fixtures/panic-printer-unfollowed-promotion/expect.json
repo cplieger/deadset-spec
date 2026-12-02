@@ -1,6 +1,6 @@
 {
   "name": "panic-printer-unfollowed-promotion",
-  "description": "In Go where production code panics with an interface value whose type the analysis does not follow, an Error method a defined struct type has by promotion from an embedded field is retained by the format-verb-contract class and the embedded field is read, because the runtime calls the method through that field to print a panic nobody recovers. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102.",
+  "description": "In Go an Error method a defined struct type has by promotion from an embedded field is retained by the format-verb-contract class and the embedded field is read, where production code panics with an interface value holding that struct, because the runtime calls the method through that field to print a panic nobody recovers. Every String and Error method of the program that takes nothing and returns a string is retained whatever reaches it, so the controls are a String method returning a number and a method named Strings, which no printer calls, and both are reported under DS1102.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
@@ -8,6 +8,12 @@
     { "symbol": "wrapper.inner", "report": "none" },
     {
       "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "quiet.Strings",
       "report": "DS1102",
       "confidence": "certain",
       "reachability_class": "certain"

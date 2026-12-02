@@ -1,6 +1,6 @@
 {
   "name": "panic-printer-consumer-panic",
-  "description": "In Go where a loaded consumer passes the builtin panic an interface value whose type the analysis does not follow, the String method of a target type only a test calls is retained by the format-verb-contract class, because the consumer's panic counts as the target's own and the runtime calls the method to print a panic nobody recovers. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102.",
+  "description": "In Go the String method of a target type whose value a loaded consumer passes the builtin panic is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. Every String and Error method of the program that takes nothing and returns a string is retained whatever reaches it, so the controls are a String method returning a number and a method named Strings, which no printer calls, and both are reported under DS1102.",
   "languages": ["go"],
   "target_kind": "library",
   "consumers": ["consumer"],
@@ -8,6 +8,12 @@
     { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract"] },
     {
       "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "quiet.Strings",
       "report": "DS1102",
       "confidence": "certain",
       "reachability_class": "certain"
