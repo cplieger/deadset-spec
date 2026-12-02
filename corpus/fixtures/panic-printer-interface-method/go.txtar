@@ -1,0 +1,59 @@
+The Go rendering: a command that reads one key of a store through an interface
+declaring a String method and a Count method, which only a test calls.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Store.String": { "file": "target/store/store.go", "line": 9 },
+    "Store.Count": { "file": "target/store/store.go", "line": 10 },
+    "memory.String": { "file": "target/store/store.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target reads one key of a store.
+package main
+
+import (
+	"fmt"
+
+	"example.com/target/store"
+)
+
+func main() { fmt.Println(store.New().Get("a")) }
+-- target/store/store.go --
+// Package store holds values by key.
+package store
+
+import "strconv"
+
+// Store holds values by key.
+type Store interface {
+	Get(key string) string
+	String() string
+	Count() int
+}
+
+type memory struct{ values map[string]string }
+
+// New returns an empty store.
+func New() Store { return &memory{values: map[string]string{}} }
+
+func (s *memory) Get(key string) string { return s.values[key] }
+
+func (s *memory) String() string { return "store " + strconv.Itoa(len(s.values)) }
+
+func (s *memory) Count() int { return len(s.values) }
+-- target/store/store_test.go --
+package store
+
+import "testing"
+
+func TestStore(t *testing.T) {
+	if s := New(); s.String() != "store 0" || s.Count() != 0 {
+		t.Fatal("a new store does not describe itself")
+	}
+}

@@ -38,9 +38,13 @@ reflect.Value of a struct.
     },
     "P4.outer4.V": {
       "file": "target/main.go",
-      "line": 47
+      "line": 50
     },
     "P4.t4.Label": {
+      "file": "target/main.go",
+      "line": 47
+    },
+    "P4.t4.String": {
       "file": "target/main.go",
       "line": 44
     },
@@ -50,23 +54,23 @@ reflect.Value of a struct.
     },
     "P5.count5.L": {
       "file": "target/main.go",
-      "line": 56
+      "line": 59
     },
     "P5.label5.Label": {
       "file": "target/main.go",
-      "line": 53
+      "line": 56
     },
     "P6.flags6.GoString": {
       "file": "target/main.go",
-      "line": 62
+      "line": 65
     },
     "P7.hex7.GoString": {
       "file": "target/main.go",
-      "line": 67
+      "line": 70
     },
     "P8.row8.Note": {
       "file": "target/main.go",
-      "line": 70
+      "line": 73
     }
   }
 }
@@ -117,8 +121,11 @@ type t4 struct {
 	n int
 }
 
-// Label names the value.
-func (t4) Label() string { return "T#7" }
+// String names the value, so fmt prints it without reading n.
+func (t4) String() string { return "T#7" }
+
+// Label is called by nothing.
+func (t4) Label() string { return "t4" }
 
 type outer4 struct {
 	V any

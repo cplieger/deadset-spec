@@ -1,6 +1,6 @@
 {
   "name": "encoding-reflection-field-walk-through-a-method-value",
-  "description": "The field walk of encoding-reflection names the reflect.Value method a call reaches through a method value or a method expression as it names a direct call's, and follows a reflect.Value through every value a local may hold and through the argument of each call of a function the program only calls by name. It judges every assertion on what Interface returns, whatever chain of reflect.Value methods produced the receiver. A walk through Field and Index, whatever their argument, constant FieldByIndex and FieldByName arguments, Elem on a pointer and no value of an interface type retains the methods the asserted interface requires on each type it computes, so a method nothing calls of a field's or an element's type is reported, and so is a method of a sibling field's type a constant index never reaches. Any other walk, Elem on an interface value among them, retains every method of every type reachable from the walked value's type. A value Interface returns that is printed rather than asserted is read by fmt's walk, which stops at its interface type, so a method of it no printer calls is reported.",
+  "description": "The field walk of encoding-reflection names the reflect.Value method a call reaches through a method value or a method expression as it names a direct call's, and follows a reflect.Value through every value a local may hold and through the argument of each call of a function the program only calls by name. It judges every assertion on what Interface returns, whatever chain of reflect.Value methods produced the receiver. A walk through Field and Index, whatever their argument, constant FieldByIndex and FieldByName arguments, Elem on a pointer and no value of an interface type retains the methods the asserted interface requires on each type it computes, so a method nothing calls of a field's or an element's type is reported, and so is a method of a sibling field's type a constant index never reaches. Any other walk, Elem on an interface value among them, retains every method of every type reachable from the walked value's type. A value Interface returns that is printed rather than asserted is read by fmt's walk, which stops at its interface type, so encoding-reflection retains nothing of it, and its String method, like the String method of a sibling field a constant index never reaches, is retained by format-verb-contract alone.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
@@ -55,19 +55,7 @@
       "retained_by": ["encoding-reflection", "format-verb-contract", "interface-satisfaction"]
     },
     { "symbol": "R18.r18T.String", "report": "none", "retained_by": ["encoding-reflection", "format-verb-contract"] },
-    {
-      "symbol": "R18.r18U.Label",
-      "report": "DS1101",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "method"
-    },
-    {
-      "symbol": "R19.r19T.Label",
-      "report": "DS1101",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "method"
-    }
+    { "symbol": "R18.r18U.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    { "symbol": "R19.r19T.String", "report": "none", "retained_by": ["format-verb-contract"] }
   ]
 }

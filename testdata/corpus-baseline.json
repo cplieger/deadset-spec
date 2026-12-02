@@ -378,6 +378,7 @@
     "panic-printer-generic-conversion",
     "panic-printer-generic-method",
     "panic-printer-interface-argument",
+    "panic-printer-interface-method",
     "panic-printer-map-key",
     "panic-printer-method-type-parameter",
     "panic-printer-promoted-field",

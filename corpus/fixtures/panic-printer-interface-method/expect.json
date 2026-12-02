@@ -1,0 +1,17 @@
+{
+  "name": "panic-printer-interface-method",
+  "description": "In Go a String method an interface declares is retained by the format-verb-contract class as an interface method, and so is the String method implementing it, because the runtime's panic printer and the standard library call that method through an interface on values no analysis can trace. An interface method of another name whose only calls are in test code is still reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "Store.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    { "symbol": "memory.String", "report": "none" },
+    {
+      "symbol": "Store.Count",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "interface-method"
+    }
+  ]
+}

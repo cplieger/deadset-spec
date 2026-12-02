@@ -782,7 +782,7 @@ const (
 var exemptionClasses = []ExemptionClass{
 	{Name: InterfaceSatisfaction, Languages: []Language{Go, TS}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"method", "field"}, TS: []string{"method", "class-member"}}},
 	{Name: EncodingReflection, Languages: []Language{Go}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"field", "method"}}},
-	{Name: FormatVerbContract, Languages: []Language{Go}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"method", "field"}}},
+	{Name: FormatVerbContract, Languages: []Language{Go}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"method", "interface-method", "field"}}},
 	{Name: ErrorsDuckTyping, Languages: []Language{Go}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"method"}}},
 	{Name: EnumGroup, Languages: []Language{Go, TS}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"enum-member", "constant"}, TS: []string{"enum-member"}}},
 	{Name: GeneratedFile, Languages: []Language{Go, TS}, Confidence: Certain, RetainsKinds: map[Language][]string{Go: []string{"function", "method", "type", "interface", "variable", "constant", "field", "interface-method", "enum-member", "satisfaction-assertion", "type-parameter"}, TS: []string{"function", "method", "type", "class", "interface", "enum", "namespace", "variable", "export-alias", "import", "class-member", "type-member", "interface-method", "enum-member", "type-parameter"}}},

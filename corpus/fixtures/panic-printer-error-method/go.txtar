@@ -21,12 +21,18 @@ package main
 
 import (
 	"fmt"
+	"os"
 
 	"example.com/target/coalesce"
 )
 
 func main() {
-	coalesce.Do(func() { fmt.Println("ran") })
+	coalesce.Do(func() {
+		if len(os.Args) > 1 {
+			fmt.Println(os.Args[len(os.Args)])
+		}
+		fmt.Println("ran")
+	})
 	fmt.Println(coalesce.NewFault(2).Code)
 }
 -- target/coalesce/coalesce.go --
