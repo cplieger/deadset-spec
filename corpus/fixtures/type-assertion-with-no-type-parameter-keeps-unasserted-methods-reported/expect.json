@@ -1,6 +1,6 @@
 {
   "name": "type-assertion-with-no-type-parameter-keeps-unasserted-methods-reported",
-  "description": "Type assertions and type switch cases whose asserted types and operands mention no type parameter retain only the methods by which a type whose value reaches the operand implements the asserted interface: a method no asserted interface declares, and a method of a type the program never converts to an interface, are reported.",
+  "description": "Type assertions and type switch cases whose asserted types and operands mention no type parameter retain only the methods by which a type whose value reaches the operand implements the asserted interface: a method no asserted interface declares, and a method of a type the program never converts to an interface, are reported. A dependency that instantiates a generic of its own with an interface and asserts nothing does not fire the rule for an assertion to a type parameter.",
   "languages": [
     "go"
   ],

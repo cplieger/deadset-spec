@@ -1,0 +1,18 @@
+{
+  "name": "type-assertion-to-an-alias-instantiated-with-a-type-parameter",
+  "description": "A type assertion to a generic alias instantiated with a type parameter, type list[_ any] = []shower, names the type parameter whether or not the alias's right-hand side uses it. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "item.Show",
+      "report": "none"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "errors-as-through-a-tuple-argument-to-a-type-parameter",
+  "description": "A call errors.As(pair(err, &v)) whose sole argument is a call returning both arguments is read as its parameters receive them: its target is a pointer to a type parameter, so each instantiation decides what it asserts. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "failure.Resume",
+      "report": "none"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    }
+  ]
+}

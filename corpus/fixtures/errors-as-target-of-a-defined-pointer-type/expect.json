@@ -1,0 +1,25 @@
+{
+  "name": "errors-as-target-of-a-defined-pointer-type",
+  "description": "A call errors.As(err, out(&r)) whose second argument has a defined pointer type has a target known statically, its element, so it asserts that interface alone and the rule for an unknown target does not fire: a method of a type the program never converts to an interface stays reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "failure.Resume",
+      "report": "none",
+      "retained_by": [
+        "interface-satisfaction"
+      ]
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "DS1101",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "errors-as-through-a-tuple-argument-typed-any",
+  "description": "A call errors.As(pair(err, &r)) whose sole argument is a call returning an error and a value of type any has a target known only at run time, so it may assert any interface. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "failure.Resume",
+      "report": "none"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    }
+  ]
+}

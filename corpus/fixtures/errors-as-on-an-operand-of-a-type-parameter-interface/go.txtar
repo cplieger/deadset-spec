@@ -1,0 +1,59 @@
+The Go rendering: a generic function calls errors.As with a fixed interface target on an error whose
+static type is an interface built from its type parameter.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Resume": { "file": "target/main.go", "line": 19 },
+    "counter.Reset": { "file": "target/main.go", "line": 28 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target resumes an error through a generic function.
+package main
+
+import "errors"
+
+// resumer is the fixed interface errors.As fills.
+type resumer interface{ Resume() int }
+
+// item is the error the program passes in.
+type item struct{ n int }
+
+// Error makes item an error.
+func (item) Error() string { return "item" }
+
+// Key completes the operand's interface.
+func (i item) Key() int { return i.n }
+
+// Resume is called only through the target errors.As fills.
+func (i item) Resume() int { return i.n }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func use[V any](e interface {
+	error
+	Key() V
+}) int {
+	var r resumer
+	if errors.As(e, &r) {
+		return r.Resume()
+	}
+	return 0
+}
+
+func main() {
+	println(use[int](item{n: 7}))
+	println(counter{n: 1}.count())
+}

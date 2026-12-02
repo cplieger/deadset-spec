@@ -1,0 +1,69 @@
+The Go rendering: two modules. A generic helper asserts a generic alias instantiated with its type
+parameter, though the alias's right-hand side does not use it.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Show": { "file": "target/main.go", "line": 16 },
+    "counter.Reset": { "file": "target/main.go", "line": 25 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target reads the first element of a slice the dependency builds.
+package main
+
+import "example.com/dep"
+
+// shower is the interface the slice holds.
+type shower interface{ Show() int }
+
+// list is a slice of shower whatever its type argument.
+type list[_ any] = []shower
+
+// item is the type the program hands the dependency.
+type item struct{ n int }
+
+// Show is called only through the slice the assertion yields.
+func (i item) Show() int { return i.n }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func first[T any](x any) shower { return x.(list[T])[0] }
+
+func main() {
+	println(first[int](dep.Collect[shower](item{n: 2})).Show())
+	println(counter{n: 1}.count())
+}
+-- dep/dep.go --
+// Package dep builds slices by reflection.
+package dep
+
+import "reflect"
+
+// Collect builds a []T from values handed in as any.
+func Collect[T any](vs ...any) any {
+	s := reflect.MakeSlice(reflect.TypeFor[[]T](), 0, len(vs))
+	for _, v := range vs {
+		s = reflect.Append(s, reflect.ValueOf(v))
+	}
+	return s.Interface()
+}
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0

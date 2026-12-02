@@ -1,0 +1,45 @@
+The Go rendering: a generic helper asserts its type parameter on a struct that embeds an interface,
+so the promoted call dispatches through the embedded interface's method.
+
+-- fixture.json --
+{
+  "symbols": {
+    "inner.Run": { "file": "target/main.go", "line": 5 },
+    "relay.inner": { "file": "target/main.go", "line": 8 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target runs a method promoted through an embedded interface.
+package main
+
+// inner is the interface relay embeds.
+type inner interface{ Run() }
+
+// relay embeds inner.
+type relay struct{ inner }
+
+// item is the value relay holds.
+type item struct{}
+
+// Run runs through inner.Run.
+func (item) Run() { println("run") }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func as[T any](x any) T { return x.(T) }
+
+func main() {
+	as[interface{ Run() }](relay{inner: item{}}).Run()
+	println(counter{n: 1}.count())
+}

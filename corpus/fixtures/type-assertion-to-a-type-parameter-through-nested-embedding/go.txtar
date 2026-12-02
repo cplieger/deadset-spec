@@ -1,0 +1,49 @@
+The Go rendering: a generic helper asserts its type parameter on a value of an anonymous struct that
+embeds the type carrying the method, held in a named field and named by an alias.
+
+-- fixture.json --
+{
+  "symbols": {
+    "outer.Inner.impl": { "file": "target/main.go", "line": 13 },
+    "carrier.impl": { "file": "target/main.go", "line": 16 },
+    "impl.Run": { "file": "target/main.go", "line": 10 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target runs a method promoted through anonymous structs.
+package main
+
+type runner interface{ Run() }
+
+// impl carries the method.
+type impl struct{}
+
+// Run is called through the assertion.
+func (impl) Run() { println("run") }
+
+// outer holds an anonymous struct that embeds impl.
+type outer struct{ Inner struct{ impl } }
+
+// carrier names an anonymous struct that embeds impl.
+type carrier = struct{ impl }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func as[T any](x any) T { return x.(T) }
+
+func main() {
+	as[runner](outer{}.Inner).Run()
+	as[runner](carrier{}).Run()
+	println(counter{n: 1}.count())
+}

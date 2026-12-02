@@ -1,0 +1,70 @@
+The Go rendering: two modules. encoding/json/v2's MarshalFunc is instantiated with []shower, a
+slice of an interface with no type parameter, and a dependency builds that slice by reflection.
+
+-- fixture.json --
+{
+  "symbols": {
+    "label.Show": { "file": "target/main.go", "line": 17 },
+    "counter.Reset": { "file": "target/main.go", "line": 26 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
+-- target/main.go --
+// Command target marshals a slice the dependency builds.
+package main
+
+import (
+	"encoding/json/v2"
+
+	"example.com/dep"
+)
+
+// shower is the interface the marshaled slice holds.
+type shower interface{ Show() string }
+
+// label is the type the program hands the dependency.
+type label struct{ s string }
+
+// Show is called only through MarshalFunc's assertion.
+func (l label) Show() string { return "<" + l.s + ">" }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	m := json.MarshalFunc(func(s []shower) ([]byte, error) { return []byte(`"` + s[0].Show() + `"`), nil })
+	b, err := json.Marshal(dep.Collect[shower](label{s: "x"}), json.WithMarshalers(m))
+	println(string(b), err == nil)
+	println(counter{n: 1}.count())
+}
+-- dep/dep.go --
+// Package dep builds slices by reflection.
+package dep
+
+import "reflect"
+
+// Collect builds a []T from values handed in as any.
+func Collect[T any](vs ...any) any {
+	s := reflect.MakeSlice(reflect.TypeFor[[]T](), 0, len(vs))
+	for _, v := range vs {
+		s = reflect.Append(s, reflect.ValueOf(v))
+	}
+	return s.Interface()
+}
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0

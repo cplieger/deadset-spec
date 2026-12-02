@@ -1,0 +1,48 @@
+The Go rendering: errors.As receives both its arguments through one call that returns an error and
+a target typed any.
+
+-- fixture.json --
+{
+  "symbols": {
+    "failure.Resume": { "file": "target/main.go", "line": 13 },
+    "counter.Reset": { "file": "target/main.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target resumes an error found by errors.As.
+package main
+
+import "errors"
+
+// failure is the error the program wraps.
+type failure struct{}
+
+// Error makes failure an error.
+func (failure) Error() string { return "failure" }
+
+// Resume is called only through the target errors.As fills.
+func (failure) Resume() int { return 7 }
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func pair(err error, p any) (error, any) { return err, p }
+
+func main() {
+	var err error = failure{}
+	var r interface{ Resume() int }
+	if errors.As(pair(err, &r)) {
+		println(r.Resume())
+	}
+	println(counter{n: 1}.count())
+}

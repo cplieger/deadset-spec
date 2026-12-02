@@ -1,0 +1,55 @@
+The Go rendering: a file run on its own under the ignore tag writes a generic assertion helper and
+runs, through it, a method of a value a package of the target boxes.
+
+-- fixture.json --
+{
+  "symbols": {
+    "item.Run": { "file": "target/box/box.go", "line": 8 },
+    "counter.Reset": { "file": "target/main.go", "line": 13 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/box/box.go --
+// Package box hands out a value through an interface result.
+package box
+
+// item is the type Value boxes.
+type item struct{}
+
+// Run is called only by the program run on its own, through its assertion.
+func (item) Run() { println("run") }
+
+// Value is an item.
+func Value() any { return item{} }
+-- target/main.go --
+// Command target boxes an item.
+package main
+
+import "example.com/target/box"
+
+// counter is a type the program never converts to an interface.
+type counter struct{ n int }
+
+// count is called directly.
+func (c counter) count() int { return c.n }
+
+// Reset is never called.
+func (counter) Reset() counter { return counter{} }
+
+func main() {
+	println(box.Value() != nil)
+	println(counter{n: 1}.count())
+}
+-- target/tool.go --
+//go:build ignore
+
+package main
+
+import "example.com/target/box"
+
+func as[T any](x any) T { return x.(T) }
+
+func main() { as[interface{ Run() }](box.Value()).Run() }

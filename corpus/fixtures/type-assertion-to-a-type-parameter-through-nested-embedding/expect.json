@@ -1,0 +1,22 @@
+{
+  "name": "type-assertion-to-a-type-parameter-through-nested-embedding",
+  "description": "When the rule fires, every embedded field through which a method can be promoted is retained, one of an anonymous struct type a named field holds or an alias names included. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "outer.Inner.impl",
+      "report": "none"
+    },
+    {
+      "symbol": "carrier.impl",
+      "report": "none"
+    },
+    {
+      "symbol": "impl.Run",
+      "report": "none"
+    }
+  ]
+}

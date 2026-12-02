@@ -1,0 +1,26 @@
+The Go rendering: a generic helper asserts a struct type built from its type parameter on a field
+value whose anonymous struct type it matches for the helper's type argument.
+
+-- fixture.json --
+{
+  "symbols": {
+    "holder.P.key": { "file": "target/main.go", "line": 5 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target tells whether a field's value matches a generic struct shape.
+package main
+
+// holder holds a field of an anonymous struct type.
+type holder struct{ P struct{ key int } }
+
+func matches[T any](x any) bool {
+	_, ok := x.(struct{ key T })
+	return ok
+}
+
+func main() { println(matches[int](holder{}.P)) }

@@ -1,0 +1,14 @@
+{
+  "name": "type-assertion-to-a-struct-of-a-type-parameter",
+  "description": "A type assertion whose asserted type is a struct type literal compares identity with each struct literal of the same field names, so every field of those literals is read, a type parameter's substitution included: deleting one changes whether the assertion succeeds.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "holder.P.key",
+      "report": "none"
+    }
+  ]
+}

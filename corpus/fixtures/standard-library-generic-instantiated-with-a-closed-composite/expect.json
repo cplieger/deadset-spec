@@ -1,0 +1,18 @@
+{
+  "name": "standard-library-generic-instantiated-with-a-closed-composite",
+  "description": "A call instantiating a generic function of the standard library whose body asserts on its type parameter fires the rule whatever its type arguments: a closed composite argument such as []I still dispatches through the interface it holds. Each instantiation decides what such an assertion asserts, so any type may answer it with any of its methods, and every method of every type the program declares is retained, a method of a type the program never converts to an interface included.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "label.Show",
+      "report": "none"
+    },
+    {
+      "symbol": "counter.Reset",
+      "report": "none"
+    }
+  ]
+}

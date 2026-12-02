@@ -1,22 +1,29 @@
-The Go rendering: a type assertion, a type switch case, a generic interface instantiated with a
-concrete type, and an interface a non-generic function declares, none naming a type parameter.
+The Go rendering: two modules. A type assertion, a type switch case, a generic interface
+instantiated with a concrete type, and an interface a non-generic function declares, none naming a
+type parameter; a dependency instantiates its own generic with any and asserts nothing.
 
 -- fixture.json --
 {
   "symbols": {
-    "seq.Range": { "file": "target/main.go", "line": 12 },
-    "seq.Get": { "file": "target/main.go", "line": 15 },
-    "seq.Spare": { "file": "target/main.go", "line": 18 },
-    "counter.Reset": { "file": "target/main.go", "line": 27 }
+    "seq.Range": { "file": "target/main.go", "line": 14 },
+    "seq.Get": { "file": "target/main.go", "line": 17 },
+    "seq.Spare": { "file": "target/main.go", "line": 20 },
+    "counter.Reset": { "file": "target/main.go", "line": 29 }
   }
 }
 -- target/go.mod --
 module example.com/target
 
 go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep v0.0.0 => ../dep
 -- target/main.go --
 // Command target reads values through assertions that name no type parameter.
 package main
+
+import "example.com/dep"
 
 type ranged interface{ Range() int }
 
@@ -56,5 +63,19 @@ func main() {
 	if l, ok := x.(local); ok {
 		println(l.Range())
 	}
-	println(counter{n: 1}.count())
+	println(counter{n: 1}.count(), dep.Use())
 }
+-- dep/dep.go --
+// Package dep instantiates a generic of its own with any.
+package dep
+
+func id[T any](v T) T { return v }
+
+var _ = id[any](1)
+
+// Use returns a value through id.
+func Use() int { return id(2) }
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0
