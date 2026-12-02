@@ -1,0 +1,14 @@
+{
+  "name": "panic-printer-method-type-parameter",
+  "description": "In Go a method that declares type parameters of its own satisfies no interface, so the runtime's panic printer never calls a String method of that form, and where production code panics with a value of its receiver's type the method, called only by a test, is still reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    {
+      "symbol": "code.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

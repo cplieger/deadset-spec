@@ -1,0 +1,69 @@
+The Go rendering: a command that hands a module outside the program a function,
+whose result the module panics with, beside a String method that returns a
+number.
+
+-- fixture.json --
+{
+  "symbols": {
+    "code.String": { "file": "target/main.go", "line": 16 },
+    "quiet.String": { "file": "target/main.go", "line": 22 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/dep v0.0.0
+
+replace example.com/dep => ../dep
+-- target/main.go --
+// Command target hands a dependency a function whose result it panics with.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+
+	"example.com/dep"
+)
+
+// code is a status the callback returns.
+type code int
+
+// String is called only by a test, and by the runtime's panic printer.
+func (c code) String() string { return "code " + strconv.Itoa(int(c)) }
+
+// quiet prints as a number, so the panic printer never calls its String.
+type quiet int
+
+// String is called only by a test.
+func (q quiet) String() int { return int(q) }
+
+func main() {
+	if len(os.Args) > 1 {
+		dep.Run(func() any { return code(2) })
+	}
+	fmt.Println(int(quiet(1)))
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if code(1).String() != "code 1" || quiet(1).String() != 1 {
+		t.Fatal("a method does not print its value")
+	}
+}
+-- dep/go.mod --
+module example.com/dep
+
+go 1.27.0
+-- dep/dep.go --
+// Package dep panics with what a function returns.
+package dep
+
+// Run panics with what fn returns.
+func Run(fn func() any) { panic(fn()) }

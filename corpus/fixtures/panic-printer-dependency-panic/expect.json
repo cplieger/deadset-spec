@@ -1,0 +1,15 @@
+{
+  "name": "panic-printer-dependency-panic",
+  "description": "In Go where a module outside the analyzed program that the program imports passes the builtin panic a value whose type the analysis does not follow, the String method of a type only a test calls is retained by the format-verb-contract class, because the panic may carry a value of it and the runtime calls the method to print a panic nobody recovers. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    {
+      "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

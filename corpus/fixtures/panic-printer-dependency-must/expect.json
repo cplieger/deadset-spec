@@ -1,0 +1,15 @@
+{
+  "name": "panic-printer-dependency-must",
+  "description": "In Go a value the program converts to an interface at an argument of a function of a module outside the analyzed program whose own body passes the builtin panic an interface-typed argument keeps its type's String and Error methods under the format-verb-contract class, because that function may panic with the value and the runtime then calls the method to print a panic nobody recovers. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    {
+      "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}
