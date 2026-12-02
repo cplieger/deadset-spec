@@ -1,0 +1,58 @@
+The Go rendering: a command that panics with a value of a defined struct type
+embedding a pointer to an error type, beside an error type that never reaches a
+panic.
+
+-- fixture.json --
+{
+  "symbols": {
+    "inner.Error": { "file": "target/main.go", "line": 14 },
+    "inner.code": { "file": "target/main.go", "line": 11 },
+    "wrapper.inner": { "file": "target/main.go", "line": 17 },
+    "fault.Error": { "file": "target/main.go", "line": 23 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// inner is the error a wrapper carries.
+type inner struct{ code int }
+
+// Error is called only by a test, and by the runtime's panic printer.
+func (i *inner) Error() string { return "inner " + strconv.Itoa(i.code) }
+
+// wrapper has inner's Error by promotion.
+type wrapper struct{ *inner }
+
+// fault never reaches a panic or an interface.
+type fault struct{ code int }
+
+// Error is called only by a test.
+func (f *fault) Error() string { return "fault " + strconv.Itoa(f.code) }
+
+func main() {
+	if len(os.Args) > 1 {
+		panic(wrapper{&inner{code: 2}})
+	}
+	fmt.Println((&fault{code: 1}).code)
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if (&inner{code: 1}).Error() != "inner 1" || (&fault{code: 1}).Error() != "fault 1" {
+		t.Fatal("a method does not print its value")
+	}
+}

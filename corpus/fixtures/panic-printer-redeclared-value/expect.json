@@ -1,12 +1,12 @@
 {
   "name": "panic-printer-redeclared-value",
-  "description": "In Go a short variable declaration that redeclares an interface-typed variable assigns into it, so a value it stores there enters the conversion set and is retained by the interface-satisfaction class, and where production code panics with that variable the value's String method is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. An Error method only a test calls, on a type with no String method, is reported under DS1102. The fallback keeps the type whatever the conversion set holds; the conversion set's own record of this store is pinned by the interface-satisfaction class.",
+  "description": "In Go a short variable declaration that redeclares an interface-typed variable assigns into it, so a value it stores there enters the conversion set and is retained by the interface-satisfaction class, and where production code panics with that variable the value's String method is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102. The fallback keeps the type whatever the conversion set holds; the conversion set's own record of this store is pinned by the interface-satisfaction class.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
     { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract", "interface-satisfaction"] },
     {
-      "symbol": "note.Error",
+      "symbol": "quiet.String",
       "report": "DS1102",
       "confidence": "certain",
       "reachability_class": "certain"

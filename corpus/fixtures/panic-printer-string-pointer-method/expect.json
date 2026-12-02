@@ -1,0 +1,16 @@
+{
+  "name": "panic-printer-string-pointer-method",
+  "description": "In Go a String method with a pointer receiver that only a test calls is retained by the format-verb-contract class when production code passes a pointer to its receiver's type to the builtin panic, because the runtime calls it to print a panic nobody recovers, and the field the method reads is read with it. An Error method only a test calls, on a type that never reaches a panic or an interface, is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "label.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    { "symbol": "label.name", "report": "none" },
+    {
+      "symbol": "fault.Error",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

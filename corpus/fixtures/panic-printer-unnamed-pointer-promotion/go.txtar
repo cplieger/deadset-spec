@@ -1,0 +1,71 @@
+The Go rendering: a command that panics with a pointer to a type-parameter value
+instantiated with a struct type with no name, which has a tag method from one
+embedded field and a String method only through a pointer to the other, beside a
+String method that returns a number.
+
+-- fixture.json --
+{
+  "symbols": {
+    "code.String": { "file": "target/main.go", "line": 22 },
+    "code.n": { "file": "target/main.go", "line": 19 },
+    "quiet.String": { "file": "target/main.go", "line": 28 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// tagger has a tag.
+type tagger interface{ tag() int }
+
+// mark supplies the tag.
+type mark struct{ n int }
+
+func (m mark) tag() int { return m.n }
+
+// code supplies String on its pointer only.
+type code struct{ n int }
+
+// String is called only by a test, and by the runtime's panic printer.
+func (c *code) String() string { return "code " + strconv.Itoa(c.n) }
+
+// quiet prints as a number, so the panic printer never calls its String.
+type quiet int
+
+// String is called only by a test.
+func (q quiet) String() int { return int(q) }
+
+func fail[T tagger](v T) {
+	fmt.Println(v.tag())
+	panic(&v)
+}
+
+func main() {
+	if len(os.Args) > 1 {
+		fail(struct {
+			mark
+			code
+		}{mark{n: 1}, code{n: 2}})
+	}
+	fmt.Println(int(quiet(1)))
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if (&code{n: 1}).String() != "code 1" || quiet(1).String() != 1 {
+		t.Fatal("a method does not print its value")
+	}
+}

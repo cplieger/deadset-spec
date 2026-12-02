@@ -1,0 +1,55 @@
+The Go rendering: a command that panics with a value of a type parameter whose
+constraint names a second type parameter, beside a String method that returns a
+number.
+
+-- fixture.json --
+{
+  "symbols": {
+    "codes.String": { "file": "target/main.go", "line": 14 },
+    "quiet.String": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// codes is a list of statuses the command can panic with.
+type codes []int
+
+// String is called only by a test, and by the runtime's panic printer.
+func (c codes) String() string { return "codes " + strconv.Itoa(len(c)) }
+
+// quiet prints as a number, so the panic printer never calls its String.
+type quiet int
+
+// String is called only by a test.
+func (q quiet) String() int { return int(q) }
+
+func fail[E any, S ~[]E](s S) { panic(s) }
+
+func main() {
+	if len(os.Args) > 1 {
+		fail[int](codes{1})
+	}
+	fmt.Println(int(quiet(1)))
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if (codes{1}).String() != "codes 1" || quiet(1).String() != 1 {
+		t.Fatal("a method does not print its value")
+	}
+}

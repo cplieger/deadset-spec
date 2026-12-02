@@ -1,0 +1,16 @@
+{
+  "name": "panic-printer-unnamed-pointer-promotion",
+  "description": "In Go where production code panics with a pointer to a value of a type parameter instantiated with a struct type with no name, the String method that struct's pointer has by promotion from an embedded field is retained by the format-verb-contract class with the field it reads, because the runtime calls it to print a panic nobody recovers. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "code.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    { "symbol": "code.n", "report": "none" },
+    {
+      "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

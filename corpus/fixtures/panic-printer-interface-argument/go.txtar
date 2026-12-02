@@ -1,6 +1,6 @@
-The Go rendering: a command that panics again with an error a helper returns, so
-the analysis cannot tell which type the panic carries, beside a type with a
-String method only a test calls and no Error method.
+The Go rendering: a command that panics with an error a helper returns, so the
+analysis cannot tell which type the panic carries, beside a type with a String
+method only a test calls and no Error method.
 
 -- fixture.json --
 {
@@ -38,19 +38,9 @@ func (n note) String() string { return "note " + strconv.Itoa(n.size) }
 
 func wrap(v any) error { return wrapped{v: v} }
 
-func run(fn func()) {
-	defer func() {
-		if v := recover(); v != nil {
-			x := wrap(v)
-			panic(x)
-		}
-	}()
-	fn()
-}
-
 func main() {
 	if len(os.Args) > 1 {
-		run(func() {})
+		panic(wrap(os.Args[1]))
 	}
 	fmt.Println(note{size: 3}.size)
 }

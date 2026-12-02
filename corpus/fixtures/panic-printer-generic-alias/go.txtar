@@ -1,0 +1,59 @@
+The Go rendering: a command that panics, inside a generic function, with a value
+of a generic type instantiated through a local alias of the function's type
+parameter, whose String method returns its type parameter.
+
+-- fixture.json --
+{
+  "symbols": {
+    "msg.String": { "file": "target/main.go", "line": 14 },
+    "msg.v": { "file": "target/main.go", "line": 11 },
+    "silent.String": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// msg carries what a command panics with.
+type msg[T any] struct{ v T }
+
+// String is called only by a test, and by the runtime's panic printer.
+func (m msg[T]) String() T { return m.v }
+
+// silent never reaches a panic.
+type silent int
+
+// String is called only by a test.
+func (s silent) String() string { return "silent " + strconv.Itoa(int(s)) }
+
+func fail[T any](v T) {
+	type alias = T
+	panic(msg[alias]{v: v})
+}
+
+func main() {
+	if len(os.Args) > 1 {
+		fail("boom")
+	}
+	fmt.Println(int(silent(1)))
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if (msg[string]{v: "a"}).String() != "a" || silent(1).String() != "silent 1" {
+		t.Fatal("a method does not print its value")
+	}
+}

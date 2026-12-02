@@ -1,0 +1,15 @@
+{
+  "name": "panic-printer-constraint-type-parameter",
+  "description": "In Go a String method that only a test calls is retained by the format-verb-contract class when production code passes the builtin panic a value of a type parameter whose constraint names another type parameter, here a slice of it, because the type argument is the value the runtime prints with that method. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "codes.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    {
+      "symbol": "quiet.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

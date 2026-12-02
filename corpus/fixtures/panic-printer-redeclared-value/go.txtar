@@ -1,12 +1,12 @@
 The Go rendering: a command that assigns a value into an existing fmt.Stringer
 variable through a short variable declaration that redeclares it, then panics
-with the variable, beside a type with an Error method only.
+with the variable, beside a String method that returns a number.
 
 -- fixture.json --
 {
   "symbols": {
     "code.String": { "file": "target/main.go", "line": 14 },
-    "note.Error": { "file": "target/main.go", "line": 20 }
+    "quiet.String": { "file": "target/main.go", "line": 20 }
   }
 }
 -- target/go.mod --
@@ -29,11 +29,11 @@ type code int
 // String is called only by a test, and by the runtime's panic printer.
 func (c code) String() string { return "code " + strconv.Itoa(int(c)) }
 
-// note has no String method.
-type note int
+// quiet prints as a number, so the panic printer never calls its String.
+type quiet int
 
-// Error is called only by a test.
-func (n note) Error() string { return "note " + strconv.Itoa(int(n)) }
+// String is called only by a test.
+func (q quiet) String() int { return int(q) }
 
 func report(n int) {
 	var v fmt.Stringer
@@ -41,7 +41,7 @@ func report(n int) {
 	if ok {
 		panic(v)
 	}
-	fmt.Println(int(note(n)))
+	fmt.Println(int(quiet(n)))
 }
 
 func main() {
@@ -56,7 +56,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if code(1).String() != "code 1" || note(1).Error() != "note 1" {
+	if code(1).String() != "code 1" || quiet(1).String() != 1 {
 		t.Fatal("a method does not print its value")
 	}
 }

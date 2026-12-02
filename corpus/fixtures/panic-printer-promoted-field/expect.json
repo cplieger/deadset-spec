@@ -1,0 +1,17 @@
+{
+  "name": "panic-printer-promoted-field",
+  "description": "In Go where production code panics with a value of a defined struct type that has an Error method by promotion from an embedded pointer field, the promoted Error method is retained by the format-verb-contract class and the embedded field is read, because the runtime calls the method through that field to print a panic nobody recovers. An Error method only a test calls, on a type that never reaches a panic or an interface, is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "inner.Error", "report": "none", "retained_by": ["format-verb-contract"] },
+    { "symbol": "inner.code", "report": "none" },
+    { "symbol": "wrapper.inner", "report": "none" },
+    {
+      "symbol": "fault.Error",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

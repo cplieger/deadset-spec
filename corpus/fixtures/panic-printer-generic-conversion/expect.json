@@ -1,12 +1,12 @@
 {
   "name": "panic-printer-generic-conversion",
-  "description": "In Go where production code panics with the fmt.Stringer a generic function returns, the String method of a type the function is instantiated with is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers, and by the interface-satisfaction class at the instantiation. An Error method only a test calls, on a type with no String method, is reported under DS1102 where the argument is a fmt.Stringer.",
+  "description": "In Go where production code panics with the fmt.Stringer a generic function returns, the String method of a type the function is instantiated with is retained by the format-verb-contract class, because the runtime calls it to print a panic nobody recovers, and by the interface-satisfaction class at the instantiation. The fallback keeps every method named String or Error of the program that takes nothing and returns a string, so the control is a String method returning a number, which the runtime never calls, and it is reported under DS1102.",
   "languages": ["go"],
   "target_kind": "application",
   "expect": [
     { "symbol": "mark.String", "report": "none", "retained_by": ["format-verb-contract", "interface-satisfaction"] },
     {
-      "symbol": "quiet.Error",
+      "symbol": "quiet.String",
       "report": "DS1102",
       "confidence": "certain",
       "reachability_class": "certain"

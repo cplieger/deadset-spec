@@ -1,12 +1,12 @@
 The Go rendering: a command that stores a value as the key of a map whose key
 type is fmt.Stringer through an indexed assignment, then panics with a key it
-ranges over, beside a type with an Error method only.
+ranges over, beside a String method that returns a number.
 
 -- fixture.json --
 {
   "symbols": {
     "code.String": { "file": "target/main.go", "line": 14 },
-    "note.Error": { "file": "target/main.go", "line": 20 }
+    "quiet.String": { "file": "target/main.go", "line": 20 }
   }
 }
 -- target/go.mod --
@@ -29,11 +29,11 @@ type code int
 // String is called only by a test, and by the runtime's panic printer.
 func (c code) String() string { return "code " + strconv.Itoa(int(c)) }
 
-// note has no String method.
-type note int
+// quiet prints as a number, so the panic printer never calls its String.
+type quiet int
 
-// Error is called only by a test.
-func (n note) Error() string { return "note " + strconv.Itoa(int(n)) }
+// String is called only by a test.
+func (q quiet) String() int { return int(q) }
 
 func report(n int) {
 	m := map[fmt.Stringer]int{}
@@ -43,7 +43,7 @@ func report(n int) {
 			panic(k)
 		}
 	}
-	fmt.Println(int(note(n)))
+	fmt.Println(int(quiet(n)))
 }
 
 func main() {
@@ -58,7 +58,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if code(1).String() != "code 1" || note(1).Error() != "note 1" {
+	if code(1).String() != "code 1" || quiet(1).String() != 1 {
 		t.Fatal("a method does not print its value")
 	}
 }

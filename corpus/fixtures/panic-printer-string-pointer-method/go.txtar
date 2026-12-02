@@ -1,0 +1,53 @@
+The Go rendering: a command that panics with a pointer to a type whose String
+method has a pointer receiver, beside an error type that never reaches a panic.
+
+-- fixture.json --
+{
+  "symbols": {
+    "label.String": { "file": "target/main.go", "line": 14 },
+    "label.name": { "file": "target/main.go", "line": 11 },
+    "fault.Error": { "file": "target/main.go", "line": 20 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target panics with the value its fixture names.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+// label is a name the command can panic with.
+type label struct{ name string }
+
+// String is called only by a test, and by the runtime's panic printer.
+func (l *label) String() string { return l.name }
+
+// fault never reaches a panic or an interface.
+type fault struct{ code int }
+
+// Error is called only by a test.
+func (f *fault) Error() string { return "fault " + strconv.Itoa(f.code) }
+
+func main() {
+	if len(os.Args) > 1 {
+		panic(&label{name: os.Args[1]})
+	}
+	fmt.Println((&fault{code: 1}).code)
+}
+-- target/main_test.go --
+package main
+
+import "testing"
+
+func TestMethods(t *testing.T) {
+	if (&label{name: "a"}).String() != "a" || (&fault{code: 1}).Error() != "fault 1" {
+		t.Fatal("a method does not print its value")
+	}
+}

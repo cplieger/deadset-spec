@@ -1,12 +1,11 @@
 The Go rendering: a command that panics with the fmt.Stringer a generic function
-converts its type argument to, beside a type with an Error method only and no
-String method.
+converts its type argument to, beside a String method that returns a number.
 
 -- fixture.json --
 {
   "symbols": {
     "mark.String": { "file": "target/main.go", "line": 14 },
-    "quiet.Error": { "file": "target/main.go", "line": 20 }
+    "quiet.String": { "file": "target/main.go", "line": 20 }
   }
 }
 -- target/go.mod --
@@ -29,11 +28,11 @@ type mark int
 // String is called only by a test, and by the runtime's panic printer.
 func (m mark) String() string { return "mark " + strconv.Itoa(int(m)) }
 
-// quiet has no String method, so it is never a fmt.Stringer.
+// quiet prints as a number, so the panic printer never calls its String.
 type quiet int
 
-// Error is called only by a test.
-func (q quiet) Error() string { return "quiet " + strconv.Itoa(int(q)) }
+// String is called only by a test.
+func (q quiet) String() int { return int(q) }
 
 func box[T fmt.Stringer](v T) fmt.Stringer { return v }
 
@@ -49,7 +48,7 @@ package main
 import "testing"
 
 func TestMethods(t *testing.T) {
-	if mark(1).String() != "mark 1" || quiet(1).Error() != "quiet 1" {
+	if mark(1).String() != "mark 1" || quiet(1).String() != 1 {
 		t.Fatal("a method does not print its value")
 	}
 }

@@ -1,13 +1,11 @@
 The Go rendering: a command that panics with a value of a type whose String
-method has a value receiver and with a pointer to a type whose String method has
-a pointer receiver, each String method called only by a test.
+method has a value receiver, beside an error type that never reaches a panic.
 
 -- fixture.json --
 {
   "symbols": {
-    "code.String": { "file": "target/main.go", "line": 12 },
-    "label.String": { "file": "target/main.go", "line": 19 },
-    "label.name": { "file": "target/main.go", "line": 16 }
+    "code.String": { "file": "target/main.go", "line": 14 },
+    "fault.Error": { "file": "target/main.go", "line": 20 }
   }
 }
 -- target/go.mod --
@@ -15,10 +13,11 @@ module example.com/target
 
 go 1.27.0
 -- target/main.go --
-// Command target panics with a code or a label, by its argument count.
+// Command target panics with the value its fixture names.
 package main
 
 import (
+	"fmt"
 	"os"
 	"strconv"
 )
@@ -26,33 +25,28 @@ import (
 // code is a status the command can panic with.
 type code int
 
+// String is called only by a test, and by the runtime's panic printer.
 func (c code) String() string { return "code " + strconv.Itoa(int(c)) }
 
-// label is a name the command can panic with.
-type label struct {
-	name string
-}
+// fault never reaches a panic or an interface.
+type fault struct{ code int }
 
-func (l *label) String() string { return l.name }
+// Error is called only by a test.
+func (f *fault) Error() string { return "fault " + strconv.Itoa(f.code) }
 
 func main() {
-	switch len(os.Args) {
-	case 2:
+	if len(os.Args) > 1 {
 		panic(code(2))
-	case 3:
-		panic(&label{name: os.Args[2]})
 	}
+	fmt.Println((&fault{code: 1}).code)
 }
 -- target/main_test.go --
 package main
 
 import "testing"
 
-func TestStrings(t *testing.T) {
-	if code(1).String() != "code 1" {
-		t.Fatal("the code does not print its number")
-	}
-	if (&label{name: "a"}).String() != "a" {
-		t.Fatal("the label does not print its name")
+func TestMethods(t *testing.T) {
+	if code(1).String() != "code 1" || (&fault{code: 1}).Error() != "fault 1" {
+		t.Fatal("a method does not print its value")
 	}
 }

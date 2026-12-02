@@ -1,0 +1,16 @@
+{
+  "name": "panic-printer-generic-alias",
+  "description": "In Go a String method of a generic type that returns its type parameter is retained by the format-verb-contract class where production code panics with a value of that type instantiated through an alias of an enclosing type parameter, because the instantiation may be string, and the runtime then calls the method to print a panic nobody recovers. A String method only a test calls, on a type that never reaches a panic, is reported under DS1102.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "expect": [
+    { "symbol": "msg.String", "report": "none", "retained_by": ["format-verb-contract"] },
+    { "symbol": "msg.v", "report": "none" },
+    {
+      "symbol": "silent.String",
+      "report": "DS1102",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}
