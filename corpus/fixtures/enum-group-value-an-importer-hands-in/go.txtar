@@ -29,6 +29,42 @@ parameter is a sixth kind.
     "volumeMid": {
       "file": "target/grade.go",
       "line": 50
+    },
+    "Shade": {
+      "file": "target/grade.go",
+      "line": 7
+    },
+    "shade.Dark": {
+      "file": "target/grade.go",
+      "line": 16
+    },
+    "Levels.High": {
+      "file": "target/grade.go",
+      "line": 30
+    },
+    "Table.Top": {
+      "file": "target/grade.go",
+      "line": 44
+    },
+    "New": {
+      "file": "target/grade.go",
+      "line": 57
+    },
+    "mixer.Loud": {
+      "file": "target/grade.go",
+      "line": 60
+    },
+    "Meter.Read": {
+      "file": "target/grade.go",
+      "line": 71
+    },
+    "Default": {
+      "file": "target/grade.go",
+      "line": 79
+    },
+    "Ends": {
+      "file": "target/grade.go",
+      "line": 92
     }
   }
 }

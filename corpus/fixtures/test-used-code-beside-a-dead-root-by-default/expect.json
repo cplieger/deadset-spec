@@ -24,19 +24,23 @@
     },
     {
       "symbol": "Shared",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
     },
     {
       "symbol": "shared",
-      "report": "none"
+      "report": "DS1002",
+      "confidence": "possible"
     },
     {
       "symbol": "Make",
-      "report": "none"
+      "report": "DS1102",
+      "confidence": "possible"
     },
     {
       "symbol": "TestMake",
-      "report": "none"
+      "report": "DS1103",
+      "confidence": "possible"
     }
   ]
 }

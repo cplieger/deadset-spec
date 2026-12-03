@@ -7,6 +7,10 @@
     "label": {
       "file": "target/src/index.ts",
       "line": 7
+    },
+    "Reading.level": {
+      "file": "target/src/index.ts",
+      "line": 2
     }
   }
 }

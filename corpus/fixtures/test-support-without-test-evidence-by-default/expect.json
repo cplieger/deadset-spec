@@ -12,7 +12,8 @@
     },
     {
       "symbol": "Sample",
-      "report": "none"
+      "report": "DS1102",
+      "confidence": "possible"
     },
     {
       "symbol": "Spare",
@@ -24,11 +25,13 @@
     },
     {
       "symbol": "Seeded",
-      "report": "none"
+      "report": "DS1102",
+      "confidence": "possible"
     },
     {
       "symbol": "Start",
-      "report": "none"
+      "report": "DS1103",
+      "confidence": "possible"
     }
   ]
 }

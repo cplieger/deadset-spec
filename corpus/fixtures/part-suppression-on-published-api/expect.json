@@ -10,19 +10,23 @@
   "expect": [
     {
       "symbol": "HeldAbove",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
     },
     {
       "symbol": "TrailingMethod",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
     },
     {
       "symbol": "HeldByEntry",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
     },
     {
       "symbol": "BothOnFirstLine",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
     },
     {
       "symbol": "WrappedFirst",
@@ -43,7 +47,13 @@
     },
     {
       "symbol": "ReadsEverything",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Wrapped",
+      "report": "DS1001",
+      "confidence": "possible"
     }
   ]
 }

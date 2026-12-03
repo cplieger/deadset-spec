@@ -13,7 +13,8 @@
     },
     {
       "symbol": "Exposed",
-      "report": "none"
+      "report": "DS1003",
+      "confidence": "possible"
     },
     {
       "symbol": "hidden",
@@ -23,7 +24,8 @@
     },
     {
       "symbol": "Count",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
     },
     {
       "symbol": "orphan",

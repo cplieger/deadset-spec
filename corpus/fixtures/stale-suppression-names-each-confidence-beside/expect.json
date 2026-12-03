@@ -145,6 +145,11 @@
     {
       "symbol": "Recorded",
       "report": "none"
+    },
+    {
+      "symbol": "Use",
+      "report": "DS1001",
+      "confidence": "possible"
     }
   ]
 }

@@ -95,6 +95,36 @@
     {
       "symbol": "AfterCatch",
       "report": "none"
+    },
+    {
+      "symbol": "branched",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "partial",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "last",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "named",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "finished",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "caught",
+      "report": "DS1001",
+      "confidence": "possible"
     }
   ]
 }

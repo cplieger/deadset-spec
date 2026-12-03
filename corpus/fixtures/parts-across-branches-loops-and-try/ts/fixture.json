@@ -35,6 +35,30 @@
     "AfterCatch": {
       "file": "target/main.ts",
       "line": 63
+    },
+    "branched": {
+      "file": "target/main.ts",
+      "line": 2
+    },
+    "partial": {
+      "file": "target/main.ts",
+      "line": 13
+    },
+    "last": {
+      "file": "target/main.ts",
+      "line": 22
+    },
+    "named": {
+      "file": "target/main.ts",
+      "line": 32
+    },
+    "finished": {
+      "file": "target/main.ts",
+      "line": 47
+    },
+    "caught": {
+      "file": "target/main.ts",
+      "line": 57
     }
   }
 }

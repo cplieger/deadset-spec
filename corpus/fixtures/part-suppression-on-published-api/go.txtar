@@ -12,7 +12,8 @@ all read carrying a record that matches nothing.
     "WrappedFirst": { "file": "target/lib.go", "line": 18 },
     "WrappedSecond": { "file": "target/lib.go", "line": 19 },
     "StaleDirective": { "file": "target/lib.go", "line": 24 },
-    "ReadsEverything": { "file": "target/lib.go", "line": 25 }
+    "ReadsEverything": { "file": "target/lib.go", "line": 25 },
+    "Wrapped": { "file": "target/lib.go", "line": 17 }
   }
 }
 -- target/go.mod --

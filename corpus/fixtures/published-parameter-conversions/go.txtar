@@ -36,7 +36,23 @@ promoted from an unexported embedded struct takes a fourth.
     "plain.registerInto": { "file": "target/types.go", "line": 72 },
     "Box.sample": { "file": "target/types.go", "line": 76 },
     "Grade.score": { "file": "target/types.go", "line": 80 },
-    "Pier.moor": { "file": "target/types.go", "line": 84 }
+    "Pier.moor": { "file": "target/types.go", "line": 84 },
+    "Registry.MustRegister": { "file": "target/registry.go", "line": 40 },
+    "Sample": { "file": "target/registry.go", "line": 56 },
+    "Track": { "file": "target/registry.go", "line": 58 },
+    "Describe": { "file": "target/registry.go", "line": 60 },
+    "NewTally": { "file": "target/registry.go", "line": 62 },
+    "Default": { "file": "target/registry.go", "line": 64 },
+    "Bundle": { "file": "target/registry.go", "line": 66 },
+    "Mute": { "file": "target/registry.go", "line": 70 },
+    "Report": { "file": "target/registry.go", "line": 72 },
+    "Shelf": { "file": "target/registry.go", "line": 74 },
+    "shelf": { "file": "target/registry.go", "line": 78 },
+    "Debug": { "file": "target/registry.go", "line": 82 },
+    "NewPlain": { "file": "target/registry.go", "line": 84 },
+    "ScoreAll": { "file": "target/registry.go", "line": 90 },
+    "Station": { "file": "target/registry.go", "line": 98 },
+    "dock.Moor": { "file": "target/registry.go", "line": 104 }
   }
 }
 -- target/go.mod --

@@ -8,7 +8,8 @@
   "expect": [
     {
       "symbol": "api",
-      "report": "none"
+      "report": "DS1102",
+      "confidence": "possible"
     },
     {
       "symbol": "notCalled",

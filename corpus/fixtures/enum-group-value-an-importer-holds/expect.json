@@ -1,15 +1,53 @@
 {
   "name": "enum-group-value-an-importer-holds",
   "description": "In a library an importer can hold a value of any type the exported API carries, through a parameter, a result, a field, an element, a method of a type the API reaches, an alias or a pointer, and code outside the analyzed program may make a value of it by any number. A member whose deletion renumbers a named member of such a type is retained, and an exported constant of an importable package counts as named because an importer can name it. A member after the last named one moves nothing when deleted and is reported, and so is a member of a type no exported declaration holds whose values are only compared.",
-  "languages": ["go"],
+  "languages": [
+    "go"
+  ],
   "target_kind": "library",
   "expect": [
-    { "symbol": "Mood.Mid", "report": "none", "retained_by": ["enum-group"] },
-    { "symbol": "Volume.Mid", "report": "none", "retained_by": ["enum-group"] },
-    { "symbol": "Kind.Mid", "report": "none", "retained_by": ["enum-group"] },
-    { "symbol": "LibMood.Mid", "report": "none", "retained_by": ["enum-group"] },
-    { "symbol": "LibKind.Hidden", "report": "none", "retained_by": ["enum-group"] },
-    { "symbol": "Shade.Mid", "report": "none", "retained_by": ["enum-group"] },
+    {
+      "symbol": "Mood.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
+    {
+      "symbol": "Volume.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
+    {
+      "symbol": "Kind.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
+    {
+      "symbol": "LibMood.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
+    {
+      "symbol": "LibKind.Hidden",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
+    {
+      "symbol": "Shade.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
     {
       "symbol": "Shade.Tail",
       "report": "DS1005",
@@ -17,9 +55,27 @@
       "reachability_class": "certain",
       "liveness_relation": "reference-counting"
     },
-    { "symbol": "Level.Mid", "report": "none", "retained_by": ["enum-group"] },
-    { "symbol": "Rank.Mid", "report": "none", "retained_by": ["enum-group"] },
-    { "symbol": "LibVolume.Mid", "report": "none", "retained_by": ["enum-group"] },
+    {
+      "symbol": "Level.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
+    {
+      "symbol": "Rank.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
+    {
+      "symbol": "LibVolume.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
     {
       "symbol": "Hush.Mid",
       "report": "DS1005",
@@ -34,13 +90,125 @@
       "reachability_class": "certain",
       "liveness_relation": "reference-counting"
     },
-    { "symbol": "PLevel.Mid", "report": "none", "retained_by": ["enum-group"] },
-    { "symbol": "PDef.Mid", "report": "none", "retained_by": ["enum-group"] },
+    {
+      "symbol": "PLevel.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
+    {
+      "symbol": "PDef.Mid",
+      "report": "none",
+      "retained_by": [
+        "enum-group"
+      ]
+    },
     {
       "symbol": "Inner.Loud",
       "report": "DS1101",
       "confidence": "certain",
       "reachability_class": "certain"
+    },
+    {
+      "symbol": "Meter.Read",
+      "report": "DS1202",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Default",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Mixer",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Loudest",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "MoodSad",
+      "report": "DS1005",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "MoodHappy",
+      "report": "DS1005",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "moodTail",
+      "report": "DS1005",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "KindA",
+      "report": "DS1005",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "KindB",
+      "report": "DS1005",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "kindTail",
+      "report": "DS1005",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Dark",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Levels.Highest",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Table.Top",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "volumeA",
+      "report": "DS1002",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "volumeZ",
+      "report": "DS1002",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "player.Loud",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "New",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Quiet",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "High",
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Set",
+      "report": "DS1001",
+      "confidence": "possible"
     }
   ]
 }

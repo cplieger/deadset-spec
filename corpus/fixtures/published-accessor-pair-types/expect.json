@@ -8,11 +8,18 @@
   "expect": [
     {
       "symbol": "label",
-      "report": "none"
+      "report": "DS1003",
+      "confidence": "possible"
     },
     {
       "symbol": "Panel",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
+    },
+    {
+      "symbol": "Reading.level",
+      "report": "DS1301",
+      "confidence": "possible"
     }
   ]
 }

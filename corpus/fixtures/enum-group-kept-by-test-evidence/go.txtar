@@ -33,6 +33,22 @@ makes from a constant; and a type only a test steps through with ++.
     "Tone.Tail": {
       "file": "target/lib.go",
       "line": 71
+    },
+    "Check": {
+      "file": "target/lib.go",
+      "line": 41
+    },
+    "Report": {
+      "file": "target/lib.go",
+      "line": 59
+    },
+    "Toned": {
+      "file": "target/lib.go",
+      "line": 78
+    },
+    "Ranked": {
+      "file": "target/lib.go",
+      "line": 93
     }
   }
 }

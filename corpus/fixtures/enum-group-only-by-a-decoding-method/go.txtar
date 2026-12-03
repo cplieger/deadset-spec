@@ -10,7 +10,12 @@ method, each with a member nothing names.
     "kindEnd": { "file": "target/kinds/kinds.go", "line": 13 },
     "kindSpare": { "file": "target/kinds/kinds.go", "line": 10 },
     "modeSpare": { "file": "target/kinds/mode.go", "line": 11 },
-    "formatSpare": { "file": "target/kinds/format.go", "line": 9 }
+    "formatSpare": { "file": "target/kinds/format.go", "line": 9 },
+    "FormatText": { "file": "target/kinds/format.go", "line": 7 },
+    "format.MarshalText": { "file": "target/kinds/format.go", "line": 13 },
+    "labels": { "file": "target/kinds/kinds.go", "line": 16 },
+    "errorKind.String": { "file": "target/kinds/kinds.go", "line": 19 },
+    "mode.UnmarshalText": { "file": "target/kinds/mode.go", "line": 15 }
   }
 }
 -- target/go.mod --

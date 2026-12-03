@@ -15,7 +15,8 @@
     },
     {
       "symbol": "spelled",
-      "report": "none"
+      "report": "DS1002",
+      "confidence": "possible"
     }
   ]
 }

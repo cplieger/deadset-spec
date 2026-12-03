@@ -21,7 +21,8 @@ directive's other code, an ignore entry and a baseline row.
     "EnteredDirective": { "file": "target/app.go", "line": 31 },
     "Entered": { "file": "target/app.go", "line": 32 },
     "RecordedDirective": { "file": "target/app.go", "line": 34 },
-    "Recorded": { "file": "target/app.go", "line": 35 }
+    "Recorded": { "file": "target/app.go", "line": 35 },
+    "Use": { "file": "target/app.go", "line": 17 }
   }
 }
 -- target/go.mod --

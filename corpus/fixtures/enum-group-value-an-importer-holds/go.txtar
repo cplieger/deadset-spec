@@ -68,6 +68,86 @@ inside the library.
     "Volume.Mid": {
       "file": "target/internal/kinds/kinds.go",
       "line": 18
+    },
+    "Meter.Read": {
+      "file": "target/lib.go",
+      "line": 12
+    },
+    "Default": {
+      "file": "target/lib.go",
+      "line": 16
+    },
+    "Mixer": {
+      "file": "target/lib.go",
+      "line": 19
+    },
+    "Loudest": {
+      "file": "target/lib.go",
+      "line": 27
+    },
+    "MoodSad": {
+      "file": "target/lib.go",
+      "line": 33
+    },
+    "MoodHappy": {
+      "file": "target/lib.go",
+      "line": 35
+    },
+    "moodTail": {
+      "file": "target/lib.go",
+      "line": 36
+    },
+    "KindA": {
+      "file": "target/lib.go",
+      "line": 43
+    },
+    "KindB": {
+      "file": "target/lib.go",
+      "line": 45
+    },
+    "kindTail": {
+      "file": "target/lib.go",
+      "line": 46
+    },
+    "Dark": {
+      "file": "target/lib.go",
+      "line": 63
+    },
+    "Levels.Highest": {
+      "file": "target/lib.go",
+      "line": 78
+    },
+    "Table.Top": {
+      "file": "target/lib.go",
+      "line": 93
+    },
+    "volumeA": {
+      "file": "target/lib.go",
+      "line": 99
+    },
+    "volumeZ": {
+      "file": "target/lib.go",
+      "line": 101
+    },
+    "player.Loud": {
+      "file": "target/lib.go",
+      "line": 108
+    },
+    "New": {
+      "file": "target/lib.go",
+      "line": 111
+    },
+    "Quiet": {
+      "file": "target/lib.go",
+      "line": 127
+    },
+    "High": {
+      "file": "target/lib.go",
+      "line": 142
+    },
+    "Set": {
+      "file": "target/lib.go",
+      "line": 157
     }
   }
 }

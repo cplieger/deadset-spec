@@ -19,7 +19,8 @@
     },
     {
       "symbol": "Fetch",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
     }
   ]
 }

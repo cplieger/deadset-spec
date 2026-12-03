@@ -11,6 +11,10 @@ package-level variable with a value of an unexported type, writing one field.
     "T8.page.tag": {
       "file": "target/page.go",
       "line": 12
+    },
+    "Render": {
+      "file": "target/page.go",
+      "line": 18
     }
   }
 }

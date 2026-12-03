@@ -11,7 +11,8 @@
   "expect": [
     {
       "symbol": "Kit",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "possible"
     },
     {
       "symbol": "shown",

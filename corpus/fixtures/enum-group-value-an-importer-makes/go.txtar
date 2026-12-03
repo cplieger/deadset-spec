@@ -16,6 +16,14 @@ unexported shade has a member nothing names.
     "shadeMid": {
       "file": "target/kind.go",
       "line": 29
+    },
+    "Kind.String": {
+      "file": "target/kind.go",
+      "line": 15
+    },
+    "Dark": {
+      "file": "target/kind.go",
+      "line": 34
     }
   }
 }
