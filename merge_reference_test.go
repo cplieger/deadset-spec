@@ -10,7 +10,6 @@ import (
 	"io/fs"
 	"maps"
 	"reflect"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -612,47 +611,20 @@ func rootedNarrowing(f *jsonValue, rooted []string, trace mergeTrace) bool {
 }
 
 // dormantNarrowingRecord reports whether the merge removes the stale record r as
-// the rooted-languages paragraph states: a record whose symbol's scheme names a
-// rooted language and whose message, as a whole in the Contract's form, names only
-// the narrowing codes is dormant, never stale. Every reference names its scheme
-// (finding.schema.json's reference pattern). A record whose site names another
-// code, or whose message is in no form the Contract gives, is kept as its producer
-// wrote it.
+// the rooted-languages paragraph states: an ignore entry or a baseline row, which
+// names one code, whose entry.code is a narrowing code and whose symbol's scheme
+// names a rooted language is dormant, never stale. Every reference names its
+// scheme (finding.schema.json's reference pattern). No message is read, so an
+// inline directive's record, which can stand for several codes, is kept.
 func dormantNarrowingRecord(r *jsonValue, rooted []string, trace mergeTrace) bool {
-	if !slices.Contains(rooted, schemeOf(r.get("symbol").str())) {
-		return false
-	}
-	codes := codesNamed(r.get("message").str())
-	if len(codes) == 0 || !slices.Contains(codes, r.at("entry", "code").str()) || slices.ContainsFunc(codes, func(c string) bool { return !narrowingCode(c) }) {
+	mechanism := r.get("mechanism").str()
+	if mechanism != "ignore" && mechanism != "baseline" || !narrowingCode(r.at("entry", "code").str()) ||
+		!slices.Contains(rooted, schemeOf(r.get("symbol").str())) {
 		return false
 	}
 	trace.hit(traceRootedRecord)
 	return true
 }
-
-// codesNamed is the codes a stale record's message names for its site, where the
-// message as a whole is one of the forms suppression.md "Staleness" gives: the
-// mechanism, " for ", the code list, an optional " on " and reference, " matches
-// no current finding", and an optional list of what its declaration reports. It
-// is nil for any other message, which the merge keeps as its producer wrote it.
-func codesNamed(message string) []string {
-	match := staleMessage.FindStringSubmatch(message)
-	if match == nil {
-		return nil
-	}
-	return strings.Split(strings.ReplaceAll(match[1], " and ", ", "), ", ")
-}
-
-// staleMessage is the whole of a stale record's message in the Contract's form.
-var staleMessage = regexp.MustCompile(`^(?:inline directive|ignore entry|baseline row) for (` + besideCode + `(?:(?:, | and )` + besideCode + `)*)` +
-	`(?: on [^ ]+)? matches no current finding(?:, and its declaration reports ` + besideEntry + `(?:(?:; ` + besideEntry + `)*; and ` + besideEntry + `)?)?$`)
-
-// besideCode and besideEntry are a code and one entry of what a stale record's
-// declaration reports, as suppression.md "Staleness" spells them.
-const (
-	besideCode  = `DS[0-9]{4}`
-	besideEntry = besideCode + ` at (?:certain|probable|possible)(?:, withheld by (?:a type error|a configured root|severity allow|analysis\.min_confidence|an inline directive|an ignore entry|a baseline row))?`
-)
 
 // schemeOf is the language a symbol reference names by its scheme.
 func schemeOf(ref string) string {

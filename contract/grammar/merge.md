@@ -110,7 +110,7 @@ The binding joins take part in the component union below, before the edge joins,
 
 Exit code: 3 under rule 1; otherwise none.
 
-**Rooted languages.** After the component union, remove from `findings` every `unnecessary-export` and `unnecessary-exposure` finding whose `language` the caller's `rooted_languages` names, carried or promoted, and every component listing no remaining finding names; and remove from `stale_suppressions` every record whose symbol's scheme names such a language and whose site names only those two codes, because each record of the site is dormant ([`suppression.md`](suppression.md)). The codes a site names are read only from a `message` that is, as a whole, one of the forms [`suppression.md`](suppression.md) "Staleness" gives: the mechanism, ` for `, the code list, an optional ` on ` and the reference, ` matches no current finding`, and an optional `, and its declaration reports` list in that section's form. A record whose message is in no such form, or whose site names another code beside them, is kept as its producer wrote it. Every step before this one runs as with no rooted language, so every edge, component identifier, count and confidence is the one an unrooted merge computes from the same admitted inputs. The `withheld` counts leave the removed findings out. The totals and the verdict are computed over what remains. Exit code: none.
+**Rooted languages.** After the component union, remove from `findings` every `unnecessary-export` and `unnecessary-exposure` finding whose `language` the caller's `rooted_languages` names, carried or promoted, and every component listing no remaining finding names; and remove from `stale_suppressions` every record whose `mechanism` is `ignore` or `baseline`, whose `entry.code` is one of those two codes and whose symbol's scheme names such a language, because that entry or row names one code and is dormant ([`suppression.md`](suppression.md)). The merge reads no record's `message`: a record of an inline directive, which can stand for every code its directive names, is kept as its producer wrote it, whatever its codes. Every step before this one runs as with no rooted language, so every edge, component identifier, count and confidence is the one an unrooted merge computes from the same admitted inputs. The `withheld` counts leave the removed findings out. The totals and the verdict are computed over what remains. Exit code: none.
 
 ### Step 5: Stale edges
 
@@ -232,9 +232,9 @@ merge(reports, accepted_schema_range, caller) -> (report, exit_code)
                 no finding a dropped component also carries
                 after the union, withhold every DS1501 and DS1502
                 finding, carried or promoted, whose language
-                caller.rooted_languages names, and every DS9003
-                whose symbol's scheme it names and whose site names
-                only those codes
+                caller.rooted_languages names, and every ignore or
+                baseline DS9003 whose entry.code is either code and
+                whose symbol's scheme it names
 5. Stale edges. for each edge with a side whose every evaluation is absent:
                   emit one DS9005
 6. Order.       sort findings, stale_suppressions and declared_gaps by the

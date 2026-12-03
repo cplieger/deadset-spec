@@ -134,6 +134,23 @@
       "symbol": "go://example.com/app/internal/store#Gone",
       "message": "inline directive for DS1002 and DS1501 on go://example.com/app/internal/store#Gone matches no current finding",
       "analyzer": "deadset-go"
+    },
+    {
+      "code": "DS9003",
+      "mechanism": "inline",
+      "entry": {
+        "code": "DS1501",
+        "path": "internal/store/store.go",
+        "reason": "Kept for the wire contract."
+      },
+      "position": {
+        "path": "internal/store/store.go",
+        "line": 11,
+        "column": 1
+      },
+      "symbol": "go://example.com/app/internal/store#Gone",
+      "message": "inline directive for DS1501 on go://example.com/app/internal/store#Gone matches no current finding",
+      "analyzer": "deadset-go"
     }
   ],
   "declared_gaps": [],
@@ -162,7 +179,7 @@
     "deletable_lines": 0,
     "suppressions_in_effect": 0,
     "reasons_recorded": 0,
-    "stale_suppressions": 2,
+    "stale_suppressions": 3,
     "pending": 0,
     "omitted": 0,
     "withheld": {

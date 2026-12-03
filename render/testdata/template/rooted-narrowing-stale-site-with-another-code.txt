@@ -2,4 +2,5 @@ analyzer deadset-go 1.0.0
 analyzer deadset-ts 1.0.0
 internal/store/store.go:3:1 DS9003 deadset-go
 internal/store/store.go:7:1 DS9003 deadset-go
-0 findings, 2 stale, 0 omitted
+internal/store/store.go:11:1 DS9003 deadset-go
+0 findings, 3 stale, 0 omitted
