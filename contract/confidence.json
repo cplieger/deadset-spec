@@ -71,7 +71,7 @@
       "class": "possible",
       "languages": ["go"],
       "codes": ["DS1001", "DS1002", "DS1003", "DS1102", "DS1103", "DS1104", "DS1201", "DS1301"],
-      "description": "A declaration of a Go package only tests reach that is no test-support package and that another package's test code uses, that test code references, and each dead declaration it reaches or holds."
+      "description": "A declaration of a Go package only tests reach that is no test-support package and that test code references, and each dead declaration it reaches or holds, except a test-only use in a package of an application whose only users are its own test files under a complete load."
     },
     {
       "evidence": "possible-class",
