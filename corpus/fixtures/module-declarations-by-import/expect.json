@@ -8,6 +8,12 @@
   "closed_world": [
     "roots"
   ],
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates DS1002, DS1003; serialization-contract's open retention is pinned by its own fixtures."
+    }
+  ],
   "expect": [
     {
       "symbol": "SvgModule",

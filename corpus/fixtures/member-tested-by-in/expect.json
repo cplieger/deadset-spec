@@ -21,5 +21,11 @@
       "reachability_class": "possible",
       "symbol_kind": "type-member"
     }
+  ],
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates DS1301; serialization-contract's open retention is pinned by its own fixtures."
+    }
   ]
 }

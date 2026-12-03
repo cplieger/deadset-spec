@@ -466,6 +466,13 @@ func configOf(expect *Expectation, manifest *Manifest, language string) ([]byte,
 	if len(expect.Severity) > 0 {
 		doc["severity"] = expect.Severity
 	}
+	if len(expect.DisabledExemptions) > 0 {
+		disabled := make([]string, 0, len(expect.DisabledExemptions))
+		for _, one := range expect.DisabledExemptions {
+			disabled = append(disabled, one.Class)
+		}
+		doc["exemptions"] = map[string]any{"disabled": disabled}
+	}
 	if len(expect.ConfiguredRoots) > 0 {
 		patterns := make([]string, 0, len(expect.ConfiguredRoots))
 		for _, name := range slices.Sorted(maps.Keys(expect.ConfiguredRoots)) {

@@ -16,4 +16,4 @@ Rules `tests.1` to `tests.10` of [the analysis](../analysis.md). A rule is cited
 
 **tests.9** A Go package or a TypeScript file is test-support code only when no configuration of the run imports it from production code: a production import under one configuration makes it production code under every configuration.
 
-**tests.10** Exemption evidence written in test-support code is test evidence, as evidence in a test file is: in the run that counts no test reference it holds nothing, and in the run that counts test references it holds what it names.
+**tests.10** Exemption evidence written in test-support code is test evidence, as evidence in a test file is: in the run that counts no test reference it holds nothing, and in the run that counts test references it holds what it names. The open retention of the `serialization-contract` exemption is written at each data member's own declaration and is no evidence a file writes, so it holds in either run wherever the member is declared.

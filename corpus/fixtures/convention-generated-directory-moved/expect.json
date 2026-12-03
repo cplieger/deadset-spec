@@ -13,6 +13,12 @@
       "manifest": "package.json"
     }
   ],
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates DS1001 and the generated-file class; serialization-contract's open retention is pinned by its own fixtures."
+    }
+  ],
   "expect": [
     {
       "symbol": "Props",

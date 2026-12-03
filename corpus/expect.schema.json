@@ -588,6 +588,30 @@
         "minLength": 1
       }
     },
+    "disabled_exemptions": {
+      "description": "The exemption classes the runner sets in exemptions.disabled before analysing this fixture, each with the reason the fixture switches it off, so a fixture can isolate the rule it pins from a class that would otherwise retain its subject. A runner leaves the key at its default where the member is absent. A disabled class retains nothing, so a fixture never names a class one of its expectations' retained_by names. It is the fixture's declaration rather than any expectation's, for the reason closed_world states. The member is optional and never empty.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["class", "reason"],
+        "properties": {
+          "class": {
+            "description": "The class field of a row of contract/exemptions.json.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "reason": {
+            "description": "Why the fixture switches the class off, in one sentence: the rule it isolates and where the class's own behaviour is pinned instead.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "[^ \\t\\r\\n]"
+          }
+        }
+      }
+    },
     "disabled_conventions": {
       "description": "The convention row names the runner sets in ts.disabled_conventions before analysing this fixture, as contract/config.schema.json declares that key. A runner leaves the key at its default where the member is absent. A row is data of the TypeScript analyzer that carries it, so the member is named only by a fixture that lists the ts language alone, and a fixture naming a row states the row it assumes the analyzer carries, as conventions_applied does. It is the fixture's declaration rather than any expectation's, for the reason closed_world states. The member is optional and never empty.",
       "type": "array",

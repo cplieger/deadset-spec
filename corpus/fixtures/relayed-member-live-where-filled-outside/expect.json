@@ -10,6 +10,12 @@
   ],
   "target_kind": "application",
   "min_confidence": "possible",
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates confidence.19's class of a member filled outside; serialization-contract's open retention is pinned by relayed-member-live-under-open-retention."
+    }
+  ],
   "expect": [
     {
       "symbol": "Row.title",

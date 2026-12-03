@@ -9,6 +9,12 @@
   "consumers": [
     "consumer"
   ],
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates DS1301; serialization-contract's open retention is pinned by its own fixtures."
+    }
+  ],
   "expect": [
     {
       "symbol": "Options.label",

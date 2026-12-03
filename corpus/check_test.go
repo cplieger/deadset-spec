@@ -731,6 +731,50 @@ func TestCheckConfigurationsNotBuilt(t *testing.T) {
 	}
 }
 
+func TestCheckDisabledExemptionsRefusesAClassItCannotSwitchOff(t *testing.T) {
+	classes := map[string][]string{
+		"decorator":              {"go", "ts"},
+		"serialization-contract": {"ts"},
+		"encoding-reflection":    {"go"},
+	}
+	off := func(names ...string) []DisabledExemption {
+		held := make([]DisabledExemption, 0, len(names))
+		for _, name := range names {
+			held = append(held, DisabledExemption{Class: name, Reason: "isolates a rule"})
+		}
+		return held
+	}
+	cases := []struct {
+		name string
+		doc  Expectation
+		want string
+	}{
+		{name: "unknown class", doc: Expectation{Languages: []string{"ts"}, DisabledExemptions: off("serialisation-contract")}, want: "no exemption class"},
+		{name: "twice", doc: Expectation{Languages: []string{"ts"}, DisabledExemptions: off("decorator", "decorator")}, want: "twice"},
+		{name: "no language of the fixture", doc: Expectation{Languages: []string{"ts"}, DisabledExemptions: off("encoding-reflection")}, want: "none of the fixture's languages"},
+		{
+			name: "named under retained_by",
+			doc: Expectation{
+				Languages:          []string{"ts"},
+				DisabledExemptions: off("serialization-contract"),
+				Expect:             []Row{{Symbol: "P.wire", Report: "none", RetainedBy: []string{"serialization-contract"}}},
+			},
+			want: "retained_by",
+		},
+	}
+	if got := checkDisabledExemptions(&Expectation{Languages: []string{"go", "ts"}, DisabledExemptions: off("decorator", "serialization-contract")}, classes); len(got) != 0 {
+		t.Fatalf("checkDisabledExemptions(one known class) = %v, want nil", got)
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := checkDisabledExemptions(&tc.doc, classes)
+			if len(got) != 1 || !strings.Contains(got[0].Error(), tc.want) {
+				t.Errorf("checkDisabledExemptions(%s) = %v, want one error naming %q", tc.name, got, tc.want)
+			}
+		})
+	}
+}
+
 func TestCheckSetupFailureRefusesTheMembersThatConfigureARun(t *testing.T) {
 	count := 0
 	cases := []struct {

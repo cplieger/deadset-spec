@@ -7,8 +7,14 @@
   "target_kind": "application",
   "min_confidence": "possible",
   "expect": [
-    { "symbol": "global", "report": "none" },
-    { "symbol": "Window", "report": "none" },
+    {
+      "symbol": "global",
+      "report": "none"
+    },
+    {
+      "symbol": "Window",
+      "report": "none"
+    },
     {
       "symbol": "chrome",
       "report": "DS1003",
@@ -16,7 +22,19 @@
       "reachability_class": "certain",
       "symbol_kind": "type-member"
     },
-    { "symbol": "ToolOptions", "report": "none" },
-    { "symbol": "strictOption", "report": "none" }
+    {
+      "symbol": "ToolOptions",
+      "report": "none"
+    },
+    {
+      "symbol": "strictOption",
+      "report": "none"
+    }
+  ],
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates DS1003; serialization-contract's open retention is pinned by its own fixtures."
+    }
   ]
 }

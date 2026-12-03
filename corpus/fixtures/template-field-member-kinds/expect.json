@@ -36,5 +36,11 @@
       "symbol_kind": "method",
       "liveness_relation": "reference-counting"
     }
+  ],
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates template-field; serialization-contract's open retention is pinned by its own fixtures."
+    }
   ]
 }
