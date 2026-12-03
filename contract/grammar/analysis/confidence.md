@@ -1,6 +1,6 @@
 # Confidence
 
-Rules `confidence.1` to `confidence.35` of [the analysis](../analysis.md). A rule is cited by its id, which is never reused for another rule.
+Rules `confidence.1` to `confidence.36` of [the analysis](../analysis.md). A rule is cited by its id, which is never reused for another rule.
 
 ## The reachability class
 
@@ -82,13 +82,13 @@ Rules `confidence.1` to `confidence.35` of [the analysis](../analysis.md). A rul
 
 ## How the steps combine
 
-**confidence.30** A finding's confidence is computed in one order, each step only lowering it: its reachability class with every evidence row that holds for it, the cap of its kind's `max_class`, the cap for roots the analysis cannot see, and last the component cap.
+**confidence.30** A finding's confidence is computed in one order, each step only lowering it: its reachability class with every evidence row that holds for it, the cap of its kind's `max_class`, the cap for roots the analysis cannot see, and last the component cap, then the published-API ceiling of `confidence.36`.
 
 **confidence.31** A type error's skip removes the findings it withholds before the minimum and the severities are read, so a finding a type error skips is neither reported nor counted in `totals.withheld`.
 
 ## The minimum
 
-**confidence.32** `analysis.min_confidence` defaults to `probable`, so a run over a library with no declared consumer withholds the findings about its published API, a run withholds every other finding this section places at `possible`, and every other finding is reported; the dial is the one mechanism that withholds a published API, and no kind's default depends on the target kind.
+**confidence.32** `analysis.min_confidence` defaults to `probable`, so a run over a library whose consumer set is not declared complete, or declares no consumer, withholds the unused-export findings about its published API, a run withholds every other finding this section places at `possible`, and every other finding is reported; the dial is the one mechanism that withholds a published API, and no kind's default depends on the target kind.
 
 **confidence.33** The report's `totals.withheld` counts the findings the minimum withheld, each at the confidence this run assigns it, so its `certain` count is always 0. The text and SARIF outputs name the counts in one line with the setting that shows them, as [`text-line.md`](../text-line.md) states.
 
@@ -97,3 +97,7 @@ Rules `confidence.1` to `confidence.35` of [the analysis](../analysis.md). A rul
 ## A file a command may run
 
 **confidence.35** A finding that a file is never built or never imported, `DS1601` or `DS1602`, about a file below the directory of a package one of whose words, as `roots.13` reads a package's command strings and values, may write the file a command runs and writes no path, `node $1`, `node ./${{ matrix.tool }}` and `$1` as a program word among them, has the reachability class `possible`, because that command may run the file and only its run knows which. Such a word holds no file, so the package's other findings keep their class but where the component cap lowers them, and the report carries the package's `unread-command` note, which `notes.7` defines.
+
+## The published-API ceiling
+
+**confidence.36** The confidence of a `DS1001` finding about a library's published API is capped, after every other step of `confidence.30`, at the published-API ceiling: where `consumers.complete` is true and the run declares at least one consumer, `certain` when every distinct declared consumer loads, `probable` when exactly one distinct declared consumer did not load and every other loads, and `possible` otherwise; and `possible` where `consumers.complete` is false or the run declares no consumer, because a consumer the run does not declare may name the subject, and a run that declares no consumer holds no evidence that the set is complete. The cap is the finding's own: it changes no reachability class and no other finding's confidence.

@@ -1,0 +1,32 @@
+{
+  "name": "published-api-test-component-peer",
+  "description": "A library whose one declared consumer calls Ping, which returns the name of the exported Public, under a consumer set the run does not declare complete. A test calls Public and the unexported spare, and nothing else calls either. The published-API ceiling caps unused-export findings only, so the test and the two functions it calls keep the confidence and reachability class their component and the name literal give them.",
+  "languages": ["go"],
+  "target_kind": "library",
+  "consumers": ["consumer"],
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Ping",
+      "report": "none"
+    },
+    {
+      "symbol": "Public",
+      "report": "DS1102",
+      "confidence": "possible",
+      "reachability_class": "possible"
+    },
+    {
+      "symbol": "spare",
+      "report": "DS1102",
+      "confidence": "possible",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "TestPublicAndSpare",
+      "report": "DS1103",
+      "confidence": "possible",
+      "reachability_class": "certain"
+    }
+  ]
+}

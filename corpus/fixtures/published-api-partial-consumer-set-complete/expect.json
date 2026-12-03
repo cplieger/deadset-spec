@@ -1,0 +1,22 @@
+{
+  "name": "published-api-partial-consumer-set-complete",
+  "description": "The tree of published-api-partial-consumer-set under a consumer set the run declares complete: every consumer is declared and loaded, so the export no declared consumer calls is reported at certain.",
+  "languages": ["go", "ts"],
+  "target_kind": "library",
+  "consumers": ["consumer"],
+  "closed_world": ["consumers"],
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Resume",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Open",
+      "report": "none"
+    }
+  ]
+}

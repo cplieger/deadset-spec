@@ -1,0 +1,47 @@
+The Go rendering: a target module exporting Open and Resume, and the one
+declared consumer module, which calls Open only.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Open": { "file": "target/session.go", "line": 6 },
+    "Resume": { "file": "target/session.go", "line": 11 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/session.go --
+// Package target exports a pair of entry points, and the declared consumer
+// calls only the first.
+package target
+
+// Open is exported and the declared consumer calls it.
+func Open() string {
+	return "open"
+}
+
+// Resume is exported and no declared consumer calls it.
+func Resume() string {
+	return "resume"
+}
+-- consumer/go.mod --
+module example.com/consumer
+
+go 1.27.0
+
+require example.com/target v0.0.0
+
+replace example.com/target => ../target
+-- consumer/main.go --
+// Command consumer calls one of the target's two exported functions.
+package main
+
+import "example.com/target"
+
+func main() {
+	if target.Open() == "" {
+		panic("the target returned an empty string")
+	}
+}

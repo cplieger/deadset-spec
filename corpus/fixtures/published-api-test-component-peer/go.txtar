@@ -1,0 +1,57 @@
+The Go rendering: a library whose one declared consumer calls Ping, which
+returns the name of the exported function Public; a test calls Public and the
+unexported spare, which nothing else calls.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Ping": { "file": "target/lib.go", "line": 5 },
+    "Public": { "file": "target/lib.go", "line": 8 },
+    "spare": { "file": "target/lib.go", "line": 10 },
+    "TestPublicAndSpare": { "file": "target/lib_test.go", "line": 5 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/lib.go --
+// Package target is a library with one function its consumer calls.
+package target
+
+// Ping is exported and the declared consumer calls it.
+func Ping() string { return "Public" }
+
+// Public is exported and only the package's own test calls it.
+func Public() int { return 1 }
+
+func spare() int { return 2 }
+-- target/lib_test.go --
+package target
+
+import "testing"
+
+func TestPublicAndSpare(t *testing.T) {
+	if Public()+spare() != 3 {
+		t.Fail()
+	}
+}
+-- consumer/go.mod --
+module example.com/consumer
+
+go 1.27.0
+
+require example.com/target v0.0.0
+
+replace example.com/target => ../target
+-- consumer/main.go --
+// Command consumer calls the target's Ping.
+package main
+
+import "example.com/target"
+
+func main() {
+	if target.Ping() == "" {
+		panic("the target returned an empty string")
+	}
+}

@@ -1,0 +1,21 @@
+{
+  "name": "published-api-partial-consumer-set",
+  "description": "A library whose run declares one consumer but not that the consumer set is complete. The consumer calls Open and no declared consumer calls Resume, but a consumer the run does not declare may, so the unused export Resume keeps its reachability class and its confidence is capped at possible by the published-API ceiling.",
+  "languages": ["go", "ts"],
+  "target_kind": "library",
+  "consumers": ["consumer"],
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Resume",
+      "report": "DS1001",
+      "confidence": "possible",
+      "reachability_class": "certain",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Open",
+      "report": "none"
+    }
+  ]
+}

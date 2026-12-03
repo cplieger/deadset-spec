@@ -1,0 +1,50 @@
+The Go rendering: a library whose exported variable Shared is written only by
+the exported Reset, which nothing calls, and read only by the unexported
+readLocal, which nothing calls; the one declared consumer calls Ping.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Shared": { "file": "target/lib.go", "line": 5 },
+    "Reset": { "file": "target/lib.go", "line": 8 },
+    "readLocal": { "file": "target/lib.go", "line": 10 },
+    "Ping": { "file": "target/lib.go", "line": 13 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/lib.go --
+// Package target is a library with one function its consumer calls.
+package target
+
+// Shared is exported state.
+var Shared int
+
+// Reset is exported and no declared consumer calls it.
+func Reset() { Shared = 0 }
+
+func readLocal() int { return Shared }
+
+// Ping is exported and the declared consumer calls it.
+func Ping() string { return "pong" }
+-- consumer/go.mod --
+module example.com/consumer
+
+go 1.27.0
+
+require example.com/target v0.0.0
+
+replace example.com/target => ../target
+-- consumer/main.go --
+// Command consumer calls the target's Ping.
+package main
+
+import "example.com/target"
+
+func main() {
+	if target.Ping() == "" {
+		panic("the target returned an empty string")
+	}
+}

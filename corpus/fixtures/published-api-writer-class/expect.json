@@ -1,0 +1,32 @@
+{
+  "name": "published-api-writer-class",
+  "description": "A library whose exported variable Shared is written only by the exported Reset, which nothing calls, and read only by the unexported readLocal, which nothing calls, under a consumer set the run does not declare complete. The published-API ceiling lowers the unused export Reset to possible and changes nothing else: Shared is still read, so it draws no write-only finding, and readLocal stays certain.",
+  "languages": ["go"],
+  "target_kind": "library",
+  "consumers": ["consumer"],
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Ping",
+      "report": "none"
+    },
+    {
+      "symbol": "Shared",
+      "report": "none"
+    },
+    {
+      "symbol": "Reset",
+      "report": "DS1001",
+      "confidence": "possible",
+      "reachability_class": "certain",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "readLocal",
+      "report": "DS1002",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "liveness_relation": "reference-counting"
+    }
+  ]
+}

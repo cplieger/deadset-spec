@@ -384,7 +384,7 @@
       }
     },
     "consumers": {
-      "description": "The consumer set the analysis loaded beside the target, which decides the reachability class of a library's findings about its published API, a member of a type the published API names included: every declared consumer loaded gives certain, a declared consumer that was not loaded gives probable, and no consumer information for a library gives possible. A finding about a library's internals is certain whatever this set holds.",
+      "description": "The consumer set the analysis loaded beside the target, which decides the reachability class of a library's findings about its published API, a member of a type the published API names included: as grammar/analysis/confidence.md states, and, with consumers.complete, the published-API ceiling of a library's unused-export findings about its published API, as the same document states. A finding about a library's internals is certain whatever this set holds.",
       "type": "object",
       "additionalProperties": false,
       "required": ["declared", "loaded", "unavailable"],

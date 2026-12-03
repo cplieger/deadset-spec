@@ -1,0 +1,21 @@
+{
+  "name": "unused-exported-consumer-incomplete",
+  "description": "The tree of unused-exported-consumer under an open consumer set: the run declares a consumer but not that the set is complete, so a consumer it does not declare may name the export. The unused export keeps its reachability class and its confidence is capped at possible by the published-API ceiling.",
+  "languages": ["go", "ts"],
+  "target_kind": "library",
+  "consumers": ["consumer"],
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "DeadExport",
+      "report": "DS1001",
+      "confidence": "possible",
+      "reachability_class": "certain",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "UsedByConsumer",
+      "report": "none"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "symbols": {
+    "Open": { "file": "target/lib.ts", "line": 2 },
+    "Resume": { "file": "target/lib.ts", "line": 7 }
+  }
+}

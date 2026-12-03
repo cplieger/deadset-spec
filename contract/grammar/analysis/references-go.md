@@ -16,7 +16,7 @@ Rules `references-go.1` to `references-go.17` of [the analysis](../analysis.md).
 
 **references-go.5** Two modelling bounds decide what implements I here, and each only retains more. A type T implements I where T or a pointer to T does, and the analysis does not model which of the two an outside program can form. A generic type implements I where some instantiation the type checker accepts could, which the analysis decides by matching each method of I to a method of the type of the same name with as many parameters and as many results, whatever their types.
 
-**references-go.6** The sites are recorded only while the published API's reachability class, as the confidence rule below gives it, is `possible` or `probable`. Where every declared consumer loads, that class is `certain`, the consumers are the outside programs the run knows, and the conversions they write are the run's own sites.
+**references-go.6** The sites are recorded only while the run loaded no consumer. Where a consumer loads, the conversions it writes are the run's own sites, whether or not the consumer set is declared complete.
 
 **references-go.7** A constant specification of a parenthesized constant declaration that writes no expression list repeats the first expression list before it, and that list's type, as the language states. It therefore references each declaration that type and those expressions name, as the specification that writes them does. The reference is recorded at the specification's first name and held by each constant the specification declares.
 
