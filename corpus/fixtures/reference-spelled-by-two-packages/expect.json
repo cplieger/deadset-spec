@@ -1,6 +1,6 @@
 {
   "name": "reference-spelled-by-two-packages",
-  "description": "Two packages of one name below the target root each hold a file at one path, so one reference spells a declaration of each. A configured declaration naming that reference names both declarations, so the argument each of them receives keeps its data members, while a value no serializer receives does not.",
+  "description": "Two packages of one name below the target root each hold a file at one path, so one reference spells a declaration of each. A configured declaration naming that reference names both declarations, so the argument each of them receives keeps its data members. The program holds an observing operation, so the open retention of references-ts.41 holds back every other data member as well, a member of a value no serializer receives included.",
   "languages": [
     "ts"
   ],
@@ -34,10 +34,10 @@
     },
     {
       "symbol": "Unsent.body",
-      "report": "DS1003",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "class-member"
+      "report": "none",
+      "retained_by": [
+        "serialization-contract"
+      ]
     }
   ]
 }

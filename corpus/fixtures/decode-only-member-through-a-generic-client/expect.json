@@ -9,6 +9,12 @@
   ],
   "target_kind": "application",
   "min_confidence": "possible",
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates DS1003; serialization-contract's open retention is pinned by its own fixtures."
+    }
+  ],
   "expect": [
     {
       "report": "DS1003",

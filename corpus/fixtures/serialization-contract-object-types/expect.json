@@ -1,7 +1,9 @@
 {
   "name": "serialization-contract-object-types",
-  "description": "A serializer reads the data members of every object type a serialized value's static type names, and of every object type reached from those members' types: an interface, an object type a type alias declares and a class alike, through a union, together with a class's toJSON method and no other method. A value passed to a rest parameter typed any[] of a function the analyzed program does not declare is read the same way. Beside them, an interface member no serialized value carries is reported, and of two members a string literal names, the one looked up through a receiver typed with a string index signature is reported while the one looked up through an any-typed receiver is retained.",
-  "languages": ["ts"],
+  "description": "A serializer reads the data members of every object type a serialized value's static type names, and of every object type reached from those members' types: an interface, an object type a type alias declares and a class alike, through a union, together with a class's toJSON method and no other method. A value passed to a rest parameter typed any[] of a function the analyzed program does not declare is read the same way. The program holds an observing operation, so the open retention of references-ts.41 holds back every other data member as well, an interface member no serialized value carries included, while of two members a string literal names, the one looked up through an any-typed receiver is retained by the same rule.",
+  "languages": [
+    "ts"
+  ],
   "target_kind": "application",
   "expect": [
     {
@@ -25,7 +27,10 @@
         "serialization-contract"
       ]
     },
-    { "symbol": "Inner", "report": "none" },
+    {
+      "symbol": "Inner",
+      "report": "none"
+    },
     {
       "symbol": "Inner.label",
       "report": "none",
@@ -33,7 +38,10 @@
         "serialization-contract"
       ]
     },
-    { "symbol": "Meta", "report": "none" },
+    {
+      "symbol": "Meta",
+      "report": "none"
+    },
     {
       "symbol": "Meta.at",
       "report": "none",
@@ -72,11 +80,10 @@
     },
     {
       "symbol": "Unsent.title",
-      "report": "DS1003",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "type-member",
-      "liveness_relation": "reference-counting"
+      "report": "none",
+      "retained_by": [
+        "serialization-contract"
+      ]
     },
     {
       "symbol": "Lookup.refresh",

@@ -116,6 +116,7 @@ type Expectation struct {
 	EntryFiles             []string                         `json:"entry_files"`
 	ImportPaths            []string                         `json:"import_paths"`
 	DisabledConventions    []string                         `json:"disabled_conventions"`
+	DisabledExemptions     []DisabledExemption              `json:"disabled_exemptions"`
 	Expect                 []Row                            `json:"expect"`
 }
 
@@ -348,4 +349,10 @@ func DecodeStrict(data []byte, v any) error {
 		return errors.New("data after the document")
 	}
 	return nil
+}
+
+// DisabledExemption is one class a fixture switches off, and why.
+type DisabledExemption struct {
+	Class  string `json:"class"`
+	Reason string `json:"reason"`
 }

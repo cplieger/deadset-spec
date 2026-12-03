@@ -96,6 +96,7 @@ type environment struct {
 	settable            []string
 	classes             []string
 	exemptions          []string
+	exemptionLanguages  map[string][]string
 	symbolKinds         []string
 }
 
@@ -188,6 +189,38 @@ func checkExpectation(expect *Expectation, env *environment) []error {
 	errs = append(errs, checkPinnedDetails(expect, env.admittedDetails)...)
 	errs = append(errs, checkComponentLanguageScope(expect)...)
 	errs = append(errs, checkLivenessRelation(expect)...)
+	errs = append(errs, checkDisabledExemptions(expect, env.exemptionLanguages)...)
+	return errs
+}
+
+// checkDisabledExemptions holds each class a fixture switches off to the
+// exemption vocabulary, once per fixture, to a class that runs on one of the
+// fixture's languages, since switching off any other changes no rendering, and
+// to no class one of the fixture's own rows names under retained_by, which a
+// switched-off class could never answer.
+func checkDisabledExemptions(expect *Expectation, classes map[string][]string) []error {
+	var errs []error
+	seen := map[string]bool{}
+	retained := map[string]bool{}
+	for i := range expect.Expect {
+		for _, class := range expect.Expect[i].RetainedBy {
+			retained[class] = true
+		}
+	}
+	for _, one := range expect.DisabledExemptions {
+		languages, known := classes[one.Class]
+		switch {
+		case !known:
+			errs = append(errs, fmt.Errorf("%s disabled_exemptions names %q, which is no exemption class", ExpectFile, one.Class))
+		case !slices.ContainsFunc(languages, func(language string) bool { return slices.Contains(expect.Languages, language) }):
+			errs = append(errs, fmt.Errorf("%s disabled_exemptions names %q, which runs on none of the fixture's languages %v", ExpectFile, one.Class, expect.Languages))
+		case seen[one.Class]:
+			errs = append(errs, fmt.Errorf("%s disabled_exemptions names %q twice, want each class once", ExpectFile, one.Class))
+		case retained[one.Class]:
+			errs = append(errs, fmt.Errorf("%s disabled_exemptions names %q, which a row of the fixture names under retained_by", ExpectFile, one.Class))
+		}
+		seen[one.Class] = true
+	}
 	return errs
 }
 
@@ -532,6 +565,7 @@ func checkSetupFailure(expect *Expectation) []error {
 		"consumer_tests":          expect.ConsumerTests != "",
 		"entry_files":             len(expect.EntryFiles) != 0,
 		"disabled_conventions":    len(expect.DisabledConventions) != 0,
+		"disabled_exemptions":     len(expect.DisabledExemptions) != 0,
 		"severity":                len(expect.Severity) != 0,
 		"suppressions_in_effect":  expect.SuppressionsInEffect != nil,
 	}
@@ -569,6 +603,12 @@ func (env *environment) contractVocabularies() {
 	classes := vocab.ExemptionClasses()
 	for i := range classes {
 		env.exemptions = append(env.exemptions, string(classes[i].Name))
+		if env.exemptionLanguages == nil {
+			env.exemptionLanguages = map[string][]string{}
+		}
+		for _, language := range classes[i].Languages {
+			env.exemptionLanguages[string(classes[i].Name)] = append(env.exemptionLanguages[string(classes[i].Name)], string(language))
+		}
 	}
 	env.symbolKinds = vocab.SymbolKinds()
 }
