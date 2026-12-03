@@ -118,6 +118,39 @@ func TestDecideHoldsARecordOfAHeldCodeDormant(t *testing.T) {
 	}
 }
 
+// A dormant record carries what its own decision found holds it: the hold on its
+// code, the withholding of the finding it claims, or the severity of its code. Two
+// declarations share one reference at two paths, and the record bound to the one
+// with no finding is dormant by severity, not by the other's type error.
+func TestDecideNamesWhatHoldsEachDormantRecord(t *testing.T) {
+	t.Parallel()
+
+	linux := Finding{Code: vocab.UnusedExported, SymbolKind: "function", Ref: "go://x#F", Path: "f_linux.go", Decl: "f_linux.go:3:6", ID: "f_linux.go:3:6", Withheld: WithheldByTypeError}
+	held := declaration(vocab.UnnecessaryExport, "go://x#G", 7)
+	held.Withheld = WithheldByConfiguredRoot
+	records := []Record{
+		{Code: vocab.UnusedExported, Symbol: "go://x#F", Path: "f_windows.go", Reason: "kept", Bound: "f_windows.go:3:6", Mechanism: Ignore, Site: Site{Path: "deadset-ignore.json", Line: 2, Column: 3}},
+		{Code: vocab.UnusedExported, Symbol: "go://x#F", Path: "f_linux.go", Reason: "kept", Bound: linux.Decl, Mechanism: Ignore, Site: Site{Path: "deadset-ignore.json", Line: 3, Column: 3}},
+		record(vocab.UnnecessaryExport, "go://x#G", held.Decl, Inline, 6),
+		record(vocab.UnusedExported, "go://x#H", "a.go:9:6", Inline, 8),
+	}
+	dials := Dials{
+		Allows: func(code vocab.Code) bool { return code == vocab.UnusedExported },
+		Holds:  func(code vocab.Code) bool { return code == vocab.UnnecessaryExport },
+	}
+	ledger := Decide(records, []Finding{linux, held}, &dials)
+	if want := []Verdict{Dormant, Dormant, Dormant, Dormant}; !slices.Equal(ledger.Verdicts, want) {
+		t.Fatalf("Decide = %v, want %v", ledger.Verdicts, want)
+	}
+	want := []Withholding{WithheldBySeverity, WithheldByTypeError, WithheldByConfiguredRoot, WithheldBySeverity}
+	if !slices.Equal(ledger.Held, want) {
+		t.Errorf("Decide holds them by %q, want %q", ledger.Held, want)
+	}
+	if got := Decide(records[3:], nil, &noDials).Held; !slices.Equal(got, []Withholding{""}) {
+		t.Errorf("a stale record is held by %q, want nothing", got)
+	}
+}
+
 // A nil Dials, or a Dials with a nil predicate, reads every predicate as false:
 // a record of an unheld code that matches nothing is stale, and no field panics.
 func TestDecideReadsAMissingDialAsFalse(t *testing.T) {

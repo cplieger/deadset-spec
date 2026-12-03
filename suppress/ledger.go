@@ -103,6 +103,12 @@ const (
 type Ledger struct {
 	taken    map[string]Mechanism // the mechanism of the record that matched each claimed finding
 	Verdicts []Verdict
+
+	// Held is, beside each verdict, what holds a dormant record dormant, as its
+	// decision read it: the hold on its code ([WithheldByConfiguredRoot]), the
+	// withholding of the first finding it claims, or, claiming none, the severity
+	// its code is set to; empty for a record that is not dormant.
+	Held []Withholding
 }
 
 // Withheld reports whether a record withholds the finding.
@@ -132,7 +138,7 @@ func (l *Ledger) withholding(finding *Finding) Withholding {
 // claimed, and over the in-effect verdict for one that claims a finding, which it
 // still claims, so no later record claims that finding.
 func Decide(records []Record, would []Finding, dials *Dials) *Ledger {
-	ledger := &Ledger{taken: map[string]Mechanism{}, Verdicts: make([]Verdict, 0, len(records))}
+	ledger := &Ledger{taken: map[string]Mechanism{}, Verdicts: make([]Verdict, 0, len(records)), Held: make([]Withholding, 0, len(records))}
 	bound := map[string][]string{}
 	for i := range records {
 		if records[i].Bound != "" {
@@ -142,15 +148,16 @@ func Decide(records []Record, would []Finding, dials *Dials) *Ledger {
 	}
 	for i := range records {
 		record := &records[i]
-		ledger.Verdicts = append(ledger.Verdicts, ledger.decide(record, bound[record.suppression()], would, dials))
+		verdict, held := ledger.decide(record, bound[record.suppression()], would, dials)
+		ledger.Verdicts, ledger.Held = append(ledger.Verdicts, verdict), append(ledger.Held, held)
 	}
 	return ledger
 }
 
 // decide claims the findings one record names that no earlier record claimed,
-// and is the record's verdict. bound is every declaration the record's entry or
-// row resolved to, its own included.
-func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *Dials) Verdict {
+// and is the record's verdict with what holds it dormant ([Ledger.Held]). bound is
+// every declaration the record's entry or row resolved to, its own included.
+func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *Dials) (Verdict, Withholding) {
 	held := holds(dials, record.Code)
 	var claimed []*Finding
 	for j := range would {
@@ -159,20 +166,26 @@ func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *
 		}
 	}
 	if len(claimed) == 0 {
-		if held || record.Bound != "" && allows(dials, record.Code) {
-			return Dormant
+		switch {
+		case held:
+			return Dormant, WithheldByConfiguredRoot
+		case record.Bound != "" && allows(dials, record.Code):
+			return Dormant, WithheldBySeverity
 		}
-		return Stale
+		return Stale, ""
 	}
 	withheld := true
 	for _, found := range claimed {
 		l.taken[found.claim()] = record.Mechanism
 		withheld = withheld && found.Withheld != ""
 	}
-	if withheld || held {
-		return Dormant
+	switch {
+	case held:
+		return Dormant, WithheldByConfiguredRoot
+	case withheld:
+		return Dormant, claimed[0].Withheld
 	}
-	return InEffect
+	return InEffect, ""
 }
 
 // pairs reports whether a record names a finding under a code its mechanism
