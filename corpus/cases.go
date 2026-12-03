@@ -31,7 +31,6 @@ type Case struct {
 	Rename        map[string]string   `json:"rename"`
 	Env           map[string]string   `json:"env"`
 	Description   string              `json:"description"`
-	Pending       string              `json:"pending"`
 	Interrupt     string              `json:"interrupt"`
 	ReportFile    string              `json:"report_file"`
 	Products      []string            `json:"products"`
@@ -54,7 +53,7 @@ type CaseOutcome struct {
 	Repeat         int                 `json:"repeat"`
 }
 
-// CaseResult is one case's result for one product: pass, fail or pending, and
+// CaseResult is one case's result for one product: pass, fail or unsupported, and
 // what differed.
 type CaseResult struct {
 	Case    string
@@ -93,10 +92,7 @@ func RunCases(ctx context.Context, vectors fs.FS, product string, analyzer Analy
 			return nil, fmt.Errorf("%s: %w", entry.Name(), err)
 		}
 		result := CaseResult{Case: entry.Name(), Result: Pass, Message: message}
-		switch {
-		case c.Pending != "":
-			result.Result = Pending
-		case message != "":
+		if message != "" {
 			result.Result = Fail
 		}
 		results = append(results, result)

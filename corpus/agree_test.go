@@ -27,7 +27,7 @@ const goAnswers = `{
   "corpus_version": "1.0.0",
   "product": {"name": "deadset-go", "version": "1.0.0", "language": "go"},
   "result": "pass",
-  "totals": {"fixtures": 2, "pass": 2, "gap": 0, "fail": 0, "pending": 0},
+  "totals": {"fixtures": 2, "pass": 2, "gap": 0, "fail": 0},
   "fixtures": [
     {
       "fixture": "interface-satisfaction-conversion",
@@ -72,7 +72,7 @@ const tsAnswers = `{
   "corpus_version": "1.0.0",
   "product": {"name": "deadset-ts", "version": "1.0.0", "language": "ts"},
   "result": "pass",
-  "totals": {"fixtures": 2, "pass": 2, "gap": 0, "fail": 0, "pending": 0},
+  "totals": {"fixtures": 2, "pass": 2, "gap": 0, "fail": 0},
   "fixtures": [
     {
       "fixture": "private-member-unread",
@@ -363,34 +363,6 @@ func TestAgreementExcludesADeclaredGap(t *testing.T) {
 			t.Errorf("Excluded[0].Products = %v, want both products named", got.Excluded[0].Products)
 		}
 	})
-}
-
-func TestAgreementExcludesAPendingFixture(t *testing.T) {
-	first, second := answerPair(t)
-	planted := changeAnswer(second, sharedFixture, sharedReported, func(row *ExpectationResult) {
-		row.Result = Fail
-		row.Actual = Answer{Report: ReportNone}
-		row.Suppression = nil
-	})
-	for i := range planted.Fixtures {
-		if planted.Fixtures[i].Fixture == sharedFixture {
-			planted.Fixtures[i].Result = Pending
-		}
-	}
-
-	got := Agree(first, planted)
-	if len(got.Divergences) != 0 {
-		t.Errorf("Agree(%s, %s pending %s) = %v, want no Divergence: a pending rule is not yet required", goProduct, tsProduct, sharedFixture, got.Divergences)
-	}
-	if len(got.Excluded) != 2 || !got.Excluded[0].Pending || !slices.Equal(got.Excluded[0].Products, []string{tsProduct}) {
-		t.Fatalf("Agree(%s, %s pending %s).Excluded = %+v, want both expectations excluded as pending for %s", goProduct, tsProduct, sharedFixture, got.Excluded, tsProduct)
-	}
-	if text := got.Excluded[0].String(); !strings.Contains(text, "pending") || !strings.Contains(text, tsProduct) {
-		t.Errorf("Exclusion %q, want it to say pending and name %s", text, tsProduct)
-	}
-	if got.Compared != 0 {
-		t.Errorf("Agree(%s, %s pending %s).Compared = %d, want 0: every shared expectation sits in the pending fixture", goProduct, tsProduct, sharedFixture, got.Compared)
-	}
 }
 
 func TestSuppressionAnswerTellsEveryStateApart(t *testing.T) {

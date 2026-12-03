@@ -43,13 +43,8 @@
       "type": "string",
       "minLength": 1
     },
-    "pending": {
-      "description": "Present on a fixture whose expectations state a rule of the Contract no product implements yet, naming the rule by its id on the analysis pages and what the products must change. A runner answers a pending fixture as it answers any other and reports its result as pending rather than as a pass or a failure, so a product neither fails on it nor declares a gap for it. The member is removed when the rule lands, and a fixture without it that a product fails is a failure of that product.",
-      "type": "string",
-      "pattern": "^[^\\r\\n]+$"
-    },
     "rules": {
-      "description": "The rules of the analysis pages the fixture pins, each by its id. A rule of a page that is not one language's own, which is every page but the references page of each language, is followed by every language, and once a fixture outside pending cites it, at least one fixture listing every language cites it, so the corpus pins its parity. A fixture lists no language the cited rule's page does not cover.",
+      "description": "The rules of the analysis pages the fixture pins, each by its id. A rule of a page that is not one language's own, which is every page but the references page of each language, is followed by every language, and once a fixture cites it, at least one fixture listing every language cites it, so the corpus pins its parity. A fixture lists no language the cited rule's page does not cover.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,

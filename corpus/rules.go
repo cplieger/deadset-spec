@@ -67,8 +67,8 @@ func ReadRules() (Rules, error) {
 
 // checkCoverage holds the rule citations of the fixtures to the pages: every
 // cited id exists and is followed by every language its fixture lists, and a rule
-// every language follows that a fixture outside pending cites is cited by one
-// such fixture listing every language, so its parity is pinned in both.
+// every language follows that a fixture cites is cited by one fixture listing
+// every language, so its parity is pinned in both.
 func checkCoverage(fixtures []Fixture, rules Rules) []error {
 	var errs []error
 	citing := map[string][]string{}
@@ -82,7 +82,7 @@ func checkCoverage(fixtures []Fixture, rules Rules) []error {
 				continue
 			}
 			errs = append(errs, followedBy(expect, id, languages)...)
-			if expect.Pending != "" || len(languages) < 2 {
+			if len(languages) < 2 {
 				continue
 			}
 			citing[id] = append(citing[id], expect.Name)

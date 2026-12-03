@@ -28,22 +28,16 @@ func (d Divergence) String() string {
 
 // Exclusion is one expectation both products answered that the comparison left
 // out because a product reported it as a gap, a permitted absence rather than a
-// different answer, or answered it in a fixture its results mark pending, whose
-// rule a product is not yet required to meet.
+// different answer.
 type Exclusion struct {
 	Fixture  string
 	Symbol   string
 	Products []string
-	Pending  bool
 }
 
 func (e Exclusion) String() string {
-	why := "reported as a gap"
-	if e.Pending {
-		why = "pending"
-	}
-	return fmt.Sprintf("fixture %s symbol %s: excluded, %s for %s",
-		e.Fixture, e.Symbol, why, strings.Join(e.Products, " and "))
+	return fmt.Sprintf("fixture %s symbol %s: excluded, reported as a gap for %s",
+		e.Fixture, e.Symbol, strings.Join(e.Products, " and "))
 }
 
 // Agreement is the outcome of comparing two products' results. Compared counts
@@ -63,14 +57,11 @@ type answerKey struct {
 // Agree compares two products' results expectation by expectation, in the first
 // document's order. Only an expectation both answer is compared, so a fixture
 // rendered in one language alone is no disagreement, and one either product
-// reports as a gap, or answers in a fixture its results mark pending, is excluded
-// and recorded. Where the codes differ the code is the one divergence recorded;
+// reports as a gap is excluded and recorded. Where the codes differ the code is the one divergence recorded;
 // otherwise the confidence and the suppression are compared independently.
 func Agree(a, b *Results) Agreement {
 	rows := make(map[answerKey]*ExpectationResult)
-	pendingInB := make(map[string]bool)
 	for i := range b.Fixtures {
-		pendingInB[b.Fixtures[i].Fixture] = b.Fixtures[i].Result == Pending
 		for j := range b.Fixtures[i].Expectations {
 			row := &b.Fixtures[i].Expectations[j]
 			rows[answerKey{fixture: b.Fixtures[i].Fixture, symbol: row.Symbol}] = row
@@ -85,27 +76,10 @@ func Agree(a, b *Results) Agreement {
 			if !both {
 				continue
 			}
-			if pending := pendingOf(fixture.Result == Pending, a.Product.Name, pendingInB[fixture.Fixture], b.Product.Name); len(pending) != 0 {
-				out.Excluded = append(out.Excluded, Exclusion{Fixture: fixture.Fixture, Symbol: first.Symbol, Products: pending, Pending: true})
-				continue
-			}
 			out.compare(fixture.Fixture, side{first, a.Product.Name}, side{second, b.Product.Name})
 		}
 	}
 	return out
-}
-
-// pendingOf names, first product first, each product whose results mark the
-// fixture pending.
-func pendingOf(inA bool, a string, inB bool, b string) []string {
-	var named []string
-	if inA {
-		named = append(named, a)
-	}
-	if inB {
-		named = append(named, b)
-	}
-	return named
 }
 
 type side struct {

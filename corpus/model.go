@@ -100,7 +100,6 @@ type Expectation struct {
 	TargetKind             TargetKind                       `json:"target_kind"`
 	Name                   string                           `json:"name"`
 	Description            string                           `json:"description"`
-	Pending                string                           `json:"pending"`
 	MinConfidence          string                           `json:"min_confidence"`
 	ConsumerTests          string                           `json:"consumer_tests"`
 	Languages              []string                         `json:"languages"`

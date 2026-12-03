@@ -204,7 +204,7 @@ func TestCorpusResultsAnswerEveryExpectation(t *testing.T) {
 		t.Fatalf("Setup: every corpus fixture lists %q, want one that does not", omissionLanguage)
 	}
 
-	declared := GapRow{Fixture: omissionFixture, Capability: omissionCode, Reason: "Unused exported declarations are not reported yet."}
+	declared := GapRow{Fixture: omissionFixture, Symbol: omissionReported, Capability: omissionCode, Rule: "roots.1", Reason: "Unused exported declarations are not reported yet."}
 	cases := []struct {
 		wantErr  error
 		name     string
@@ -228,7 +228,7 @@ func TestCorpusResultsAnswerEveryExpectation(t *testing.T) {
 		{
 			name:    "expectation_omitted_under_a_gap_for_another_symbol",
 			results: withoutExpectation(complete, omissionFixture, reported.Symbol),
-			gaps:    []GapRow{{Fixture: omissionFixture, Symbol: "AnotherSubject", Capability: omissionCode, Reason: declared.Reason}},
+			gaps:    []GapRow{{Fixture: omissionFixture, Symbol: "AnotherSubject", Capability: omissionCode, Rule: declared.Rule, Reason: declared.Reason}},
 			wantErr: ErrExpectationUnanswered,
 			wantMsg: []string{omissionFixture, reported.Symbol},
 		},
@@ -265,10 +265,10 @@ func TestCorpusResultsAnswerEveryExpectation(t *testing.T) {
 		},
 		{
 			name:    "gap_reported_under_another_capability",
-			results: withGapAnswer(complete, omissionFixture, reported.Symbol, "interface-satisfaction"),
+			results: withGapAnswer(complete, omissionFixture, reported.Symbol, "DS1002"),
 			gaps:    []GapRow{declared},
 			wantErr: ErrGapUndeclared,
-			wantMsg: []string{omissionFixture, reported.Symbol, "interface-satisfaction"},
+			wantMsg: []string{omissionFixture, reported.Symbol, "DS1002"},
 		},
 		{
 			name:     "gap_reported_under_its_declaration",

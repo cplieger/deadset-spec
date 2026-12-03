@@ -1,0 +1,15 @@
+{
+  "name": "member-held-by-a-certain-and-a-possible-class",
+  "description": "A member a record of a certain exemption class holds is retained whatever records of possible classes also name it: reflect.ValueOf over a value of the method's type is an encoding-reflection record, a certain class, and the string literal MethodByName looks up is a reflective-lookup record, a possible class, so the method is held and nothing is reported.",
+  "languages": [
+    "go"
+  ],
+  "target_kind": "application",
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "handler.Ping",
+      "report": "none"
+    }
+  ]
+}

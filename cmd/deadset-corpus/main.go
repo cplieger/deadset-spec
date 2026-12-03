@@ -1,7 +1,7 @@
 // Command deadset-corpus runs, checks and compares the conformance corpus this
 // module embeds.
 //
-//	deadset-corpus run --language=LANG [--gaps=FILE] [--fixture=NAME ...] [--jobs=N] [--out=FILE] -- ANALYZER [ARG ...]
+//	deadset-corpus run --language=LANG [--gaps=FILE --tagged=FILE] [--fixture=NAME ...] [--jobs=N] [--out=FILE] -- ANALYZER [ARG ...]
 //	deadset-corpus check
 //	deadset-corpus agree FIRST SECOND
 //	deadset-corpus cases --product=NAME -- PRODUCT [ARG ...]
@@ -15,6 +15,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -30,7 +31,7 @@ import (
 	"github.com/cplieger/go/filesafe"
 )
 
-const usage = "usage: deadset-corpus run --language=LANG [--gaps=FILE] [--fixture=NAME ...] [--jobs=N] [--out=FILE] -- ANALYZER [ARG ...]\n" +
+const usage = "usage: deadset-corpus run --language=LANG [--gaps=FILE --tagged=FILE] [--fixture=NAME ...] [--jobs=N] [--out=FILE] -- ANALYZER [ARG ...]\n" +
 	"       deadset-corpus check\n" +
 	"       deadset-corpus agree FIRST SECOND\n" +
 	"       deadset-corpus cases --product=NAME -- PRODUCT [ARG ...]"
@@ -84,6 +85,7 @@ func runCorpus(ctx context.Context, args []string, stdout, stderr io.Writer) int
 	set.Usage = func() { fmt.Fprintln(stderr, usage) }
 	language := set.String("language", "", "the language whose renderings the analyzer answers")
 	gapsFile := set.String("gaps", "", "the declared gaps the product commits, conformance.json")
+	taggedFile := set.String("tagged", "", "the results record of the product's last tagged release, which every declared gap is justified by")
 	jobs := set.Int("jobs", runtime.NumCPU(), "how many fixtures run at once")
 	out := set.String("out", "", "the file the results document is written to; standard output where absent")
 	var fixtures names
@@ -102,7 +104,18 @@ func runCorpus(ctx context.Context, args []string, stdout, stderr io.Writer) int
 			fmt.Fprintln(stderr, "deadset-corpus:", err)
 			return 2
 		}
-		options.Gaps = gaps
+		options.Gaps = &corpus.Declared{Rows: gaps}
+	}
+	if *taggedFile != "" {
+		tagged, err := readTagged(*taggedFile)
+		if err != nil {
+			fmt.Fprintln(stderr, "deadset-corpus:", err)
+			return 2
+		}
+		if options.Gaps == nil {
+			options.Gaps = &corpus.Declared{}
+		}
+		options.Gaps.Tagged = tagged
 	}
 	results, err := corpus.Run(ctx, spec.Corpus, corpus.Analyzer{Command: set.Args(), Language: *language}, options)
 	if err != nil {
@@ -118,12 +131,27 @@ func runCorpus(ctx context.Context, args []string, stdout, stderr io.Writer) int
 		fmt.Fprintln(stderr, "deadset-corpus:", err)
 		return 3
 	}
-	fmt.Fprintf(stderr, "%s %s: %d fixtures, %d pass, %d gap, %d fail, %d pending\n", results.Product.Name, results.Result,
-		results.Totals.Fixtures, results.Totals.Pass, results.Totals.Gap, results.Totals.Fail, results.Totals.Pending)
+	fmt.Fprintf(stderr, "%s %s: %d fixtures, %d pass, %d gap, %d fail\n", results.Product.Name, results.Result,
+		results.Totals.Fixtures, results.Totals.Pass, results.Totals.Gap, results.Totals.Fail)
 	if results.Result != corpus.Pass {
 		return 1
 	}
 	return 0
+}
+
+// readTagged reads a tagged release's committed results record, which may be one
+// an earlier corpus major wrote, so it is decoded leniently: only the product and
+// each fixture's and expectation's result and answer are read.
+func readTagged(path string) (*corpus.Results, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var tagged corpus.Results
+	if err := json.Unmarshal(data, &tagged); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return &tagged, nil
 }
 
 func readGaps(path string) ([]corpus.GapRow, error) {

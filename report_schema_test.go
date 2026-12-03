@@ -259,7 +259,7 @@ func TestReportSchemaVocabulariesAreTheContractVocabularies(t *testing.T) {
 		source string
 	}{
 		{name: "languages", at: "properties/analyzer/properties/languages/items", want: contractLanguages(), source: languagesPath},
-		{name: "conformance_result", at: reportConformancePath + "/properties/result", want: enumAt(results, "properties/result"), source: resultsSchemaPath},
+		{name: "conformance_result", at: reportConformancePath + "/properties/result", want: releaseResults(enumAt(results, "properties/result")), source: resultsSchemaPath},
 		{name: "target_kind", at: "properties/target/properties/kind", want: append(enumAt(config, configTargetKindStringPath), "mixed"), source: configSchemaPath},
 		{name: "target_language_kind_go", at: "properties/target/properties/language_kinds/properties/go", want: enumAt(config, configTargetKindStringPath), source: configSchemaPath},
 		{name: "target_language_kind_ts", at: "properties/target/properties/language_kinds/properties/ts", want: enumAt(config, configTargetKindStringPath), source: configSchemaPath},
@@ -378,4 +378,11 @@ func TestReportSchemaStaleSuppressionCodeIsFixed(t *testing.T) {
 	if got, _ := objectAt(schema, reportConformancePath+"/properties/digest")["pattern"].(string); got != reportDigestPattern {
 		t.Errorf("schema[%s].properties.digest.pattern = %q, want %q", reportConformancePath, got, reportDigestPattern)
 	}
+}
+
+// releaseResults is the results a report envelope carries of a results
+// document's: every one but diagnostic, which a run over a selection writes and
+// which is never a release pass.
+func releaseResults(results []string) []string {
+	return slices.DeleteFunc(slices.Clone(results), func(result string) bool { return result == "diagnostic" })
 }

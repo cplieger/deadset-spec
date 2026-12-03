@@ -95,8 +95,8 @@ const plantedGaps = `{
   "corpus_version": "1.0.0",
   "product": {"name": "deadset-go", "version": "1.0.0"},
   "gaps": [
-    {"fixture": "planted", "symbol": "DeadExport", "capability": "DS1001", "reason": "Unused exported declarations are not reported yet."},
-    {"fixture": "template-field-reference", "capability": "template-field", "reason": "No template directory scanner is implemented."}
+    {"fixture": "planted", "symbol": "DeadExport", "capability": "DS1001", "rule": "roots.1", "reason": "Unused exported declarations are not reported yet."},
+    {"fixture": "template-field-reference", "symbol": "Page.Title", "capability": "DS1003", "rule": "roots.2", "reason": "No template directory scanner is implemented."}
   ]
 }`
 
@@ -106,8 +106,8 @@ const plantedGapsWithoutReason = `{
   "corpus_version": "1.0.0",
   "product": {"name": "deadset-go"},
   "gaps": [
-    {"fixture": "planted", "symbol": "DeadExport", "capability": "DS1001", "reason": "Unused exported declarations are not reported yet."},
-    {"fixture": "template-field-reference", "capability": "template-field"}
+    {"fixture": "planted", "symbol": "DeadExport", "capability": "DS1001", "rule": "roots.1", "reason": "Unused exported declarations are not reported yet."},
+    {"fixture": "template-field-reference", "symbol": "Page.Title", "capability": "DS1003", "rule": "roots.2"}
   ]
 }`
 
@@ -117,7 +117,7 @@ const plantedResults = `{
   "corpus_version": "1.0.0",
   "product": {"name": "deadset-go", "version": "1.0.0", "language": "go"},
   "result": "fail",
-  "totals": {"fixtures": 1, "pass": 0, "gap": 0, "fail": 1, "pending": 0},
+  "totals": {"fixtures": 1, "pass": 0, "gap": 0, "fail": 1},
   "fixtures": [
     {
       "fixture": "planted",
@@ -132,9 +132,9 @@ const plantedResults = `{
         {
           "symbol": "UsedByConsumer",
           "result": "gap",
-          "capability": "interface-satisfaction",
-          "actual": {"report": "none", "retained_by": ["interface-satisfaction"]},
-          "message": "interface-satisfaction is declared as a gap."
+          "capability": "DS1001",
+          "actual": {"report": "none"},
+          "message": "want DS1001 as the finding at target/lib.go:3, got none"
         }
       ],
       "unexpected": [
@@ -188,10 +188,10 @@ func TestConformanceSchemaProperties(t *testing.T) {
 	}{
 		{name: "gaps_document", schema: conformanceSchemaPath, at: "", want: []string{"corpus_version", "gaps", "product"}},
 		{name: "gaps_product", schema: conformanceSchemaPath, at: "properties/product", want: []string{"name", "version"}},
-		{name: "gap_row", schema: conformanceSchemaPath, at: gapRowPath, want: []string{"capability", "fixture", "reason", "symbol"}},
+		{name: "gap_row", schema: conformanceSchemaPath, at: gapRowPath, want: []string{"capability", "fixture", "reason", "rule", "symbol"}},
 		{name: "results_document", schema: resultsSchemaPath, at: "", want: []string{"corpus_version", "fixtures", "product", "result", "totals"}},
 		{name: "results_product", schema: resultsSchemaPath, at: "properties/product", want: []string{"language", "name", "version"}},
-		{name: "results_totals", schema: resultsSchemaPath, at: "properties/totals", want: []string{"fail", "fixtures", "gap", "pass", "pending"}},
+		{name: "results_totals", schema: resultsSchemaPath, at: "properties/totals", want: []string{"fail", "fixtures", "gap", "pass"}},
 		{name: "fixture_row", schema: resultsSchemaPath, at: fixtureRowPath, want: []string{"expectations", "fixture", "message", "result", "unexpected"}},
 		{name: "expectation_row", schema: resultsSchemaPath, at: expectationRowPath, want: []string{"actual", "capability", "message", "result", "suppression", "symbol"}},
 		{name: "answer", schema: resultsSchemaPath, at: answerPath, want: []string{"beside", "component", "confidence", "configurations", "details", "fixability", "liveness_relation", "reachability_class", "report", "retained_by", "symbol_kind"}},
@@ -217,9 +217,9 @@ func TestConformanceResultVocabulary(t *testing.T) {
 		at   string
 		want []string
 	}{
-		{name: "fixture_result", at: fixtureRowPath + "/properties/result", want: append(slices.Clone(resultValues), "pending")},
+		{name: "fixture_result", at: fixtureRowPath + "/properties/result", want: resultValues},
 		{name: "expectation_result", at: expectationRowPath + "/properties/result", want: resultValues},
-		{name: "document_result", at: "properties/result", want: []string{"pass", "fail"}},
+		{name: "document_result", at: "properties/result", want: []string{"pass", "fail", "diagnostic"}},
 		{name: "language", at: "properties/product/properties/language", want: contractLanguages()},
 		{name: "confidence", at: answerPath + "/properties/confidence", want: kinds.ReachabilityClasses},
 		{name: "reachability_class", at: answerPath + "/properties/reachability_class", want: kinds.ReachabilityClasses},
@@ -236,7 +236,7 @@ func TestConformanceResultVocabulary(t *testing.T) {
 
 func TestConformanceCapabilityPatternsAreTheContractVocabularies(t *testing.T) {
 	kinds := loadKinds(t)
-	capabilityPattern := "^(" + kinds.Prefix + "[0-9]{4}|[a-z][a-z0-9]*(-[a-z0-9]+)*)$"
+	capabilityPattern := "^" + kinds.Prefix + "[0-9]{4}$"
 	cases := []struct {
 		name   string
 		schema string
@@ -262,7 +262,7 @@ func TestGapRowRequiresReason(t *testing.T) {
 	schema := loadSchema(t, spec.Corpus, conformanceSchemaPath)
 
 	t.Run("required_list", func(t *testing.T) {
-		want := []string{"fixture", "capability", "reason"}
+		want := []string{"fixture", "symbol", "capability", "rule", "reason"}
 		if got := requiredAt(schema, gapRowPath); !slices.Equal(got, want) {
 			t.Errorf("requiredAt(%s, %q) = %v, want %v", conformanceSchemaPath, gapRowPath, got, want)
 		}

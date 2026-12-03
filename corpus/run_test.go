@@ -264,35 +264,28 @@ func TestRetainedListingReadsEachDeclarationsSiteAndClasses(t *testing.T) {
 	}
 }
 
-func TestDecideGapsARowADeclaredGapCovers(t *testing.T) {
-	row := &Row{Symbol: "DeadExport", Report: "DS1001"}
-	gaps := []GapRow{{Fixture: "f", Capability: "DS1001", Reason: "r"}}
-	got := ExpectationResult{Symbol: row.Symbol}
-	if decide(row, &got, gaps, "f"); got.Result != Gap || got.Message != StaleGap {
-		t.Errorf("decide(an answered row under a gap) = %+v, want a gap with the stale-gap message", got)
-	}
-	failed := ExpectationResult{Symbol: row.Symbol, Suppression: &Suppression{Suppressed: false}}
-	if decide(row, &failed, nil, "f"); failed.Result != Fail || !strings.Contains(failed.Message, "suppressed is false") {
+func TestDecideFailsARowTheSecondPhaseDidNotSilence(t *testing.T) {
+	failed := ExpectationResult{Symbol: "DeadExport", Suppression: &Suppression{Suppressed: false}}
+	if decide(&failed, nil); failed.Result != Fail || !strings.Contains(failed.Message, "suppressed is false") {
 		t.Errorf("decide(a row the second phase did not silence) = %+v, want a failure naming the phase", failed)
 	}
 }
 
 func TestCheckCoverageRefusesATwoLanguageRuleNoTwoLanguageFixtureCites(t *testing.T) {
 	rules := Rules{"roots.1": {"go", "ts"}, "references-go.1": {"go"}}
-	fixture := func(name string, languages []string, pending string, rules ...string) Fixture {
-		return Fixture{Name: name, Expect: Expectation{Name: name, Languages: languages, Pending: pending, Rules: rules}}
+	fixture := func(name string, languages []string, rules ...string) Fixture {
+		return Fixture{Name: name, Expect: Expectation{Name: name, Languages: languages, Rules: rules}}
 	}
 	cases := []struct {
 		name     string
 		fixtures []Fixture
 		want     error
 	}{
-		{name: "a_two_language_fixture", fixtures: []Fixture{fixture("a", []string{"go", "ts"}, "", "roots.1"), fixture("b", []string{"go"}, "", "roots.1")}},
-		{name: "one_language_alone", fixtures: []Fixture{fixture("a", []string{"go"}, "", "roots.1")}, want: ErrRuleOneLanguage},
-		{name: "pending_alone", fixtures: []Fixture{fixture("a", []string{"go"}, "the rule lands later", "roots.1")}},
-		{name: "a_rule_of_one_language", fixtures: []Fixture{fixture("a", []string{"go"}, "", "references-go.1")}},
-		{name: "a_rule_of_another_language", fixtures: []Fixture{fixture("a", []string{"ts"}, "", "references-go.1")}, want: ErrRuleLanguageMissing},
-		{name: "an_unknown_rule", fixtures: []Fixture{fixture("a", []string{"go"}, "", "roots.99")}, want: ErrUnknownRule},
+		{name: "a_two_language_fixture", fixtures: []Fixture{fixture("a", []string{"go", "ts"}, "roots.1"), fixture("b", []string{"go"}, "roots.1")}},
+		{name: "one_language_alone", fixtures: []Fixture{fixture("a", []string{"go"}, "roots.1")}, want: ErrRuleOneLanguage},
+		{name: "a_rule_of_one_language", fixtures: []Fixture{fixture("a", []string{"go"}, "references-go.1")}},
+		{name: "a_rule_of_another_language", fixtures: []Fixture{fixture("a", []string{"ts"}, "references-go.1")}, want: ErrRuleLanguageMissing},
+		{name: "an_unknown_rule", fixtures: []Fixture{fixture("a", []string{"go"}, "roots.99")}, want: ErrUnknownRule},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -349,8 +342,8 @@ func TestRunCasesHoldsEachRunToItsOutcome(t *testing.T) {
 		"vectors/cli/named/case.json": {Data: []byte(`{"description": "d", "products": ["p"], "argv": ["print-config", "--central=@TARGET@/missing.json"],
 			"expect": {"exit": 2, "stderr_contains": ["missing.json"]}}`)},
 		"vectors/cli/named/tree/deadset.json": {Data: []byte(`{"target": {"path": "@TARGET@"}}`)},
-		"vectors/cli/pending/case.json":       {Data: []byte(`{"description": "d", "pending": "a rule", "products": ["p"], "argv": ["x"], "expect": {"exit": 0}}`)},
-		"vectors/cli/pending/tree/a":          {Data: []byte("a\n")},
+		"vectors/cli/silent/case.json":        {Data: []byte(`{"description": "d", "products": ["p"], "argv": ["x"], "expect": {"exit": 0}}`)},
+		"vectors/cli/silent/tree/a":           {Data: []byte("a\n")},
 		"vectors/cli/other/case.json":         {Data: []byte(`{"description": "d", "products": ["q"], "argv": ["x"], "expect": {"exit": 0}}`)},
 	}
 	refusing := Analyzer{Command: []string{"/bin/sh", "-c", `grep -q "$PWD" deadset.json || exit 9; echo "cannot read ${2#--central=}" >&2; exit 2`, "sh"}}
@@ -358,7 +351,7 @@ func TestRunCasesHoldsEachRunToItsOutcome(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []CaseResult{{Case: "named", Result: Pass}, {Case: "pending", Result: Pending, Message: got[1].Message}}
+	want := []CaseResult{{Case: "named", Result: Pass}, {Case: "silent", Result: Fail, Message: got[1].Message}}
 	if !slices.Equal(got, want) {
 		t.Errorf("RunCases = %+v, want %+v", got, want)
 	}

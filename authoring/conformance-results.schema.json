@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "deadset conformance results",
-  "description": "The per-fixture results document a product's corpus runner writes, conformance-results.json. It records, for one product answering one language's renderings of one corpus version, every fixture the product answered and what the product reported at every expectation, so that the corpus repository's own suite can compare two products expectation by expectation with no dependency between them. Every fixture ends as exactly one of pass, gap or fail, and so does every expectation within it: pass when the product answered the expectation as written, gap when a declared gap in the product's conformance.json covers the capability the expectation exercises, fail otherwise, including an expectation the product neither answered nor declared, a finding at a position no expectation resolves to, and a fixture the runner could not complete. The document repeats no expectation: the corpus is the one owner of what was expected, each row names the expectation by its fixture and logical symbol, and carries what the product actually reported, so a stale gap (a declared gap over an expectation the product in fact answers correctly) is readable as a gap row whose actual answer matches the corpus. The digest a product cites in its report envelope's analyzer.conformance block is sha256: followed by the lowercase hexadecimal SHA-256 of this file's bytes exactly as the runner wrote them, so a reader holding the file recomputes it and the runner must write the file deterministically: properties in the order this schema lists them, fixtures ordered by name, expectations by symbol, unexpected findings by file, then line, then report, and two runs over an unchanged product and corpus produce byte-identical files. Two products are never required to agree on a digest, only on their answers. A fixture carries a result of its own three-value kind while each expectation within it carries one of the same three, and the per-fixture unexpected list is exhaustive, so an extra finding fails the fixture.",
+  "description": "The per-fixture results document a product's corpus runner writes, conformance-results.json. It records, for one product answering one language's renderings of one corpus version, every fixture the product answered and what the product reported at every expectation, so that the corpus repository's own suite can compare two products expectation by expectation with no dependency between them. Every fixture ends as exactly one of pass, gap or fail, and so does every expectation within it: pass when the product answered the expectation as written, gap when a declared gap in the product's conformance.json names the expectation, a code row, and the analysis holds no finding at its position, fail otherwise, including an expectation the product neither answered nor declared, a finding at a position no expectation resolves to, and a fixture the runner could not complete. The document repeats no expectation: the corpus is the one owner of what was expected, each row names the expectation by its fixture and logical symbol, and carries what the product actually reported, so a stale gap (a declared gap over an expectation the product in fact answers correctly) is readable as a gap row whose actual answer matches the corpus. The digest a product cites in its report envelope's analyzer.conformance block is sha256: followed by the lowercase hexadecimal SHA-256 of this file's bytes exactly as the runner wrote them, so a reader holding the file recomputes it and the runner must write the file deterministically: properties in the order this schema lists them, fixtures ordered by name, expectations by symbol, unexpected findings by file, then line, then report, and two runs over an unchanged product and corpus produce byte-identical files. Two products are never required to agree on a digest, only on their answers. A fixture carries a result of its own three-value kind while each expectation within it carries one of the same three, and the per-fixture unexpected list is exhaustive, so an extra finding fails the fixture.",
   "type": "object",
   "additionalProperties": false,
   "required": ["corpus_version", "product", "result", "totals", "fixtures"],
@@ -35,15 +35,15 @@
       }
     },
     "result": {
-      "description": "The product's result over the whole corpus, the value its report envelope carries in analyzer.conformance.result: fail when any fixture failed, pass otherwise. A gap never lowers the result, because a declared gap is the permitted way to leave a capability unimplemented; a product with gaps and no failures has passed the corpus, and an orchestrator refuses to run a product whose result is not pass.",
+      "description": "The product's result over the whole corpus: fail when any fixture failed; otherwise diagnostic when the run answered a selection of fixtures rather than every fixture of its language, or answered none; otherwise pass. A gap never lowers the result, because a declared gap is the permitted way to leave one finding unproduced, so a product with gaps and no failures has passed the corpus. A diagnostic run is never a release pass: only pass and fail are values a report envelope carries in analyzer.conformance.result, so a product commits a complete run, and an orchestrator refuses to run a product whose result is not pass.",
       "type": "string",
-      "enum": ["pass", "fail"]
+      "enum": ["pass", "fail", "diagnostic"]
     },
     "totals": {
-      "description": "The fixture counts the runner prints, so a reader compares them without counting rows: fixtures equals the length of the fixtures array and equals pass plus gap plus fail plus pending.",
+      "description": "The fixture counts the runner prints, so a reader compares them without counting rows: fixtures equals the length of the fixtures array and equals pass plus gap plus fail.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["fixtures", "pass", "gap", "fail", "pending"],
+      "required": ["fixtures", "pass", "gap", "fail"],
       "properties": {
         "fixtures": {
           "description": "The number of fixtures the runner answered: every fixture whose expectation file lists the product's language.",
@@ -64,11 +64,6 @@
           "description": "The number of fixtures whose result is fail.",
           "type": "integer",
           "minimum": 0
-        },
-        "pending": {
-          "description": "The number of fixtures whose result is pending: fixtures expect.json marks pending, whatever their expectations' results.",
-          "type": "integer",
-          "minimum": 0
         }
       }
     },
@@ -87,9 +82,9 @@
             "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
           },
           "result": {
-            "description": "The fixture's result: pending when expect.json marks the fixture pending, whatever its expectations' results; otherwise fail when any expectation failed, when any finding sits at a position no expectation resolves to, or when the runner could not complete the fixture; otherwise gap when any expectation is a gap; otherwise pass.",
+            "description": "The fixture's result: fail when any expectation failed, when any finding sits at a position no expectation resolves to, or when the runner could not complete the fixture; otherwise gap when any expectation is a gap; otherwise pass.",
             "type": "string",
-            "enum": ["pass", "gap", "fail", "pending"]
+            "enum": ["pass", "gap", "fail"]
           },
           "expectations": {
             "description": "One row per expectation in the fixture's expect.json, ordered by symbol, each naming what the product reported at the expectation's resolved position. Empty when expect.json lists no expectation (a setup-failure fixture) or when the runner could not run the fixture at all; in the second case the result is fail and message says why.",
@@ -106,14 +101,14 @@
                   "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
                 },
                 "result": {
-                  "description": "The expectation's result: pass when actual matches the expectation and, where the expectation is a reported code, the suppression phase held; gap when a declared gap covers the capability the expectation exercises, whatever actual holds; fail otherwise. An expectation whose report is none and whose retained_by is empty exercises no capability and is never a gap.",
+                  "description": "The expectation's result: pass when actual matches the expectation and, where the expectation is a reported code, the suppression phase held; gap when an admitted declared gap names the expectation, a code row, and the analysis holds no finding at its position; fail otherwise, a row a declared gap names that actual answers as written or that holds a finding at its position included. An expectation whose report is none is never a gap.",
                   "type": "string",
                   "enum": ["pass", "gap", "fail"]
                 },
                 "capability": {
-                  "description": "The capability the covering declared gap names, an issue-kind code or an exemption class. Present exactly when result is gap.",
+                  "description": "The report code the covering declared gap names, the row's own code. Present exactly when result is gap.",
                   "type": "string",
-                  "pattern": "^(DS[0-9]{4}|[a-z][a-z0-9]*(-[a-z0-9]+)*)$"
+                  "pattern": "^DS[0-9]{4}$"
                 },
                 "actual": {
                   "description": "What the product reported at the resolved position after the first analysis, in the expectation file's own vocabulary so the two are compared field by field: the finding's code and confidence when it reported one, none and the retained-symbol classes when it did not. This is the answer the cross-language agreement check compares between two products.",
@@ -378,7 +373,7 @@
             },
             "then": {
               "properties": {
-                "result": { "enum": ["fail", "pending"] }
+                "result": { "const": "fail" }
               }
             }
           },
@@ -400,7 +395,7 @@
   },
   "if": {
     "properties": {
-      "result": { "const": "pass" }
+      "result": { "const": "fail" }
     },
     "required": ["result"]
   },
@@ -408,7 +403,7 @@
     "properties": {
       "totals": {
         "properties": {
-          "fail": { "const": 0 }
+          "fail": { "minimum": 1 }
         }
       }
     }
@@ -417,7 +412,7 @@
     "properties": {
       "totals": {
         "properties": {
-          "fail": { "minimum": 1 }
+          "fail": { "const": 0 }
         }
       }
     }

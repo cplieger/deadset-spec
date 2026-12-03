@@ -7,13 +7,13 @@ Each directory under `fixtures/` is one fixture: an `expect.json` file and one r
 - [`corpus.json`](corpus.json) states the layout, the closed vocabularies an expectation draws from, the subject shapes and the runner: how a rendering is loaded and configured, how a logical name resolves, how a report answers each row, the closed world, the setup failures, the suppression phase, the capabilities a gap may name and the results.
 - [`expect.schema.json`](expect.schema.json) and [`fixture.schema.json`](fixture.schema.json) shape the two files of a fixture.
 - [`conformance.schema.json`](conformance.schema.json) shapes the declared gaps an analyzer commits, and [`conformance-results.schema.json`](conformance-results.schema.json) the results document a run writes.
-- A fixture may cite the analysis rules it pins in `rules`, each by its id on [the analysis pages](../contract/grammar/analysis.md). A rule every language follows, once a fixture outside `pending` cites it, is cited by at least one fixture rendered in every language.
-- A fixture marked `pending` states a rule no analyzer implements yet. It is answered as any other and reported as pending until the rule lands.
+- A fixture may cite the analysis rules it pins in `rules`, each by its id on [the analysis pages](../contract/grammar/analysis.md). A rule every language follows, once a fixture cites it, is cited by at least one fixture rendered in every language.
+- No fixture is exempt from its result. A product that does not produce one finding yet declares a gap for that code row, naming the rule, and the runner admits it only where the product's last tagged release already lacked the finding.
 
 ## Running it
 
 The `corpus` Go package of this module is the one runner and checker, and `cmd/deadset-corpus` puts them on the command line:
 
-- `deadset-corpus run --language=LANG --gaps=conformance.json -- ANALYZER` answers every fixture rendered in the language through the analyzer's `analyze` and `print-retained` verbs, and the facts document `analyze --facts` writes where the fixture names `facts`, and writes the results document. A product linked into its caller, as deadset's schema reader is, is answered through `corpus.Run` with an in-process `Analyzer` instead.
+- `deadset-corpus run --language=LANG --gaps=conformance.json --tagged=RESULTS -- ANALYZER` answers every fixture rendered in the language through the analyzer's `analyze` and `print-retained` verbs, and the facts document `analyze --facts` writes where the fixture names `facts`, and writes the results document; `--tagged` names the results record of the product's last tagged release, which every declared gap is justified by. A product linked into its caller, as deadset's schema reader is, is answered through `corpus.Run` with an in-process `Analyzer` instead.
 - `deadset-corpus check` holds every fixture to the format, the vocabularies and the rule-coverage rule above.
 - `deadset-corpus agree FIRST SECOND` compares two analyzers' results on the expectations both answer.

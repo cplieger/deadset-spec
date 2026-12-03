@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "deadset declared gaps",
-  "description": "The declared-gap file a product commits beside its source, conformance.json. It names the corpus version the product answers and every capability the product declines, so that an expectation the product does not answer is reported as a gap rather than failing silently: an expectation the product neither answers nor declares here is a failure. A capability is what an expectation exercises, which corpus.json's runner block defines as the expectation's report code when that is not none and each class in its retained_by, so a gap names an issue kind or an exemption class, never a fixture as a whole. Every row carries a reason, because the file is strict JSON and holds no comments; the reason is what a reader of the product's conformance results sees beside each gap, so it is a required field rather than a remark beside a list entry.",
+  "description": "The declared-gap file a product commits beside its source, conformance.json. It names the corpus version the product answers and every finding the product declares it does not produce yet, so that such a row is reported as a gap rather than failing: an expectation the product neither answers nor declares here is a failure. A gap names one code row of one fixture, never a fixture as a whole, a none row or a retention class, and the rule of the analysis pages that states the finding. The runner admits a gap only where the product's last tagged release already lacked that finding, by its committed results record, so a gap hides no answer the product gave before. Every row carries a reason, because the file is strict JSON and holds no comments; the reason is what a reader of the product's conformance results sees beside each gap, so it is a required field rather than a remark beside a list entry.",
   "type": "object",
   "additionalProperties": false,
   "required": ["corpus_version", "product", "gaps"],
@@ -30,13 +30,13 @@
       }
     },
     "gaps": {
-      "description": "Every capability the product declines, one row per fixture and capability. Required even when empty, so an empty array is the product's positive statement that it declines nothing. Two rows never share a fixture, symbol and capability.",
+      "description": "Every finding the product declares it does not produce yet, one row per code row. Required even when empty, so an empty array is the product's positive statement that it declines nothing. Two rows never share a fixture and symbol.",
       "type": "array",
       "uniqueItems": true,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["fixture", "capability", "reason"],
+        "required": ["fixture", "symbol", "capability", "rule", "reason"],
         "properties": {
           "fixture": {
             "description": "The name of the fixture the gap applies to, as its expect.json spells it. A fixture absent from the corpus at the declared corpus_version is a defect in this file.",
@@ -44,14 +44,19 @@
             "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
           },
           "symbol": {
-            "description": "The logical name of one expectation in the fixture, when the gap is narrower than the fixture. Absent, the gap covers every expectation in the fixture that exercises the capability.",
+            "description": "The logical name of the one code row of the fixture the gap covers.",
             "type": "string",
             "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
           },
           "capability": {
-            "description": "The capability declined: an issue-kind code from the code field of a live row in contract/kinds.json, an exemption class from the class field of contract/exemptions.json, or a capability a fixture-level member exercises as corpus.json's runner block names it, the name of a convention row among them. It must be a capability the named expectations exercise; a gap naming a capability no expectation in the fixture exercises covers nothing.",
+            "description": "The report code of the row the gap covers, an issue-kind code from the code field of a live row in contract/kinds.json; a gap naming another code than the row reports is refused.",
             "type": "string",
-            "pattern": "^(DS[0-9]{4}|[a-z][a-z0-9]*(-[a-z0-9]+)*)$"
+            "pattern": "^DS[0-9]{4}$"
+          },
+          "rule": {
+            "description": "The id of the rule of the analysis pages that states the finding, one the fixture cites in rules and the product's language follows.",
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*\\.[0-9]+$"
           },
           "reason": {
             "description": "Why the product does not implement the capability, in one or two sentences for a reader of the product's conformance results: what is missing, and where applicable the tool or convention the gap stands in for. Required on every row, so a gap is never a bare entry.",
