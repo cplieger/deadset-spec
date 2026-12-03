@@ -202,8 +202,8 @@ func checkDisabledExemptions(expect *Expectation, classes map[string][]string) [
 	var errs []error
 	seen := map[string]bool{}
 	retained := map[string]bool{}
-	for _, row := range expect.Expect {
-		for _, class := range row.RetainedBy {
+	for i := range expect.Expect {
+		for _, class := range expect.Expect[i].RetainedBy {
 			retained[class] = true
 		}
 	}

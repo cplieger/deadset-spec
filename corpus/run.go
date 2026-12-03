@@ -444,6 +444,19 @@ func digests(dir string) (map[string]string, error) {
 	return held, err
 }
 
+// disabledExemptions writes the classes the fixture switches off into the
+// document's exemptions.disabled, where it names any.
+func disabledExemptions(expect *Expectation, doc map[string]any) {
+	if len(expect.DisabledExemptions) == 0 {
+		return
+	}
+	disabled := make([]string, 0, len(expect.DisabledExemptions))
+	for _, one := range expect.DisabledExemptions {
+		disabled = append(disabled, one.Class)
+	}
+	doc["exemptions"] = map[string]any{"disabled": disabled}
+}
+
 // configOf is the configuration document the fixture is answered under: its
 // target kind and every key its members name, each other key left at its
 // default.
@@ -466,13 +479,7 @@ func configOf(expect *Expectation, manifest *Manifest, language string) ([]byte,
 	if len(expect.Severity) > 0 {
 		doc["severity"] = expect.Severity
 	}
-	if len(expect.DisabledExemptions) > 0 {
-		disabled := make([]string, 0, len(expect.DisabledExemptions))
-		for _, one := range expect.DisabledExemptions {
-			disabled = append(disabled, one.Class)
-		}
-		doc["exemptions"] = map[string]any{"disabled": disabled}
-	}
+	disabledExemptions(expect, doc)
 	if len(expect.ConfiguredRoots) > 0 {
 		patterns := make([]string, 0, len(expect.ConfiguredRoots))
 		for _, name := range slices.Sorted(maps.Keys(expect.ConfiguredRoots)) {
