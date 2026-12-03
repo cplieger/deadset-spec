@@ -53,7 +53,7 @@ For each input report, in any order:
 8. If it comes with a facts document whose `analyzer.name` or `analyzer.version` differs from its own, exit with code 3 and name the report and both values.
 9. If its facts document's `language` is not a language its `analyzer.languages` names, exit with code 3 and name the report and the language.
 10. If a finding its facts document carries, as a record's `finding` or in its `carried`, names a `component.id` or a `symbol.ref` that a finding of the report names, exit with code 3 and name the report, the identifier or the reference. A facts finding is by construction one the report does not hold ([`analysis/bindings.md`](analysis/bindings.md), `bindings.18`), so a document that restates, alters or duplicates a reported finding is refused rather than read.
-11. If a finding of its `findings`, the finding of an entry of its `edge_evaluations`, a finding its facts document carries, or a record of its `stale_suppressions` names a `language` its `analyzer.languages` does not name, exit with code 3 and name the report and the language. An edge side's `symbol`, a peer endpoint that may name another language, is not checked. A record of `stale_suppressions` names the language its `symbol`'s scheme names.
+11. If a finding of its `findings`, the finding of an entry of its `edge_evaluations`, a finding its facts document carries, or a record of its `stale_suppressions` names a `language` its `analyzer.languages` does not name, exit with code 3 and name the report and the language. An edge side's `symbol`, a peer endpoint that may name another language, is not checked. A record of `stale_suppressions` names the language its `symbol`'s scheme names. Exit with code 3 likewise, naming the report, where such an `unnecessary-export` or `unnecessary-exposure` finding's `symbol.ref` has a scheme other than its `language`, or where such a record's `entry.symbol`, when present, has a scheme other than its `symbol`'s.
 
 The identity members of two entries are compared as JSON values: two objects are equal when they hold the same members with equal values, in any order, and two arrays when they hold equal elements in the same order. Admission runs over every report before any other step. A failure here produces no merged report. Exit code: 3.
 
@@ -110,7 +110,7 @@ The binding joins take part in the component union below, before the edge joins,
 
 Exit code: 3 under rule 1; otherwise none.
 
-**Rooted languages.** After the component union, remove from `findings` every `unnecessary-export` and `unnecessary-exposure` finding whose `language` the caller's `rooted_languages` names, carried or promoted, and every component listing no remaining finding names; and remove from `stale_suppressions` every record of either code whose symbol's scheme names such a language, because that record is dormant ([`suppression.md`](suppression.md)). Every step before this one runs as with no rooted language, so every edge, component identifier, count and confidence is the one an unrooted merge computes from the same admitted inputs. The `withheld` counts leave the removed findings out. The totals and the verdict are computed over what remains. Exit code: none.
+**Rooted languages.** After the component union, remove from `findings` every `unnecessary-export` and `unnecessary-exposure` finding whose `language` the caller's `rooted_languages` names, carried or promoted, and every component listing no remaining finding names; and remove from `stale_suppressions` every record whose symbol's scheme names such a language and whose site names only those two codes, because each record of the site is dormant ([`suppression.md`](suppression.md)). The codes a site names are the list its `message` opens with, after the mechanism and ` for `, up to ` on ` or ` matches`; a record whose message spells no such list, or whose site names another code beside them, is kept as its producer wrote it. Every step before this one runs as with no rooted language, so every edge, component identifier, count and confidence is the one an unrooted merge computes from the same admitted inputs. The `withheld` counts leave the removed findings out. The totals and the verdict are computed over what remains. Exit code: none.
 
 ### Step 5: Stale edges
 
@@ -187,6 +187,8 @@ merge(reports, accepted_schema_range, caller) -> (report, exit_code)
                   or a symbol a finding of r names              -> exit 3
                   a finding or stale record r owns names a
                   language r.analyzer.languages does not        -> exit 3
+                  a narrowing finding or a stale record r owns
+                  names a declaration of another language       -> exit 3
 2. Union.       carry every finding, stale suppression and declared gap,
                 without deduplication, but no DS9004 for a configured
                 string a report that reads it holds no DS9004 for
@@ -230,8 +232,9 @@ merge(reports, accepted_schema_range, caller) -> (report, exit_code)
                 no finding a dropped component also carries
                 after the union, withhold every DS1501 and DS1502
                 finding, carried or promoted, whose language
-                caller.rooted_languages names, and every DS9003 of
-                either code whose symbol's scheme it names
+                caller.rooted_languages names, and every DS9003
+                whose symbol's scheme it names and whose site names
+                only those codes
 5. Stale edges. for each edge with a side whose every evaluation is absent:
                   emit one DS9005
 6. Order.       sort findings, stale_suppressions and declared_gaps by the

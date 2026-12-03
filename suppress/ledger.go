@@ -75,7 +75,9 @@ type Dials struct {
 
 	// Holds reports whether a hold withholds every finding of one code this run,
 	// as a configured root withholds the narrowing kinds' ([WithheldByConfiguredRoot]);
-	// nil holds none.
+	// nil holds none. It reads the code alone, so a caller deciding records of
+	// several languages, where a root holds one language's narrowing and not
+	// another's, decides each language's records in a call of its own.
 	Holds func(code vocab.Code) bool
 }
 
@@ -125,8 +127,10 @@ func (l *Ledger) withholding(finding *Finding) Withholding {
 // later one naming only claimed findings is stale. A record is dormant when
 // something withholds every finding it claims, or when it is bound, claims none,
 // and its code's severity is allow. A record whose code a hold withholds as a whole
-// ([Dials.Holds]) is dormant whatever it matches: before the verdicts that a record
-// matching nothing, or matching only what an earlier record claimed, is stale.
+// ([Dials.Holds]) is dormant whatever it matches: the hold takes precedence over the
+// stale verdict for a record that matches nothing or only what an earlier record
+// claimed, and over the in-effect verdict for one that claims a finding, which it
+// still claims, so no later record claims that finding.
 func Decide(records []Record, would []Finding, dials *Dials) *Ledger {
 	ledger := &Ledger{taken: map[string]Mechanism{}, Verdicts: make([]Verdict, 0, len(records))}
 	bound := map[string][]string{}

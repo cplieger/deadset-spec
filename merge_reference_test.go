@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"maps"
 	"reflect"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -474,6 +475,7 @@ const (
 	traceRootedNarrowing         = "a narrowing finding of a rooted language, withheld after the union"
 	traceRootedRecord            = "a stale narrowing record of a rooted language, dormant"
 	traceForeignLanguage         = "a report owning a finding or a record of a language it does not name"
+	traceForeignDeclaration      = "a narrowing finding or a stale record naming a declaration of another language than its own"
 	tracePromotedOnce            = "a finding two dead evaluations carry, promoted once"
 	traceJoinedConfidence        = "a joined component's finding lowered to its roots' lowest confidence"
 	traceFreeTextMerged          = "two entries under one id whose free text alone differs, the first kept, in "
@@ -594,7 +596,6 @@ func resolveStep(inputs []mergeInput, evaluations []referenceEvaluation, minimum
 	}
 	joined := unionComponents(findings, promoted, pass, trace)
 	findings = slices.DeleteFunc(findings, func(f *jsonValue) bool { return rootedNarrowing(f, rooted, trace) })
-	promoted = slices.DeleteFunc(promoted, func(p promotion) bool { return rootedNarrowing(p.finding, rooted, nil) })
 	return findings, promoted, joined, pass, nil
 }
 
@@ -611,16 +612,36 @@ func rootedNarrowing(f *jsonValue, rooted []string, trace mergeTrace) bool {
 }
 
 // dormantNarrowingRecord reports whether the merge removes the stale record r as
-// the rooted-languages paragraph states: a record of either narrowing code whose
-// symbol's scheme names a rooted language is dormant, never stale. Every
-// reference names its scheme (finding.schema.json's reference pattern).
+// the rooted-languages paragraph states: a record whose symbol's scheme names a
+// rooted language and whose message names only the narrowing codes is dormant,
+// never stale. Every reference names its scheme (finding.schema.json's reference
+// pattern). A record whose site names another code, or whose codes its message
+// does not spell, is kept as its producer wrote it.
 func dormantNarrowingRecord(r *jsonValue, rooted []string, trace mergeTrace) bool {
-	if !narrowingCode(r.at("entry", "code").str()) || !slices.Contains(rooted, schemeOf(r.get("symbol").str())) {
+	if !slices.Contains(rooted, schemeOf(r.get("symbol").str())) {
+		return false
+	}
+	codes := codesNamed(r.get("message").str())
+	if len(codes) == 0 || !slices.Contains(codes, r.at("entry", "code").str()) || slices.ContainsFunc(codes, func(c string) bool { return !narrowingCode(c) }) {
 		return false
 	}
 	trace.hit(traceRootedRecord)
 	return true
 }
+
+// codesNamed is the codes a stale record's message names for its site: the list
+// after its mechanism's " for ", up to " on " or " matches" (suppression.md
+// "Staleness"), and nil where the message spells no such list.
+func codesNamed(message string) []string {
+	match := siteCodes.FindStringSubmatch(message)
+	if match == nil {
+		return nil
+	}
+	return strings.Split(strings.ReplaceAll(match[1], " and ", ", "), ", ")
+}
+
+// siteCodes reads the code list a stale record's message opens with.
+var siteCodes = regexp.MustCompile(`^(?:inline directive|ignore entry|baseline row) for (DS[0-9]{4}(?:(?:, | and )DS[0-9]{4})*) (?:on |matches )`)
 
 // schemeOf is the language a symbol reference names by its scheme.
 func schemeOf(ref string) string {
@@ -653,15 +674,25 @@ func admitLanguages(in mergeInput, trace mergeTrace) error {
 		}
 	}
 	for _, f := range owned {
-		if language := f.get("language").str(); !names(language) {
+		language := f.get("language").str()
+		if !names(language) {
 			trace.hit(traceForeignLanguage)
 			return fmt.Errorf("%s: it carries a %s finding of %s, a language its analyzer.languages does not name", in.file, f.get("code").str(), language)
 		}
+		if declared := schemeOf(f.at("symbol", "ref").str()); narrowingCode(f.get("code").str()) && declared != language {
+			trace.hit(traceForeignDeclaration)
+			return fmt.Errorf("%s: it carries a %s finding of %s about a declaration of %s", in.file, f.get("code").str(), language, declared)
+		}
 	}
 	for _, r := range in.report.get("stale_suppressions").items {
-		if language := schemeOf(r.get("symbol").str()); !names(language) {
+		language := schemeOf(r.get("symbol").str())
+		if !names(language) {
 			trace.hit(traceForeignLanguage)
 			return fmt.Errorf("%s: it carries a stale record of %s, a language its analyzer.languages does not name", in.file, language)
+		}
+		if entry := r.at("entry", "symbol"); entry != nil && schemeOf(entry.str()) != language {
+			trace.hit(traceForeignDeclaration)
+			return fmt.Errorf("%s: it carries a stale record of %s whose entry names %s", in.file, language, entry.str())
 		}
 	}
 	return nil
@@ -680,7 +711,9 @@ func withheldBelow(inputs []mergeInput, evaluations []referenceEvaluation, minim
 	}
 	shown := map[mergeKey]bool{}
 	for _, p := range promoted {
-		shown[findingKey(p.finding)] = true
+		if !rootedNarrowing(p.finding, rooted, nil) {
+			shown[findingKey(p.finding)] = true
+		}
 	}
 	for _, level := range withheldLevels {
 		if classRank[level] <= classRank[minimum] {
@@ -691,6 +724,9 @@ func withheldBelow(inputs []mergeInput, evaluations []referenceEvaluation, minim
 			continue
 		}
 		for _, p := range lower {
+			if rootedNarrowing(p.finding, rooted, nil) {
+				continue
+			}
 			if key := findingKey(p.finding); !shown[key] {
 				shown[key] = true
 				counts[level]++
