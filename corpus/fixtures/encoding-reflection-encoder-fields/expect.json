@@ -8,7 +8,7 @@
   "consumers": [
     "consumer"
   ],
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "expect": [
     {
       "symbol": "Record.Name",

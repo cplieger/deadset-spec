@@ -4,7 +4,7 @@
   "rules": ["bindings.1"],
   "languages": ["go"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "facts": [
     {
       "symbol": "GrpcClient.Ping",

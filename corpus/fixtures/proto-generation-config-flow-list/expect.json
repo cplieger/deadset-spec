@@ -4,7 +4,7 @@
   "rules": ["schemas.17", "schemas.18"],
   "languages": ["proto"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "notes": [
     {
       "kind": "generation-config-unread",

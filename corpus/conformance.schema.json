@@ -4,7 +4,11 @@
   "description": "The declared-gap file a product commits beside its source, conformance.json. It names the corpus version the product answers and every finding the product declares it does not produce yet, so that such a row is reported as a gap rather than failing: an expectation the product neither answers nor declares here is a failure. A gap names one code row of one fixture, never a fixture as a whole, a none row or a retention class, and the rule of the analysis pages that states the finding. The runner admits a gap only where the product's last tagged release already lacked that finding, by its committed results record, so a gap hides no answer the product gave before. Every row carries a reason, because the file is strict JSON and holds no comments; the reason is what a reader of the product's conformance results sees beside each gap, so it is a required field rather than a remark beside a list entry.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["corpus_version", "product", "gaps"],
+  "required": [
+    "corpus_version",
+    "product",
+    "gaps"
+  ],
   "properties": {
     "corpus_version": {
       "description": "The corpus_version of corpus.json this file answers. A product's conformance run against a corpus of another major version is not a conformance result, so a gap declared against one major says nothing about another.",
@@ -15,7 +19,9 @@
       "description": "The product the gaps belong to.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name"],
+      "required": [
+        "name"
+      ],
       "properties": {
         "name": {
           "description": "The product's name as its report envelope states it in analyzer.name: lowercase words joined by single hyphens.",
@@ -36,7 +42,13 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["fixture", "symbol", "capability", "rule", "reason"],
+        "required": [
+          "fixture",
+          "symbol",
+          "capability",
+          "rule",
+          "reason"
+        ],
         "properties": {
           "fixture": {
             "description": "The name of the fixture the gap applies to, as its expect.json spells it. A fixture absent from the corpus at the declared corpus_version is a defect in this file.",
@@ -62,6 +74,66 @@
             "description": "Why the product does not implement the capability, in one or two sentences for a reader of the product's conformance results: what is missing, and where applicable the tool or convention the gap stands in for. Required on every row, so a gap is never a bare entry.",
             "type": "string",
             "minLength": 1,
+            "pattern": "[^ \\t\\r\\n]"
+          }
+        }
+      }
+    },
+    "held": {
+      "description": "Every known false finding the product declares: a finding its last tagged release already published that no row of the fixture names, frozen to what was measured, with the ledger entry that tracks its fix. The run counts exactly that finding as expected and fails the fixture when it no longer appears, so the entry is removed with the fix. A run with held findings records their count in its results; it is a pass for a development release and never for a stable one, which holds none. Optional; two rows never name one finding twice.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fixture",
+          "symbol",
+          "code",
+          "confidence",
+          "file",
+          "line",
+          "ledger"
+        ],
+        "properties": {
+          "fixture": {
+            "description": "The name of the fixture whose rendering the finding sits in, as its expect.json spells it.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "symbol": {
+            "description": "The finding's symbol.ref, as the product reported it.",
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "description": "The finding's code.",
+            "type": "string",
+            "pattern": "^DS[0-9]{4}$"
+          },
+          "confidence": {
+            "description": "The finding's confidence as measured.",
+            "type": "string",
+            "enum": [
+              "certain",
+              "probable",
+              "possible"
+            ]
+          },
+          "file": {
+            "description": "The file the finding is positioned in, by its path from the rendering root, as a results document's unexpected entry names it.",
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "description": "The finding's line.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "ledger": {
+            "description": "The identifier of the bug-ledger entry that tracks the fix.",
+            "type": "string",
             "pattern": "[^ \\t\\r\\n]"
           }
         }

@@ -52,8 +52,9 @@ type Options struct {
 	// Scratch is the directory each fixture's scratch copy is made in; the
 	// system's temporary directory when empty.
 	Scratch string
-	// Gaps are the code rows the product declares it does not answer yet and
-	// the record that justifies them; nil where it declares none.
+	// Gaps are the code rows the product declares it does not answer yet, the
+	// known false findings it holds, and the record that justifies the gaps;
+	// nil where it declares none.
 	Gaps *Declared
 	// Fixtures names the fixtures to answer; every selected one when empty.
 	Fixtures []string
@@ -114,7 +115,11 @@ func Run(ctx context.Context, fsys fs.FS, analyzer Analyzer, options Options) (*
 	if err != nil {
 		return nil, err
 	}
-	r := &runner{analyzer: analyzer, options: options, gaps: gaps, rows: map[string]bool{}}
+	held, err := heldBy(declared.Held, load, analyzer.Language)
+	if err != nil {
+		return nil, err
+	}
+	r := &runner{analyzer: analyzer, options: options, gaps: gaps, held: held, rows: map[string]bool{}}
 	for _, kind := range doc.SubjectShapes.Row {
 		r.rows[kind] = true
 	}
@@ -261,6 +266,7 @@ func classLines(stderr string) int {
 type runner struct {
 	rows     map[string]bool
 	gaps     map[gapKey]*GapRow
+	held     map[string][]HeldRow
 	analyzer Analyzer
 	options  Options
 }
@@ -270,9 +276,17 @@ type runner struct {
 type scratch struct {
 	dir       string
 	rendering string
+	config    string // the configuration document the current analysis reads
 	scope     bool
 	facts     bool // the first analysis is asked for a facts document
 }
+
+// The configuration documents of a fixture's run: the one every analysis at
+// possible reads and the one its threshold run reads.
+const (
+	possibleConfig = "deadset.json"
+	viewConfig     = "view.json"
+)
 
 func (r *runner) answerFixture(ctx context.Context, fixture *Fixture) FixtureResult {
 	row, err := r.answer(ctx, fixture)
@@ -306,20 +320,33 @@ func (r *runner) answer(ctx context.Context, fixture *Fixture) (FixtureResult, e
 		return r.setupFixture(ctx, at, fixture.Name, expect.SetupFailure)
 	}
 	at.facts = len(expect.Facts) > 0 || len(expect.Generated) > 0
-	first, err := r.analyze(ctx, at, "first", slices.ContainsFunc(expect.Expect, func(row Row) bool { return row.Report == ReportNone }))
+	raw, err := r.analyze(ctx, at, "first", slices.ContainsFunc(expect.Expect, func(row Row) bool { return row.Report == ReportNone }))
 	if err != nil {
 		return FixtureResult{}, err
 	}
+	view, messages, err := r.viewPhase(ctx, at, expect, raw)
+	if err != nil {
+		return FixtureResult{}, err
+	}
+	first := *raw
+	report, matched, heldMessage := withoutHeld(raw.report, r.held[fixture.Name])
+	first.report = report
+	messages = append(messages, heldMessage)
 	rows := slices.SortedFunc(slices.Values(expect.Expect), func(a, b Row) int { return strings.Compare(a.Symbol, b.Symbol) })
 	held := make([]ExpectationResult, len(rows))
 	for i := range rows {
-		actual, message := answerOf(expect, &rows[i], sites, &rendering.Manifest, first)
+		answering := &first
+		if len(rows[i].Beside) > 0 {
+			answering = view
+		}
+		actual, message := answerOf(expect, &rows[i], sites, &rendering.Manifest, answering)
 		held[i] = ExpectationResult{Symbol: rows[i].Symbol, Result: Fail, Actual: actual, Message: message}
 	}
-	written, err := r.suppressionPhase(ctx, at, expect, sites, first, rows, held)
+	written, phaseMessage, err := r.suppressionPhase(ctx, at, expect, sites, &first, raw, rows, held)
 	if err != nil {
 		return FixtureResult{}, err
 	}
+	messages = append(messages, phaseMessage)
 	if written != "" {
 		before[path.Join(TargetDir, suppress.IgnoreFileName)] = written
 	}
@@ -333,7 +360,27 @@ func (r *runner) answer(ctx context.Context, fixture *Fixture) (FixtureResult, e
 	for i := range rows {
 		decide(&held[i], gapFor(r.gaps, fixture.Name, rows[i].Symbol))
 	}
-	return r.fixtureResult(fixture, sites, first, held), nil
+	result := r.fixtureResult(fixture, sites, &first, view, held, messages)
+	result.Held = matched
+	return result, nil
+}
+
+// viewPhase runs the fixture's threshold analysis, over the scratch copy before
+// any suppression is written, and holds its findings to those the possible run
+// shows at that minimum; it returns the analysis the threshold-phase members are
+// answered from, the possible run where no threshold run is owed.
+func (r *runner) viewPhase(ctx context.Context, at *scratch, expect *Expectation, first *analysis) (*analysis, []string, error) {
+	minimum, runs := viewMinimum(expect)
+	if !runs {
+		return first, nil, nil
+	}
+	at.config = viewConfig
+	defer func() { at.config = possibleConfig }()
+	view, err := r.analyze(ctx, at, "view", false)
+	if err != nil {
+		return nil, nil, err
+	}
+	return view, []string{viewDifference(first.report, view.report, minimum)}, nil
 }
 
 // prepare writes the rendering, the configuration document and the scope
@@ -343,12 +390,14 @@ func (at *scratch) prepare(expect *Expectation, rendering *Rendering, language s
 	if err != nil {
 		return nil, err
 	}
-	config, err := configOf(expect, &rendering.Manifest, language)
-	if err != nil {
+	at.config = possibleConfig
+	if err := writeConfig(filepath.Join(at.dir, possibleConfig), expect, &rendering.Manifest, language, judgedAt); err != nil {
 		return nil, err
 	}
-	if err := os.WriteFile(filepath.Join(at.dir, "deadset.json"), config, 0o600); err != nil {
-		return nil, err
+	if minimum, runs := viewMinimum(expect); runs {
+		if err := writeConfig(filepath.Join(at.dir, viewConfig), expect, &rendering.Manifest, language, minimum); err != nil {
+			return nil, err
+		}
 	}
 	if at.scope {
 		if err := os.WriteFile(filepath.Join(at.dir, "scope.json"), scopeOf(expect, at.rendering), 0o600); err != nil {
@@ -358,13 +407,15 @@ func (at *scratch) prepare(expect *Expectation, rendering *Rendering, language s
 	return before, nil
 }
 
-// fixtureResult is the fixture's row from its decided expectations and the
-// fixture-level members its first report answers.
-func (r *runner) fixtureResult(fixture *Fixture, sites map[string]Site, first *analysis, held []ExpectationResult) FixtureResult {
+// fixtureResult is the fixture's row from its decided expectations, the
+// messages its phases gave and the fixture-level members its reports answer:
+// the first report all but suppressions_in_effect, which the threshold run's
+// report answers.
+func (r *runner) fixtureResult(fixture *Fixture, sites map[string]Site, first, view *analysis, held []ExpectationResult, phases []string) FixtureResult {
 	rendering := fixture.Renderings[r.analyzer.Language]
 	expect, manifest := &fixture.Expect, &rendering.Manifest
 	unexpected := unexpectedOf(first.report, expect, sites)
-	var messages []string
+	messages := slices.DeleteFunc(slices.Clone(phases), func(message string) bool { return message == "" })
 	sides := map[string]string{}
 	if data, held := rendering.Files[edgesDocumentPath]; held {
 		var err error
@@ -379,7 +430,7 @@ func (r *runner) fixtureResult(fixture *Fixture, sites map[string]Site, first *a
 		skipDifferences(expect, manifest, first.report),
 		noteDifferences(expect, first.report),
 		conventionDifferences(expect, first.report),
-		inEffectDifference(expect, first.report),
+		inEffectDifference(expect, view.report),
 	} {
 		if message != "" {
 			messages = append(messages, message)
@@ -457,15 +508,25 @@ func disabledExemptions(expect *Expectation, doc map[string]any) {
 	doc["exemptions"] = map[string]any{"disabled": disabled}
 }
 
-// configOf is the configuration document the fixture is answered under: its
-// target kind and every key its members name, each other key left at its
-// default.
-func configOf(expect *Expectation, manifest *Manifest, language string) ([]byte, error) {
+// writeConfig writes the configuration document the fixture is answered under
+// at a minimum to name.
+func writeConfig(name string, expect *Expectation, manifest *Manifest, language, minimum string) error {
+	config, err := configOf(expect, manifest, language, minimum)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(name, config, 0o600)
+}
+
+// configOf is the configuration document the fixture is answered under at a
+// minimum: its target kind, analysis.min_confidence where minimum names one,
+// and every key its members name, each other key left at its default.
+func configOf(expect *Expectation, manifest *Manifest, language, minimum string) ([]byte, error) {
 	doc := map[string]any{"target": map[string]any{"kind": expect.TargetKind}}
 	analysis := map[string]any{}
 	section := map[string]any{}
-	if expect.MinConfidence != "" {
-		analysis["min_confidence"] = expect.MinConfidence
+	if minimum != "" {
+		analysis["min_confidence"] = minimum
 	}
 	if expect.ConsumerTests != "" {
 		analysis["consumer_tests"] = expect.ConsumerTests
@@ -595,7 +656,7 @@ func scopeOf(expect *Expectation, rendering string) []byte {
 
 // options is the analyzer options every verb of a fixture's run takes.
 func (at *scratch) options() []string {
-	args := []string{"--target=" + path.Join(renderingDir, TargetDir), "--config=" + filepath.Join(at.dir, "deadset.json")}
+	args := []string{"--target=" + path.Join(renderingDir, TargetDir), "--config=" + filepath.Join(at.dir, at.config)}
 	if at.scope {
 		args = append(args, "--scope="+filepath.Join(at.dir, "scope.json"))
 	}

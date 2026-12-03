@@ -5,7 +5,7 @@
     "ts"
   ],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "expect": [
     {
       "symbol": "Viewed.first",

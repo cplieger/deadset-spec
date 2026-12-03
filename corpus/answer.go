@@ -40,8 +40,9 @@ type wireReport struct {
 }
 
 type wirePosition struct {
-	Path string `json:"path"`
-	Line int    `json:"line"`
+	Path   string `json:"path"`
+	Line   int    `json:"line"`
+	Column int    `json:"column"`
 }
 
 func (p wirePosition) site() Site { return Site{File: path.Join(TargetDir, p.Path), Line: p.Line} }
@@ -58,8 +59,9 @@ type wireFinding struct {
 	ReachabilityClass string       `json:"reachability_class"`
 	LivenessRelation  string       `json:"liveness_relation"`
 	Fixability        string       `json:"fixability"`
-	Position          wirePosition `json:"position"`
 	Configurations    []string     `json:"configurations"`
+	Position          wirePosition `json:"position"`
+	TestOnly          bool         `json:"test_only"`
 }
 
 type wireEntry struct {
@@ -487,19 +489,19 @@ type ignoreEntry struct {
 // whether its entry was reported stale. It returns the digest of what it wrote,
 // or "" where it wrote nothing.
 func (r *runner) suppressionPhase(ctx context.Context, at *scratch, expect *Expectation, sites map[string]Site,
-	first *analysis, rows []Row, held []ExpectationResult,
-) (string, error) {
+	first, raw *analysis, rows []Row, held []ExpectationResult,
+) (written, message string, err error) {
 	covered, order := r.ignoreEntries(expect, sites, first)
 	if len(covered) == 0 {
-		return "", nil
+		return "", "", nil
 	}
 	body, err := writeIgnore(filepath.Join(at.rendering, TargetDir, suppress.IgnoreFileName), order)
 	if err != nil {
-		return "", err
+		return "", "", err
 	}
 	second, err := r.analyze(ctx, at, "second", false)
 	if err != nil {
-		return "", err
+		return "", "", err
 	}
 	for i := range rows {
 		entry, ok := covered[rows[i].Symbol]
@@ -508,13 +510,13 @@ func (r *runner) suppressionPhase(ctx context.Context, at *scratch, expect *Expe
 		}
 		suppressed := !slices.ContainsFunc(findingsAt(second.report.Findings, sites[rows[i].Symbol]), func(one wireFinding) bool {
 			return one.Code == entry.Code
-		})
+		}) && !slices.ContainsFunc(second.report.Findings, func(one wireFinding) bool { return entry.binds(&one) })
 		stale := slices.ContainsFunc(second.report.StaleSuppressions, func(one wireStale) bool {
 			return one.Entry.Code == entry.Code && one.Entry.Symbol == entry.Symbol && one.Entry.Path == entry.Path
 		})
 		held[i].Suppression = &Suppression{Suppressed: suppressed, Stale: stale}
 	}
-	return fmt.Sprintf("%x", sha256.Sum256(body)), nil
+	return fmt.Sprintf("%x", sha256.Sum256(body)), phaseDifference(raw.report, second.report, order), nil
 }
 
 // ignoreEntries is the entry the suppression phase writes for each row whose

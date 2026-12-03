@@ -4,7 +4,7 @@
   "rules": ["bindings.14", "references-ts.32"],
   "languages": ["ts"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "facts": [
     {
       "symbol": "Outcome.ok",

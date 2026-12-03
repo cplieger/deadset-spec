@@ -27,7 +27,7 @@ const goAnswers = `{
   "corpus_version": "1.0.0",
   "product": {"name": "deadset-go", "version": "1.0.0", "language": "go"},
   "result": "pass",
-  "totals": {"fixtures": 2, "pass": 2, "gap": 0, "fail": 0},
+  "totals": {"fixtures": 2, "pass": 2, "gap": 0, "fail": 0, "held": 0},
   "fixtures": [
     {
       "fixture": "interface-satisfaction-conversion",
@@ -72,7 +72,7 @@ const tsAnswers = `{
   "corpus_version": "1.0.0",
   "product": {"name": "deadset-ts", "version": "1.0.0", "language": "ts"},
   "result": "pass",
-  "totals": {"fixtures": 2, "pass": 2, "gap": 0, "fail": 0},
+  "totals": {"fixtures": 2, "pass": 2, "gap": 0, "fail": 0, "held": 0},
   "fixtures": [
     {
       "fixture": "private-member-unread",

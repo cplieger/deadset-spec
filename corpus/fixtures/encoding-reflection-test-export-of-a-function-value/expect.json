@@ -5,7 +5,7 @@
     "go"
   ],
   "target_kind": "library",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "expect": [
     {
       "symbol": "probeConfig.Name",

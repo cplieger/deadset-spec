@@ -8,7 +8,7 @@
   "closed_world": [
     "matrix"
   ],
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "notes": [
     {
       "kind": "unlisted-command",

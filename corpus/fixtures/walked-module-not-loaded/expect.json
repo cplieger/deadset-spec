@@ -3,7 +3,7 @@
   "description": "A module the analysis finds below a target root that is no module, and that does not load, is dropped with a module-not-loaded note naming its directory, and the run analyzes the modules left. A module the dropped one requires has it as a consumer the run did not analyze, so an exported declaration of that module nothing references is reported at the reachability class possible.",
   "languages": ["go"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "notes": [
     { "kind": "module-not-loaded", "path": "tool" }
   ],

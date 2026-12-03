@@ -561,7 +561,7 @@ func checkSetupFailure(expect *Expectation) []error {
 		"type_error_skips":        len(expect.TypeErrorSkips) != 0,
 		"notes":                   len(expect.Notes) != 0,
 		"conventions_applied":     len(expect.ConventionsApplied) != 0,
-		"min_confidence":          expect.MinConfidence != "",
+		"reported_at":             expect.ReportedAt != "",
 		"consumer_tests":          expect.ConsumerTests != "",
 		"entry_files":             len(expect.EntryFiles) != 0,
 		"disabled_conventions":    len(expect.DisabledConventions) != 0,

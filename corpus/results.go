@@ -25,6 +25,7 @@ type Gaps struct {
 	CorpusVersion string     `json:"corpus_version"`
 	Product       GapProduct `json:"product"`
 	Gaps          []GapRow   `json:"gaps"`
+	Held          []HeldRow  `json:"held,omitempty"`
 }
 
 // GapProduct is the product a gaps document belongs to.
@@ -50,6 +51,7 @@ type GapRow struct {
 type Declared struct {
 	Tagged *Results
 	Rows   []GapRow
+	Held   []HeldRow
 }
 
 type gapKey struct{ fixture, symbol string }
@@ -178,6 +180,7 @@ type Totals struct {
 	Pass     int `json:"pass"`
 	Gap      int `json:"gap"`
 	Fail     int `json:"fail"`
+	Held     int `json:"held"`
 }
 
 // FixtureResult is one fixture's row.
@@ -186,6 +189,7 @@ type FixtureResult struct { //nolint:govet // the members in the results schema'
 	Result       string              `json:"result"`
 	Expectations []ExpectationResult `json:"expectations"`
 	Unexpected   []Unexpected        `json:"unexpected"`
+	Held         int                 `json:"held,omitempty"`
 	Message      string              `json:"message,omitempty"`
 }
 
@@ -244,6 +248,7 @@ func Encode(results *Results) ([]byte, error) {
 func (r *Results) tally(selected bool) {
 	r.Totals = Totals{Fixtures: len(r.Fixtures)}
 	for _, row := range r.Fixtures {
+		r.Totals.Held += row.Held
 		switch row.Result {
 		case Pass:
 			r.Totals.Pass++

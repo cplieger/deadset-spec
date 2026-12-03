@@ -11,7 +11,7 @@
   "closed_world": [
     "consumers"
   ],
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "expect": [
     {
       "symbol": "PublishedAssertion",

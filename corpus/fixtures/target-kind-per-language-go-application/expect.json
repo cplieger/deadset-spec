@@ -8,7 +8,7 @@
     "go": "application",
     "ts": "library"
   },
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "notes": [
     {
       "kind": "published-package",

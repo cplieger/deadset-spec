@@ -13,7 +13,7 @@
       "manifest": "package.json"
     }
   ],
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "expect": [
     {
       "symbol": "Spy",

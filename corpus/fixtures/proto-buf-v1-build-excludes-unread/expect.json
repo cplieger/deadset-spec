@@ -4,7 +4,7 @@
   "rules": ["schemas.3"],
   "languages": ["proto"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "facts": [
     {
       "symbol": "Order",

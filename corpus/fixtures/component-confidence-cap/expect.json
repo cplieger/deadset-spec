@@ -6,7 +6,7 @@
     "ts"
   ],
   "target_kind": "library",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "expect": [
     {
       "symbol": "Published",

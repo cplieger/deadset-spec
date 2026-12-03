@@ -3,7 +3,7 @@
   "description": "In an application, a package no command, test or other package links holds no root by its init function, because the function never runs. Every declaration of such a package outside an internal tree is reported at the reachability class possible, because outside programs may import the package, and one under an internal tree at certain. A program a blank import links runs the package's init function.",
   "languages": ["go"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "notes": [
     { "kind": "published-package", "path": "drivers/template" }
   ],

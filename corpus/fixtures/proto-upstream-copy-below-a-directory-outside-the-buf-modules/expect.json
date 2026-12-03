@@ -10,7 +10,7 @@
     "proto"
   ],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "notes": [
     {
       "kind": "schema-findings-withheld",

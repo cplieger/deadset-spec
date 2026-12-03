@@ -195,10 +195,9 @@ func TestConfigOfDeclaresTheWorldTheFixtureNames(t *testing.T) {
 		TargetKind:      TargetKind{One: "library"},
 		ClosedWorld:     []string{WorldConsumers, WorldMatrix, WorldRoots},
 		ConfiguredRoots: map[string]string{"B": "go://example.com/app#b*", "A": "go://example.com/app#a*"},
-		MinConfidence:   "possible",
 		Severity:        map[string]string{"DS1201": "warn"},
 	}
-	got, err := configOf(expect, manifest, "go")
+	got, err := configOf(expect, manifest, "go", judgedAt)
 	if err != nil {
 		t.Fatalf("configOf = %v", err)
 	}
@@ -209,10 +208,10 @@ func TestConfigOfDeclaresTheWorldTheFixtureNames(t *testing.T) {
 		t.Errorf("configOf =\n%s\nwant\n%s", got, want)
 	}
 	expect.ClosedWorld = []string{WorldRoots}
-	if got, err := configOf(expect, manifest, "ts"); err != nil || !strings.Contains(string(got), `"ts":{"roots_complete":true}`) {
+	if got, err := configOf(expect, manifest, "ts", ""); err != nil || !strings.Contains(string(got), `"ts":{"roots_complete":true}`) {
 		t.Errorf("configOf(ts, closed roots) = %s, %v, want ts.roots_complete set", got, err)
 	}
-	if _, err := configOf(&Expectation{ClosedWorld: []string{WorldMatrix}}, &Manifest{Configurations: []string{"linux"}}, "go"); !errors.Is(err, errFixture) {
+	if _, err := configOf(&Expectation{ClosedWorld: []string{WorldMatrix}}, &Manifest{Configurations: []string{"linux"}}, "go", ""); !errors.Is(err, errFixture) {
 		t.Errorf("configOf(an identifier with no architecture) = %v, want the fixture refused", err)
 	}
 }
@@ -226,7 +225,7 @@ func TestConfiguredDeclarationsAreEntriesOfTheirKey(t *testing.T) {
 			continue
 		}
 		language := fixture.Expect.Languages[0]
-		data, err := configOf(&fixture.Expect, &fixture.Renderings[language].Manifest, language)
+		data, err := configOf(&fixture.Expect, &fixture.Renderings[language].Manifest, language, judgedAt)
 		if err != nil {
 			t.Fatalf("configOf(%s) = %v", fixture.Name, err)
 		}
@@ -237,7 +236,7 @@ func TestConfiguredDeclarationsAreEntriesOfTheirKey(t *testing.T) {
 	planted := &Expectation{TargetKind: TargetKind{One: "application"}, ConfiguredDeclarations: map[string]ConfiguredDeclaration{
 		"BothShapes": {Key: "ts.serializers", Entry: map[string]string{"global": "JSON.stringify", "symbol": "ts://./main.ts#encode"}},
 	}}
-	data, err := configOf(planted, &Manifest{}, "ts")
+	data, err := configOf(planted, &Manifest{}, "ts", "")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -4,7 +4,7 @@
   "rules": ["schemas.3", "schemas.4", "schemas.5"],
   "languages": ["proto"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "import_paths": ["api"],
   "notes": [
     {

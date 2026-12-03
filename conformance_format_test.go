@@ -117,7 +117,7 @@ const plantedResults = `{
   "corpus_version": "1.0.0",
   "product": {"name": "deadset-go", "version": "1.0.0", "language": "go"},
   "result": "fail",
-  "totals": {"fixtures": 1, "pass": 0, "gap": 0, "fail": 1},
+  "totals": {"fixtures": 1, "pass": 0, "gap": 0, "fail": 1, "held": 0},
   "fixtures": [
     {
       "fixture": "planted",
@@ -186,13 +186,13 @@ func TestConformanceSchemaProperties(t *testing.T) {
 		at     string
 		want   []string
 	}{
-		{name: "gaps_document", schema: conformanceSchemaPath, at: "", want: []string{"corpus_version", "gaps", "product"}},
+		{name: "gaps_document", schema: conformanceSchemaPath, at: "", want: []string{"corpus_version", "gaps", "held", "product"}},
 		{name: "gaps_product", schema: conformanceSchemaPath, at: "properties/product", want: []string{"name", "version"}},
 		{name: "gap_row", schema: conformanceSchemaPath, at: gapRowPath, want: []string{"capability", "fixture", "reason", "rule", "symbol"}},
 		{name: "results_document", schema: resultsSchemaPath, at: "", want: []string{"corpus_version", "fixtures", "product", "result", "totals"}},
 		{name: "results_product", schema: resultsSchemaPath, at: "properties/product", want: []string{"language", "name", "version"}},
-		{name: "results_totals", schema: resultsSchemaPath, at: "properties/totals", want: []string{"fail", "fixtures", "gap", "pass"}},
-		{name: "fixture_row", schema: resultsSchemaPath, at: fixtureRowPath, want: []string{"expectations", "fixture", "message", "result", "unexpected"}},
+		{name: "results_totals", schema: resultsSchemaPath, at: "properties/totals", want: []string{"fail", "fixtures", "gap", "held", "pass"}},
+		{name: "fixture_row", schema: resultsSchemaPath, at: fixtureRowPath, want: []string{"expectations", "fixture", "held", "message", "result", "unexpected"}},
 		{name: "expectation_row", schema: resultsSchemaPath, at: expectationRowPath, want: []string{"actual", "capability", "message", "result", "suppression", "symbol"}},
 		{name: "answer", schema: resultsSchemaPath, at: answerPath, want: []string{"beside", "component", "confidence", "configurations", "details", "fixability", "liveness_relation", "reachability_class", "report", "retained_by", "symbol_kind"}},
 		{name: "suppression", schema: resultsSchemaPath, at: expectationRowPath + "/properties/suppression", want: []string{"stale", "suppressed"}},

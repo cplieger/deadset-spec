@@ -43,7 +43,7 @@
       "description": "The fixture counts the runner prints, so a reader compares them without counting rows: fixtures equals the length of the fixtures array and equals pass plus gap plus fail.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["fixtures", "pass", "gap", "fail"],
+      "required": ["fixtures", "pass", "gap", "fail", "held"],
       "properties": {
         "fixtures": {
           "description": "The number of fixtures the runner answered: every fixture whose expectation file lists the product's language.",
@@ -62,6 +62,11 @@
         },
         "fail": {
           "description": "The number of fixtures whose result is fail.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "description": "The number of known false findings the product's held list matched across the run. A results document with any is a pass for a development release and never for a stable one.",
           "type": "integer",
           "minimum": 0
         }
@@ -328,6 +333,11 @@
                 "not": { "required": ["capability"] }
               }
             }
+          },
+          "held": {
+            "description": "The number of the product's held false findings this fixture's first analysis matched; absent where none. Each one is counted as expected, so it is not in unexpected.",
+            "type": "integer",
+            "minimum": 1
           },
           "unexpected": {
             "description": "Every finding the first analysis reported at a position no expectation of the fixture resolves to, ordered by file, then line, then report. The expectation list is exhaustive for the target, so any entry here fails the fixture. Required even when empty, so an empty array is the runner's positive statement that the closed-world check ran and found nothing.",

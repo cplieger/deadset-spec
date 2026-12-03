@@ -4,7 +4,7 @@
   "rules": ["references-go.10"],
   "languages": ["go"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "facts": [
     {
       "symbol": "PingRequest.number",

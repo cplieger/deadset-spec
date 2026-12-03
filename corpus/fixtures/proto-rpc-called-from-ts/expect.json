@@ -4,7 +4,7 @@
   "rules": ["bindings.6", "bindings.16", "references-ts.28"],
   "languages": ["ts"],
   "target_kind": "application",
-  "min_confidence": "possible",
+  "reported_at": "possible",
   "facts": [
     {
       "symbol": "PingService",

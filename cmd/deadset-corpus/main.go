@@ -104,7 +104,7 @@ func runCorpus(ctx context.Context, args []string, stdout, stderr io.Writer) int
 			fmt.Fprintln(stderr, "deadset-corpus:", err)
 			return 2
 		}
-		options.Gaps = &corpus.Declared{Rows: gaps}
+		options.Gaps = &corpus.Declared{Rows: gaps.Gaps, Held: gaps.Held}
 	}
 	if *taggedFile != "" {
 		tagged, err := readTagged(*taggedFile)
@@ -154,7 +154,7 @@ func readTagged(path string) (*corpus.Results, error) {
 	return &tagged, nil
 }
 
-func readGaps(path string) ([]corpus.GapRow, error) {
+func readGaps(path string) (*corpus.Gaps, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -163,7 +163,7 @@ func readGaps(path string) ([]corpus.GapRow, error) {
 	if err := corpus.DecodeStrict(data, &gaps); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
-	return gaps.Gaps, nil
+	return &gaps, nil
 }
 
 // writeResults writes the results document to the file out, or to stdout
