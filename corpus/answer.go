@@ -61,7 +61,6 @@ type wireFinding struct {
 	Fixability        string       `json:"fixability"`
 	Configurations    []string     `json:"configurations"`
 	Position          wirePosition `json:"position"`
-	TestOnly          bool         `json:"test_only"`
 }
 
 type wireEntry struct {

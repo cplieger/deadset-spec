@@ -21,22 +21,24 @@ func finding(code, ref, file string, line, column int, confidence, component str
 }
 
 // TestTheThresholdRunEqualsThePossibleRunAtItsMinimum holds the threshold run
-// to the possible run's findings at its minimum, less every finding a withheld
-// root takes with it, finding for finding with the column and the confidence.
+// to the possible run's findings at or above its minimum, finding for finding
+// with the column and the confidence: a root the possible of production code
+// only tests use lowers withholds itself alone.
 func TestTheThresholdRunEqualsThePossibleRunAtItsMinimum(t *testing.T) {
 	sure := finding("DS1002", "go://m#spare", "a.go", 3, 6, "certain", "c-1", true)
 	library := finding("DS1001", "go://m#Exported", "a.go", 7, 6, "possible", "c-2", true)
-	falls := finding("DS1002", "go://m#helper", "a.go", 9, 6, "certain", "c-2", false)
-	first := &wireReport{Findings: []wireFinding{sure, library, falls}}
+	tested := finding("DS1103", "go://m#TestHelper", "a_test.go", 4, 6, "possible", "c-3", true)
+	falls := finding("DS1002", "go://m#helper", "a.go", 9, 6, "certain", "c-3", false)
 	cases := []struct {
 		name    string
 		view    []wireFinding
 		minimum string
 		want    string
+		members bool
 	}{
 		{name: "the_default_view", view: []wireFinding{sure}},
 		{name: "a_wrong_default", view: []wireFinding{sure, library}, want: "extra DS1001 go://m#Exported"},
-		{name: "a_root_withheld_without_its_component", view: []wireFinding{sure, falls}, want: "extra DS1002 go://m#helper"},
+		{name: "a_member_of_a_test_lowered_root_dropped", view: []wireFinding{sure}, members: true, want: "missing DS1002 go://m#helper"},
 		{name: "a_dropped_finding", view: nil, want: "missing DS1002 go://m#spare"},
 		{name: "a_certain_finding_downgraded", view: []wireFinding{finding("DS1002", "go://m#spare", "a.go", 3, 6, "possible", "c-1", true)}, want: "(possible)"},
 		{name: "a_store_moved_to_another_column", view: []wireFinding{finding("DS1002", "go://m#spare", "a.go", 3, 9, "certain", "c-1", true)}, want: "a.go:3:9"},
@@ -44,17 +46,18 @@ func TestTheThresholdRunEqualsThePossibleRunAtItsMinimum(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			first := &wireReport{Findings: []wireFinding{sure, library}}
+			if tc.members {
+				first.Findings = append(first.Findings, tested, falls)
+			}
 			got := viewDifference(first, &wireReport{Findings: tc.view}, tc.minimum)
 			if tc.want == "" && got != "" || tc.want != "" && !strings.Contains(got, tc.want) {
 				t.Errorf("viewDifference(%s) = %q, want %q", tc.name, got, tc.want)
 			}
 		})
 	}
-	tested := finding("DS1001", "go://m#OnlyTests", "a.go", 11, 6, "possible", "c-3", true)
-	tested.TestOnly = true
-	member := finding("DS1002", "go://m#underTests", "a.go", 13, 6, "certain", "c-3", false)
-	if got := viewDifference(&wireReport{Findings: []wireFinding{tested, member}}, &wireReport{Findings: []wireFinding{member}}, ""); got != "" {
-		t.Errorf("viewDifference(a test-only root withholds itself alone) = %q, want none", got)
+	if got := viewDifference(&wireReport{Findings: []wireFinding{sure, tested, falls}}, &wireReport{Findings: []wireFinding{sure, falls}}, ""); got != "" {
+		t.Errorf("viewDifference(a test-lowered root withholds itself alone) = %q, want none", got)
 	}
 }
 

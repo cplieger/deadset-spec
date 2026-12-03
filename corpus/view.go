@@ -1,7 +1,6 @@
 package corpus
 
 import (
-	"encoding/json"
 	"fmt"
 	"maps"
 	"path"
@@ -55,31 +54,18 @@ func (k findingKey) String() string {
 	return fmt.Sprintf("%s %s at %s:%d:%d (%s)", k.Code, k.Ref, k.File, k.Line, k.Column, k.Confidence)
 }
 
-// findingComponent is a finding's component identifier and whether it is a root
-// member of it.
-func findingComponent(f *wireFinding) (id string, root bool) {
-	_ = json.Unmarshal(f.Component["id"], &id)
-	_ = json.Unmarshal(f.Component["root"], &root)
-	return id, root
-}
-
 // viewOf is the findings a run under the minimum reports, derived from the
-// possible run's: each finding at or above it, less every finding whose
-// component a withheld root finding names, as contract/config.schema.json
-// states for analysis.min_confidence. A withheld root finding that only tests
-// use withholds itself alone.
+// possible run's: each finding at or above it. A withheld root withholds its
+// component whole (contract/config.schema.json analysis.min_confidence), but
+// every finding of a component carries the component's one confidence but those
+// the possible of production code only tests use lowers
+// (grammar/analysis/confidence.md confidence.28), so a finding at or above the
+// minimum is in a component no withheld root takes, and one below it is
+// withheld whatever takes it.
 func viewOf(findings []wireFinding, minimum string) []findingKey {
-	withheld := map[string]bool{}
-	for i := range findings {
-		id, root := findingComponent(&findings[i])
-		if root && !findings[i].TestOnly && classRank[findings[i].Confidence] < classRank[minimum] {
-			withheld[id] = true
-		}
-	}
 	var kept []findingKey
 	for i := range findings {
-		id, _ := findingComponent(&findings[i])
-		if classRank[findings[i].Confidence] >= classRank[minimum] && !withheld[id] {
+		if classRank[findings[i].Confidence] >= classRank[minimum] {
 			kept = append(kept, keyOf(&findings[i]))
 		}
 	}
