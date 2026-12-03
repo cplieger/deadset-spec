@@ -1,6 +1,6 @@
 {
   "name": "write-only-promoted-literal-key",
-  "description": "A key of a struct literal that names a field promoted through embedded fields writes that field and every embedded field it is promoted through, as the literal keying each embedded field in turn does. So an embedded field production code sets only through promoted keys, and that only a test file reads, is written and read only from test files, the same answer as the explicit nested literal, at any depth of embedding. Each embedded type is named by the declaration that embeds it, so it is not reported.",
+  "description": "A key of a struct literal that names a field promoted through embedded fields writes that field and every embedded field it is promoted through, as the literal keying each embedded field in turn does. So a field production code sets only through promoted keys, and that only a test file reads, is written and read only from test files, the same answer as the explicit nested literal, at any depth of embedding, while each embedded field on the way is read, as every embedded field is, because deleting it changes its struct's method set. Each embedded type is named by the declaration that embeds it, so it is not reported.",
   "languages": [
     "go"
   ],
@@ -24,10 +24,8 @@
     },
     {
       "symbol": "outer.inner",
-      "report": "DS1301",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "field"
+      "report": "none",
+      "retained_by": ["format-verb-contract"]
     },
     {
       "symbol": "inner.x",
@@ -38,10 +36,8 @@
     },
     {
       "symbol": "nested.spelled",
-      "report": "DS1301",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "field"
+      "report": "none",
+      "retained_by": ["format-verb-contract"]
     },
     {
       "symbol": "spelled.y",
@@ -52,17 +48,13 @@
     },
     {
       "symbol": "top.middle",
-      "report": "DS1301",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "field"
+      "report": "none",
+      "retained_by": ["format-verb-contract"]
     },
     {
       "symbol": "middle.leaf",
-      "report": "DS1301",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "field"
+      "report": "none",
+      "retained_by": ["format-verb-contract"]
     },
     {
       "symbol": "leaf.z",

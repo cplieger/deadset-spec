@@ -56,7 +56,8 @@ target requires and replaces, so the rendering loads with no network access.
     "ticket.Seat": { "file": "target/main.go", "line": 110 },
     "since.IsZero": { "file": "target/main.go", "line": 218 },
     "sealed.label": { "file": "target/main.go", "line": 232 },
-    "label": { "file": "target/main.go", "line": 238 }
+    "label": { "file": "target/main.go", "line": 238 },
+    "label.MarshalText": { "file": "target/main.go", "line": 240 }
   }
 }
 -- target/go.mod --
