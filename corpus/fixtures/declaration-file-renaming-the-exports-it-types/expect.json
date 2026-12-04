@@ -1,0 +1,58 @@
+{
+  "name": "declaration-file-renaming-the-exports-it-types",
+  "description": "A declaration file beside a source module may export a declaration under another name than it declares: `export default` of a local function, `export { draw as render }`, and `export =` of a class whose name differs from the class the CommonJS module assigns to module.exports. An import the compiler resolves to the declaration file reaches the source module's export of the same export name, so the source's default export, its render export and the methods the importer calls on the assigned class are live, and only the source's unused export and unused method are reported. The declaration file's own declarations are the source module's type surface and are not reported.",
+  "languages": [
+    "ts"
+  ],
+  "target_kind": "application",
+  "entry_files": [
+    "main.ts"
+  ],
+  "rules": [
+    "references-ts.45"
+  ],
+  "expect": [
+    {
+      "symbol": "view",
+      "report": "none"
+    },
+    {
+      "symbol": "render",
+      "report": "none"
+    },
+    {
+      "symbol": "spare",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
+    },
+    {
+      "symbol": "Panels",
+      "report": "none"
+    },
+    {
+      "symbol": "show",
+      "report": "none"
+    },
+    {
+      "symbol": "hide",
+      "report": "DS1003",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method"
+    },
+    {
+      "symbol": "shown",
+      "report": "none"
+    },
+    {
+      "symbol": "draw",
+      "report": "none"
+    },
+    {
+      "symbol": "Typed",
+      "report": "none"
+    }
+  ]
+}
