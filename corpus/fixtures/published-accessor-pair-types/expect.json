@@ -5,6 +5,12 @@
     "ts"
   ],
   "target_kind": "library",
+  "disabled_exemptions": [
+    {
+      "class": "serialization-contract",
+      "reason": "Isolates DS1003 and DS1301 on the accessor pair's types; serialization-contract's open retention is pinned by its own fixtures."
+    }
+  ],
   "expect": [
     {
       "symbol": "label",
