@@ -1,8 +1,8 @@
 {
   "symbols": {
     "Row.used": { "file": "target/src/Panel.vue", "line": 4 },
-    "Row.dead": { "file": "target/src/Panel.vue", "line": 5, "ref": "ts://@example/target/src/Panel.vue#Row.dead" },
+    "Row.dead": { "file": "target/src/Panel.vue", "line": 5 },
     "Tile.shown": { "file": "target/src/Card.svelte", "line": 3 },
-    "Tile.hidden": { "file": "target/src/Card.svelte", "line": 4, "ref": "ts://@example/target/src/Card.svelte#Tile.hidden" }
+    "Tile.hidden": { "file": "target/src/Card.svelte", "line": 4 }
   }
 }

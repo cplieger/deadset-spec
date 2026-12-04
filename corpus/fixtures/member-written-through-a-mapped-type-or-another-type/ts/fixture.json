@@ -10,8 +10,7 @@
     },
     "Rollout.notes": {
       "file": "target/main.ts",
-      "line": 4,
-      "ref": "ts://@example/target/main.ts#Rollout.notes"
+      "line": 4
     }
   }
 }

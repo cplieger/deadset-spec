@@ -54,8 +54,7 @@
     },
     "Precise.secret": {
       "file": "target/src/main.ts",
-      "line": 34,
-      "ref": "ts://@example/target/src/main.ts#Precise.secret"
+      "line": 34
     },
     "Precise.id": {
       "file": "target/src/main.ts",

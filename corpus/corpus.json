@@ -1041,6 +1041,34 @@
           "deadset-ts src/load/unreadable-source.test.ts"
         ]
       },
+      "bindings.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
       "bindings.10": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-bindings"
@@ -1081,40 +1109,43 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-bindings"
       },
-      "bindings.2": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-bindings"
-      },
       "bindings.20": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-bindings"
-      },
-      "bindings.3": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-bindings"
-      },
-      "bindings.4": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-bindings"
-      },
-      "bindings.5": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-bindings"
-      },
-      "bindings.7": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-bindings"
-      },
-      "bindings.8": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-bindings"
-      },
-      "bindings.9": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-bindings"
       },
       "confidence.1": {
         "class": "defines-a-term"
+      },
+      "confidence.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.7": {
+        "class": "defines-a-term"
+      },
+      "confidence.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
       },
       "confidence.10": {
         "class": "witness-owed",
@@ -1152,10 +1183,6 @@
         "ledger": "x2-rule-witness-confidence"
       },
       "confidence.19": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-confidence"
-      },
-      "confidence.2": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-confidence"
       },
@@ -1199,10 +1226,6 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-confidence"
       },
-      "confidence.3": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-confidence"
-      },
       "confidence.30": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-confidence"
@@ -1227,51 +1250,8 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-confidence"
       },
-      "confidence.4": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-confidence"
-      },
-      "confidence.5": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-confidence"
-      },
-      "confidence.6": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-confidence"
-      },
-      "confidence.7": {
-        "class": "defines-a-term"
-      },
-      "confidence.8": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-confidence"
-      },
-      "confidence.9": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-confidence"
-      },
       "conventions.1": {
         "class": "defines-a-term"
-      },
-      "conventions.10": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-conventions"
-      },
-      "conventions.11": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-conventions"
-      },
-      "conventions.12": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-conventions"
-      },
-      "conventions.13": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-conventions"
-      },
-      "conventions.14": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-conventions"
       },
       "conventions.2": {
         "class": "witness-owed",
@@ -1302,6 +1282,26 @@
         "ledger": "x2-rule-witness-conventions"
       },
       "conventions.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.14": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-conventions"
       },
@@ -1396,6 +1396,37 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-program"
       },
+      "program.2": {
+        "class": "defines-a-term"
+      },
+      "program.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
       "program.10": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-program"
@@ -1436,9 +1467,6 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-program"
       },
-      "program.2": {
-        "class": "defines-a-term"
-      },
       "program.20": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-program"
@@ -1476,10 +1504,6 @@
         "ledger": "x2-rule-witness-program"
       },
       "program.29": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-program"
-      },
-      "program.3": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-program"
       },
@@ -1523,59 +1547,7 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-program"
       },
-      "program.4": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-program"
-      },
-      "program.5": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-program"
-      },
-      "program.6": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-program"
-      },
-      "program.7": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-program"
-      },
-      "program.8": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-program"
-      },
-      "program.9": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-program"
-      },
       "references-go.1": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-go"
-      },
-      "references-go.10": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-go"
-      },
-      "references-go.11": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-go"
-      },
-      "references-go.12": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-go"
-      },
-      "references-go.13": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-go"
-      },
-      "references-go.14": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-go"
-      },
-      "references-go.15": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-go"
-      },
-      "references-go.16": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-references-go"
       },
@@ -1611,7 +1583,63 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-references-go"
       },
+      "references-go.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.15": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.16": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
       "references-ts.1": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.9": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-references-ts"
       },
@@ -1695,10 +1723,6 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-references-ts"
       },
-      "references-ts.3": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-ts"
-      },
       "references-ts.30": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-references-ts"
@@ -1719,7 +1743,7 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-references-ts"
       },
-      "references-ts.4": {
+      "references-ts.41": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-references-ts"
       },
@@ -1731,27 +1755,39 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-references-ts"
       },
-      "references-ts.5": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-ts"
-      },
-      "references-ts.6": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-ts"
-      },
-      "references-ts.7": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-ts"
-      },
-      "references-ts.8": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-ts"
-      },
-      "references-ts.9": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-references-ts"
-      },
       "roots.1": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.9": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-roots"
       },
@@ -1795,10 +1831,6 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-roots"
       },
-      "roots.2": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-roots"
-      },
       "roots.20": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-roots"
@@ -1839,10 +1871,6 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-roots"
       },
-      "roots.3": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-roots"
-      },
       "roots.31": {
         "class": "runner-cannot-render",
         "limit": "A Go file that imports \"C\" makes linkname-cgo-asm-plugin retain every declaration of its package, so no fixture can show the export root alone, and the runner builds no cgo toolchain.",
@@ -1850,29 +1878,29 @@
           "deadset-go internal/liveness/roots_test.go TestRootsReachesTheCgoExportTheOpaqueCheckRead"
         ]
       },
-      "roots.4": {
+      "schemas.2": {
         "class": "witness-owed",
-        "ledger": "x2-rule-witness-roots"
+        "ledger": "x2-rule-witness-schemas"
       },
-      "roots.5": {
+      "schemas.5": {
         "class": "witness-owed",
-        "ledger": "x2-rule-witness-roots"
+        "ledger": "x2-rule-witness-schemas"
       },
-      "roots.6": {
+      "schemas.6": {
         "class": "witness-owed",
-        "ledger": "x2-rule-witness-roots"
+        "ledger": "x2-rule-witness-schemas"
       },
-      "roots.7": {
+      "schemas.7": {
         "class": "witness-owed",
-        "ledger": "x2-rule-witness-roots"
+        "ledger": "x2-rule-witness-schemas"
       },
-      "roots.8": {
+      "schemas.8": {
         "class": "witness-owed",
-        "ledger": "x2-rule-witness-roots"
+        "ledger": "x2-rule-witness-schemas"
       },
-      "roots.9": {
+      "schemas.9": {
         "class": "witness-owed",
-        "ledger": "x2-rule-witness-roots"
+        "ledger": "x2-rule-witness-schemas"
       },
       "schemas.11": {
         "class": "witness-owed",
@@ -1902,10 +1930,6 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-schemas"
       },
-      "schemas.2": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-schemas"
-      },
       "schemas.23": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-schemas"
@@ -1914,51 +1938,8 @@
         "class": "witness-owed",
         "ledger": "x2-rule-witness-schemas"
       },
-      "schemas.5": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-schemas"
-      },
-      "schemas.6": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-schemas"
-      },
-      "schemas.7": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-schemas"
-      },
-      "schemas.8": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-schemas"
-      },
-      "schemas.9": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-schemas"
-      },
       "setup-failures.1": {
         "class": "defines-a-term"
-      },
-      "setup-failures.10": {
-        "class": "defines-a-term"
-      },
-      "setup-failures.11": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-setup-failures"
-      },
-      "setup-failures.12": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-setup-failures"
-      },
-      "setup-failures.13": {
-        "class": "witness-owed",
-        "ledger": "x2-rule-witness-setup-failures"
-      },
-      "setup-failures.14": {
-        "class": "refusal-only",
-        "vector": "derived-compiler-configuration-the-compiler-cannot-read"
-      },
-      "setup-failures.15": {
-        "class": "refusal-only",
-        "vector": "go-module-file-the-toolchain-cannot-read"
       },
       "setup-failures.2": {
         "class": "refusal-only",
@@ -1992,12 +1973,31 @@
         "class": "refusal-only",
         "vector": "unreadable-ignore-document"
       },
-      "tests.1": {
+      "setup-failures.10": {
         "class": "defines-a-term"
       },
-      "tests.10": {
+      "setup-failures.11": {
         "class": "witness-owed",
-        "ledger": "x2-rule-witness-tests"
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.14": {
+        "class": "refusal-only",
+        "vector": "derived-compiler-configuration-the-compiler-cannot-read"
+      },
+      "setup-failures.15": {
+        "class": "refusal-only",
+        "vector": "go-module-file-the-toolchain-cannot-read"
+      },
+      "tests.1": {
+        "class": "defines-a-term"
       },
       "tests.2": {
         "class": "defines-a-term"
@@ -2027,6 +2027,10 @@
         "ledger": "x2-rule-witness-tests"
       },
       "tests.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      },
+      "tests.10": {
         "class": "witness-owed",
         "ledger": "x2-rule-witness-tests"
       }

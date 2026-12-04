@@ -2,6 +2,6 @@
   "symbols": {
     "port": { "file": "target/src/main.ts", "line": 2 },
     "seed": { "file": "target/src/main.ts", "line": 3 },
-    "unread": { "file": "target/src/main.ts", "line": 7, "ref": "ts://@example/target/src/main.ts#Other.unread" }
+    "unread": { "file": "target/src/main.ts", "line": 7 }
   }
 }

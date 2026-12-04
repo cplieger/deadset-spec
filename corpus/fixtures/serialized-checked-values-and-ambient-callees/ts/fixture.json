@@ -3,6 +3,6 @@
     "PushedKind": { "file": "target/main.ts", "line": 4 },
     "SmallTiny": { "file": "target/main.ts", "line": 8 },
     "RelayedHop": { "file": "target/main.ts", "line": 12 },
-    "HiddenUnread": { "file": "target/main.ts", "line": 16, "ref": "ts://@example/target/main.ts#Hidden.unread" }
+    "HiddenUnread": { "file": "target/main.ts", "line": 16 }
   }
 }

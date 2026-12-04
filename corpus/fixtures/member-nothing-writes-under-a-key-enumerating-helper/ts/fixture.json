@@ -2,8 +2,7 @@
   "symbols": {
     "HttpTarget.body": {
       "file": "target/main.ts",
-      "line": 3,
-      "ref": "ts://@example/target/main.ts#HttpTarget.body"
+      "line": 3
     },
     "HttpTarget.uri": {
       "file": "target/main.ts",

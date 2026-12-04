@@ -2,7 +2,8 @@
   "symbols": {
     "Holder.hidden": {
       "file": "target/main.ts",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/target/main.ts#Holder.#hidden"
     },
     "Holder.shown": {
       "file": "target/main.ts",

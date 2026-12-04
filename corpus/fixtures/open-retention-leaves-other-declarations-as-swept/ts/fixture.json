@@ -2,7 +2,8 @@
   "symbols": {
     "FakeContext": {
       "file": "target/src/fake.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/fake.ts#FakeContext"
     },
     "FakeContext.state": {
       "file": "target/src/fake.ts",
@@ -14,7 +15,8 @@
     },
     "ContextLike": {
       "file": "target/src/sound.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/sound.ts#ContextLike"
     }
   }
 }

@@ -10,11 +10,13 @@
     },
     "make": {
       "file": "target/main.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/main.ts#make"
     },
     "save": {
       "file": "target/main.ts",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/target/main.ts#save"
     }
   }
 }

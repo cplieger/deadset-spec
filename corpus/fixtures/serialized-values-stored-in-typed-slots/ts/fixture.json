@@ -22,8 +22,7 @@
     },
     "UnsentNote": {
       "file": "target/main.ts",
-      "line": 38,
-      "ref": "ts://@example/target/main.ts#Unsent.note"
+      "line": 38
     }
   }
 }
