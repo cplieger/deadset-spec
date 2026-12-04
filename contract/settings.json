@@ -382,6 +382,17 @@
       }
     },
     {
+      "key": "reporters.finite",
+      "role": "setting",
+      "owner": "product",
+      "read_by": ["go", "ts"],
+      "delivered": ["go", "ts"],
+      "default": false,
+      "value": {
+        "type": "boolean"
+      }
+    },
+    {
       "key": "reporters.fail_on",
       "role": "setting",
       "owner": "product",

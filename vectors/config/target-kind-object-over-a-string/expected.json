@@ -36,6 +36,7 @@
     "sort": "position",
     "cascade": "roots",
     "max_findings": 0,
+    "finite": false,
     "fail_on": "deny"
   },
   "providers": {
@@ -88,6 +89,7 @@
     "reporters.sort": "default",
     "reporters.cascade": "default",
     "reporters.max_findings": "default",
+    "reporters.finite": "default",
     "reporters.fail_on": "default",
     "providers.analyzers": "default",
     "ts.test_files": "default",

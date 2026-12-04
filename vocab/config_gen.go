@@ -113,6 +113,7 @@ const (
 	KeyReportersSort              Key = "reporters.sort"
 	KeyReportersCascade           Key = "reporters.cascade"
 	KeyReportersMaxFindings       Key = "reporters.max_findings"
+	KeyReportersFinite            Key = "reporters.finite"
 	KeyReportersFailOn            Key = "reporters.fail_on"
 	KeyProviders                  Key = "providers"
 	KeyProvidersAnalyzers         Key = "providers.analyzers"
@@ -371,6 +372,15 @@ var configKeys = []ConfigKey{
 		Default:   `0`,
 		Value:     `{"type":"integer","minimum":0,"maximum":9007199254740991}`,
 		Option:    "max-findings",
+	},
+	{
+		Key:       KeyReportersFinite,
+		Role:      RoleSetting,
+		Owner:     "product",
+		ReadBy:    []Language{Go, TS},
+		Delivered: []Language{Go, TS},
+		Default:   `false`,
+		Value:     `{"type":"boolean"}`,
 	},
 	{
 		Key:       KeyReportersFailOn,

@@ -49,6 +49,7 @@
     "sort": "size",
     "cascade": "roots",
     "max_findings": 200,
+    "finite": false,
     "fail_on": "warn"
   },
   "providers": {
@@ -139,6 +140,7 @@
     "reporters.sort": "repository: repository.json",
     "reporters.cascade": "repository: repository.json",
     "reporters.max_findings": "repository: repository.json",
+    "reporters.finite": "repository: repository.json",
     "reporters.fail_on": "repository: repository.json",
     "providers.analyzers": "repository: repository.json",
     "ts.test_files": "repository: repository.json",

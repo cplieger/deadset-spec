@@ -49,6 +49,7 @@
     "sort": "size",
     "cascade": "roots",
     "max_findings": 200,
+    "finite": false,
     "fail_on": "warn"
   },
   "providers": {

@@ -296,6 +296,12 @@
           "x-owner": "product",
           "x-delivered": false
         },
+        "finite": {
+          "description": "Whether the rendering the run writes keeps a positive max_findings. deadset sets it to true for every analyzer it runs when its own max_findings is positive, because it applies that maximum to the merged report alone. While it is true, and wherever an analyzer's own max_findings is positive, the published-API ceiling of grammar/analysis/confidence.md does not apply, so a finite report selects and answers its findings as it would without the ceiling. The default is false.",
+          "type": "boolean",
+          "default": false,
+          "x-owner": "product"
+        },
         "fail_on": {
           "description": "The lowest severity at which a finding fails the run: deny, the default, fails only on a deny finding; warn fails on a warn or deny finding; allow fails on the same findings as warn, because a finding at allow is withheld. The committed form of the invocation's fail-on option, which outranks it.",
           "type": "string",
