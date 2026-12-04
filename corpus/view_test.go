@@ -208,3 +208,97 @@ func TestAFixtureIsJudgedAtPossibleAndInItsDefaultView(t *testing.T) {
 		})
 	}
 }
+
+// factsFixture is viewFixture with one schema record expected live, the way
+// proto-reader-withholds-rpc expects a possible service the default withholds.
+func factsFixture() *Fixture {
+	fixture := viewFixture()
+	line := 1
+	fixture.Renderings["go"].Manifest.Symbols["Hint"] = ManifestPosition{File: "target/main.go", Line: &line, Ref: "proto://v1#PingRequest.trace_hint"}
+	fixture.Expect.Facts = []FactRow{{Symbol: "Hint", Role: "schema", Schema: "proto://v1#PingRequest.trace_hint", State: "live"}}
+	return fixture
+}
+
+// factsAt is the proto reader example's facts document with its trace_hint
+// record dead at confidence, or live with no finding where confidence is "".
+func factsAt(t *testing.T, confidence string) []byte {
+	t.Helper()
+	data, err := spec.Examples.ReadFile("examples/facts/proto-reader.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(data, &doc); err != nil {
+		t.Fatal(err)
+	}
+	for _, one := range doc["bindings"].([]any) {
+		binding := one.(map[string]any)
+		if binding["symbol"] != "proto://v1#PingRequest.trace_hint" {
+			continue
+		}
+		if confidence == "" {
+			binding["state"] = "live"
+			delete(binding, "finding")
+			continue
+		}
+		finding := binding["finding"].(map[string]any)
+		finding["confidence"], finding["reachability_class"] = confidence, confidence
+	}
+	out, err := json.Marshal(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
+// TestAFixturesFactsAreAnsweredInItsThresholdView runs a fixture expecting a
+// record live through an analyzer that publishes it dead at possible: the
+// fixture passes only where the record's finding lies below the default
+// minimum and the default run publishes it live with no finding, as schemas.20
+// states, and fails when the default run publishes it dead, or the possible
+// run's dead record is one the default does not withhold.
+func TestAFixturesFactsAreAnsweredInItsThresholdView(t *testing.T) {
+	clean, err := spec.Examples.ReadFile("examples/reports/clean.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	answering := func(atPossible, atDefault []byte) func(context.Context, string, []string) ([]byte, string, int) {
+		return func(_ context.Context, _ string, args []string) ([]byte, string, int) {
+			written := atDefault
+			for _, arg := range args {
+				if config, ok := strings.CutPrefix(arg, "--config="); ok {
+					if data, _ := os.ReadFile(config); strings.Contains(string(data), `"min_confidence":"possible"`) {
+						written = atPossible
+					}
+				}
+			}
+			for _, arg := range args {
+				if name, ok := strings.CutPrefix(arg, "--report="); ok {
+					_ = os.WriteFile(name, clean, 0o600)
+				}
+				if name, ok := strings.CutPrefix(arg, "--facts="); ok {
+					_ = os.WriteFile(name, written, 0o600)
+				}
+			}
+			return nil, "", 0
+		}
+	}
+	live := factsAt(t, "")
+	for _, tc := range []struct {
+		name                  string
+		atPossible, atDefault []byte
+		want                  string
+	}{
+		{name: "live_in_both_views", atPossible: live, atDefault: live, want: Pass},
+		{name: "a_possible_record_the_default_withholds", atPossible: factsAt(t, "possible"), atDefault: live, want: Pass},
+		{name: "a_probable_record_the_default_publishes_live", atPossible: factsAt(t, "probable"), atDefault: live, want: Fail},
+		{name: "dead_in_the_default_view", atPossible: factsAt(t, "possible"), atDefault: factsAt(t, "possible"), want: Fail},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r := &runner{analyzer: Analyzer{Language: "go", InProcess: answering(tc.atPossible, tc.atDefault)}, rows: map[string]bool{}}
+			if got := r.answerFixture(t.Context(), factsFixture()); got.Result != tc.want {
+				t.Errorf("answerFixture(%s) = %+v, want %s", tc.name, got, tc.want)
+			}
+		})
+	}
+}

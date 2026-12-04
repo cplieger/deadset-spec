@@ -1,12 +1,14 @@
 package corpus
 
 import (
+	"encoding/json"
 	"fmt"
 	"maps"
 	"path"
 	"slices"
 	"strings"
 
+	"github.com/cplieger/deadset-spec/v8/facts"
 	"github.com/cplieger/deadset-spec/v8/vocab"
 )
 
@@ -256,4 +258,62 @@ func heldBy(rows []HeldRow, load func(name string) (*Fixture, error), language s
 		byFixture[row.Fixture] = append(byFixture[row.Fixture], row)
 	}
 	return byFixture, nil
+}
+
+// factsViewOf is the facts document a run under the minimum publishes, derived
+// from the possible run's: each binding as it is, but a schema record dead with
+// a finding below the minimum, which is published live with no finding
+// (grammar/analysis/schemas.md schemas.20), each binding spelled as its JSON.
+func factsViewOf(doc *facts.Document, minimum string) ([]string, error) {
+	spelled := make([]string, 0, len(doc.Bindings))
+	for i := range doc.Bindings {
+		binding := doc.Bindings[i]
+		if binding.Role == facts.RoleSchema && binding.State == facts.StateDead && binding.Finding != nil &&
+			classRank[string(binding.Finding.Confidence)] < classRank[minimum] {
+			binding.State, binding.Finding = facts.StateLive, nil
+		}
+		data, err := json.Marshal(&binding)
+		if err != nil {
+			return nil, err
+		}
+		spelled = append(spelled, string(data))
+	}
+	return spelled, nil
+}
+
+// factsViewDifference is how the threshold run's facts document differs from
+// the one the possible run's implies at that minimum, or "". A fixture naming
+// no facts has neither document and compares nothing.
+func factsViewDifference(first, view *facts.Document, minimum string) string {
+	if first == nil && view == nil {
+		return ""
+	}
+	if first == nil || view == nil {
+		return "the run under the minimum and the run at possible do not both write a facts document"
+	}
+	if minimum == "" {
+		minimum = defaultMinimum
+	}
+	want, err := factsViewOf(first, minimum)
+	if err != nil {
+		return err.Error()
+	}
+	got, err := factsViewOf(view, string(vocab.Possible))
+	if err != nil {
+		return err.Error()
+	}
+	var held []string
+	if difference := multisetDifference(want, got, func(s string) string { return s }); difference != "" {
+		held = append(held, "bindings: "+difference)
+	}
+	if first.Evaluated != view.Evaluated {
+		held = append(held, fmt.Sprintf("evaluated %t at possible and %t under the minimum", first.Evaluated, view.Evaluated))
+	}
+	if difference := multisetDifference(generatedSpellings(first.Generated), generatedSpellings(view.Generated), func(s string) string { return s }); difference != "" {
+		held = append(held, "generated: "+difference)
+	}
+	if len(held) == 0 {
+		return ""
+	}
+	return "the facts the run under the minimum publishes differ from those the run at possible shows there: " + strings.Join(held, "; ")
 }

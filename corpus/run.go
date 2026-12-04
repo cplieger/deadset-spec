@@ -382,7 +382,7 @@ func (r *runner) viewPhase(ctx context.Context, at *scratch, expect *Expectation
 	if err != nil {
 		return nil, nil, err
 	}
-	return view, []string{viewDifference(first.report, view.report, minimum)}, nil
+	return view, []string{viewDifference(first.report, view.report, minimum), factsViewDifference(first.facts, view.facts, minimum)}, nil
 }
 
 // prepare writes the rendering, the configuration document and the scope
@@ -435,7 +435,7 @@ func (r *runner) fixtureResult(fixture *Fixture, sites map[string]Site, first, v
 	}
 	for _, message := range []string{
 		edgeDifferences(expect, manifest, sides, first.report),
-		factsDifferences(expect, manifest, r.analyzer.Language, first.facts),
+		factsDifferences(expect, manifest, r.analyzer.Language, view.facts),
 		notBuiltDifference(manifest, first.report),
 		skipDifferences(expect, manifest, first.report),
 		noteDifferences(expect, first.report),
@@ -706,13 +706,13 @@ func (r *runner) analyze(ctx context.Context, at *scratch, phase string, withRet
 }
 
 // report runs the analyze verb and decodes the report it wrote, held to the
-// report schema, and, in the first analysis of a fixture naming facts, the
-// facts document it wrote, held to the facts schema, and the report and exit
-// code to those of an analysis without --facts.
+// report schema, and, in the first and the view analysis of a fixture naming
+// facts, the facts document it wrote, held to the facts schema, with the first
+// analysis's report and exit code held to those of an analysis without --facts.
 func (r *runner) report(ctx context.Context, at *scratch, phase string, into *analysis) error {
 	name := filepath.Join(at.dir, phase+".report.json")
 	args := append([]string{verbAnalyze}, append(at.options(), "--report="+name)...)
-	asked := at.facts && phase == "first"
+	asked := at.facts && (phase == "first" || phase == "view")
 	factsName := filepath.Join(at.dir, phase+".facts.json")
 	if asked {
 		args = append(args, "--facts="+factsName)
@@ -743,6 +743,9 @@ func (r *runner) report(ctx context.Context, at *scratch, phase string, into *an
 	}
 	if into.facts, err = facts.Decode(data); err != nil {
 		return fixtureError("the %s facts document: %v", phase, err)
+	}
+	if phase != "first" {
+		return nil
 	}
 	return r.sameWithoutFacts(ctx, at, written, code)
 }
