@@ -1,0 +1,77 @@
+{
+  "name": "declaration-file-types-named-only-by-dead-code",
+  "description": "A reference a declaration file's declaration makes is made by the source declaration it types, so a type the declaration file names is live only while that source declaration is. The options interface typed only on a source export nothing imports, and the shape interface typed only on a source module nothing imports, are reported with their files, as they are when the same program is written in TypeScript; the dead source export and the unreached source module are reported too, and the declaration files themselves are not.",
+  "languages": [
+    "ts"
+  ],
+  "target_kind": "application",
+  "entry_files": [
+    "main.ts"
+  ],
+  "rules": [
+    "references-ts.45"
+  ],
+  "expect": [
+    {
+      "symbol": "view",
+      "report": "none"
+    },
+    {
+      "symbol": "spare",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
+    },
+    {
+      "symbol": "optionsFile",
+      "report": "DS1602",
+      "confidence": "probable",
+      "reachability_class": "certain",
+      "symbol_kind": "file"
+    },
+    {
+      "symbol": "Options",
+      "report": "DS1201",
+      "confidence": "probable",
+      "reachability_class": "certain",
+      "symbol_kind": "interface"
+    },
+    {
+      "symbol": "shapeFile",
+      "report": "DS1602",
+      "confidence": "probable",
+      "reachability_class": "certain",
+      "symbol_kind": "file"
+    },
+    {
+      "symbol": "Shape",
+      "report": "DS1201",
+      "confidence": "probable",
+      "reachability_class": "certain",
+      "symbol_kind": "interface"
+    },
+    {
+      "symbol": "lonely",
+      "report": "DS1602",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "file"
+    },
+    {
+      "symbol": "area",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
+    },
+    {
+      "symbol": "declaredSpare",
+      "report": "none"
+    },
+    {
+      "symbol": "declaredArea",
+      "report": "none"
+    }
+  ]
+}

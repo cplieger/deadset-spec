@@ -111,6 +111,8 @@
     "declaration-file-beside-a-commonjs-module",
     "declaration-file-beside-a-javascript-module",
     "declaration-file-beside-an-esm-module",
+    "declaration-file-renaming-the-exports-it-types",
+    "declaration-file-types-named-only-by-dead-code",
     "declaration-per-platform-no-edge-names",
     "declarations-merged-with-outside-ones",
     "declared-configuration-of-a-tested-command",
