@@ -102,7 +102,7 @@ func Run(ctx context.Context, fsys fs.FS, analyzer Analyzer, options Options) (*
 	if err != nil {
 		return nil, err
 	}
-	rules, err := ReadRules()
+	rules, err := ReadRules(&doc.Rules)
 	if err != nil {
 		return nil, err
 	}

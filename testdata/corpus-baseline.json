@@ -302,6 +302,7 @@
     "keyof-parameter-of-any-function",
     "keyof-through-a-base-class",
     "lefthook-script-named-by-its-key",
+    "linkname-remote-function-and-dead-neighbor",
     "load-in-dead-function",
     "local-constant-and-type",
     "logging-context-is-no-logged-value",
@@ -737,7 +738,8 @@
     "report",
     "retained_by",
     "symbol",
-    "symbol_kind"
+    "symbol_kind",
+    "witnesses"
   ],
   "details_members": [
     "dependency_class",

@@ -11,11 +11,11 @@
   "expect": [
     {
       "symbol": "AFile",
-      "report": "none"
+      "report": "none", "witnesses": ["references-ts.37"]
     },
     {
       "symbol": "BFile",
-      "report": "none"
+      "report": "none", "witnesses": ["references-ts.37"]
     },
     {
       "symbol": "RunnerFile",

@@ -34,6 +34,7 @@ const (
 
 // Document is corpus/corpus.json.
 type Document struct {
+	Rules         RuleIndex         `json:"rules"`
 	Runner        map[string]string `json:"runner"`
 	Description   string            `json:"description"`
 	CorpusVersion string            `json:"corpus_version"`
@@ -42,6 +43,36 @@ type Document struct {
 	Vocabularies  Vocabularies      `json:"vocabularies"`
 	SubjectShapes SubjectShapes     `json:"subject_shapes"`
 }
+
+// RuleIndex classifies every rule the analysis pages state: liveness and
+// not_liveness map each rule id to the languages that follow it, and uncited
+// names why a rule no fixture witnesses or cites is not pinned.
+type RuleIndex struct {
+	Liveness    map[string][]string `json:"liveness"`
+	NotLiveness map[string][]string `json:"not_liveness"`
+	Uncited     map[string]Uncited  `json:"uncited"`
+	Description string              `json:"description"`
+}
+
+// Uncited is why one rule is pinned by no fixture, with the evidence its class
+// names: the command-line vector of a refusal-only rule, the ledger row of a
+// witness-owed one, and the limit and the product tests of one the runner cannot
+// render.
+type Uncited struct {
+	Class  string   `json:"class"`
+	Vector string   `json:"vector,omitempty"`
+	Ledger string   `json:"ledger,omitempty"`
+	Limit  string   `json:"limit,omitempty"`
+	Tests  []string `json:"tests,omitempty"`
+}
+
+// The classes of an uncited rule.
+const (
+	UncitedDefinesATerm       = "defines-a-term"
+	UncitedRefusalOnly        = "refusal-only"
+	UncitedWitnessOwed        = "witness-owed"
+	UncitedRunnerCannotRender = "runner-cannot-render"
+)
 
 // Layout is where the parts of a fixture live. Renderings maps each language to
 // its rendering's form: a name ending in a slash is a directory, any other a txtar
@@ -229,6 +260,7 @@ type Row struct {
 	Configurations    []string   `json:"configurations"`
 	RetainedBy        []string   `json:"retained_by"`
 	Beside            []Beside   `json:"beside"`
+	Witnesses         []string   `json:"witnesses"`
 }
 
 // Beside is one entry a stale-suppression record's message names after its codes

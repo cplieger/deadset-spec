@@ -1,0 +1,15 @@
+{
+  "name": "linkname-remote-function-and-dead-neighbor",
+  "description": "A function or a variable a //go:linkname directive names is a root at both ends: the one-name form roots the declaration it names, and the two-name form roots its local declaration and the remote declaration its qualified name names in another package of the program, a function and a variable each, though no reference the type checker sees reaches any of them. A private function beside them that nothing names is reported.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "rules": ["roots.30"],
+  "expect": [
+    { "symbol": "impl", "report": "none", "witnesses": ["roots.30"] },
+    { "symbol": "total", "report": "none", "witnesses": ["roots.30"] },
+    { "symbol": "counter", "report": "none", "witnesses": ["roots.30"] },
+    { "symbol": "pull", "report": "none", "witnesses": ["roots.30"] },
+    { "symbol": "shared", "report": "none", "witnesses": ["roots.30"] },
+    { "symbol": "neighbor", "report": "DS1002", "confidence": "certain", "reachability_class": "certain", "symbol_kind": "function", "liveness_relation": "reference-counting" }
+  ]
+}

@@ -1,6 +1,6 @@
 # Roots
 
-Rules `roots.1` to `roots.29` of [the analysis](../analysis.md). A rule is cited by its id, which is never reused for another rule.
+Rules `roots.1` to `roots.31` of [the analysis](../analysis.md). A rule is cited by its id, which is never reused for another rule.
 
 **roots.1** A root is live without a reference. Beside the roots `roots.patterns` and `ts.entry_files` configure, the entry points a manifest names and a library's published API, the TypeScript analysis marks the roots below, and the Go analysis those of the subsections whose title names Go. A root that names a file roots the file's top level and everything its export table names, a re-export walked to the declaration it carries, and is live under both liveness relations, because a program the project runs loads it.
 
@@ -79,3 +79,9 @@ Rules `roots.1` to `roots.29` of [the analysis](../analysis.md). A rule is cited
 **roots.28** A declaration whose doc comment holds a line that opens with `swagger:` is a root, and so is every field of a struct type it declares, an anonymous struct's fields included, because the go-swagger generator reads each one.
 
 **roots.29** A function or a method whose doc comment holds a line that opens with the swag annotation `@Router` followed by a space or a tab, in a line comment or a block comment, is a root, because swag reads the API operation the comment documents from the declaration whatever calls it.
+
+## Go linker names
+
+**roots.30** A function or a variable that a `//go:linkname` directive names, in a Go file that imports `"unsafe"`, is a root: the local name of the one-name form, `//go:linkname local`, and of the two-name form, `//go:linkname local importpath.name`, and, in the two-name form, the declaration its qualified name names wherever the program holds that package, because the linker joins the two by symbol name outside the type checker's view. The compiler refuses the directive in a file that does not import `"unsafe"`, so such a directive roots nothing.
+
+**roots.31** A function, not a method, whose doc comment holds an `//export` directive naming it, in a Go file that imports `"C"`, is a root, because C code calls it by that name.

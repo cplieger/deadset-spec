@@ -2,6 +2,7 @@ package corpus
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"maps"
@@ -32,7 +33,36 @@ func plantedCorpus(files fstest.MapFS) fstest.MapFS {
 		}
 		files[name] = &fstest.MapFile{Data: data}
 	}
+	files[DocumentPath] = &fstest.MapFile{Data: plantedDocument()}
 	return files
+}
+
+// plantedDocument is corpus.json with every rule listed as witness-owed, so a
+// planted tree, whose fixtures pin no rule of the real corpus, is held to its
+// fixture checks alone.
+func plantedDocument() []byte {
+	data, err := spec.Corpus.ReadFile(DocumentPath)
+	if err != nil {
+		panic(err)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(data, &doc); err != nil {
+		panic(err)
+	}
+	ids, err := ruleIDs()
+	if err != nil {
+		panic(err)
+	}
+	uncited := map[string]any{}
+	for _, id := range ids {
+		uncited[id] = map[string]any{"class": UncitedWitnessOwed, "ledger": "planted"}
+	}
+	doc["rules"].(map[string]any)["uncited"] = uncited
+	out, err := json.Marshal(doc)
+	if err != nil {
+		panic(err)
+	}
+	return out
 }
 
 // checkPlanted is every defect Check names in a planted tree, joined.

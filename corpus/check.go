@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 
+	spec "github.com/cplieger/deadset-spec/v8"
 	"github.com/cplieger/deadset-spec/v8/suppress"
 	"github.com/cplieger/deadset-spec/v8/vocab"
 )
@@ -49,7 +50,11 @@ func Check(fsys fs.FS) []error {
 	if err != nil {
 		return []error{err}
 	}
-	rules, err := ReadRules()
+	rules, err := ReadRules(&doc.Rules)
+	if err != nil {
+		return []error{err}
+	}
+	ids, err := ruleIDs()
 	if err != nil {
 		return []error{err}
 	}
@@ -80,7 +85,18 @@ func Check(fsys fs.FS) []error {
 			fixtures = append(fixtures, *fixture)
 		}
 	}
-	return append(errs, checkCoverage(fixtures, rules)...)
+	errs = append(errs, checkCoverage(fixtures, rules)...)
+	return append(errs, checkRuleIndex(fixtures, &doc.Rules, ids, cliVectorExists)...)
+}
+
+// cliVectorExists reports whether the vectors tree holds the command-line vector
+// of that name, one directory below vectors/cli.
+func cliVectorExists(name string) bool {
+	if !fs.ValidPath(name) || strings.Contains(name, "/") {
+		return false
+	}
+	info, err := fs.Stat(spec.Vectors, path.Join("vectors/cli", name))
+	return err == nil && info.IsDir()
 }
 
 // environment is what the fixture checks read from the Contract and the

@@ -27,7 +27,7 @@
     },
     {
       "symbol": "CiReporter.inject",
-      "report": "none"
+      "report": "none", "witnesses": ["references-ts.43"]
     },
     {
       "symbol": "CiReporter.onMutationTestingPlanReady",

@@ -9,8 +9,8 @@
   ],
   "target_kind": "application",
   "expect": [
-    { "symbol": "JoinedFile", "report": "none" },
-    { "symbol": "ResolvedFile", "report": "none" },
+    { "symbol": "JoinedFile", "report": "none", "witnesses": ["references-ts.2"] },
+    { "symbol": "ResolvedFile", "report": "none", "witnesses": ["references-ts.2"] },
     {
       "symbol": "idle",
       "report": "DS1002",

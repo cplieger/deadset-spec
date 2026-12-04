@@ -1,0 +1,58 @@
+The Go rendering: a command linking two packages, one naming its own function
+and variable for the linker in the one-name form, the other joining a body-less
+function and a variable to the first package's declarations in the two-name
+form, and a private function nothing names.
+
+-- fixture.json --
+{
+  "symbols": {
+    "impl": { "file": "target/a/a.go", "line": 7 },
+    "total": { "file": "target/a/a.go", "line": 10 },
+    "counter": { "file": "target/a/a.go", "line": 13 },
+    "neighbor": { "file": "target/a/a.go", "line": 16, "ref": "go://example.com/target/a#neighbor" },
+    "pull": { "file": "target/b/b.go", "line": 7 },
+    "shared": { "file": "target/b/b.go", "line": 10 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target links the two packages.
+package main
+
+import (
+	_ "example.com/target/a"
+	_ "example.com/target/b"
+)
+
+func main() {}
+-- target/a/a.go --
+// Package a names a function and a variable for the linker.
+package a
+
+import _ "unsafe"
+
+//go:linkname impl
+func impl() int { return 1 }
+
+//go:linkname total
+var total int
+
+// counter is joined by package b's directive.
+var counter int
+
+// neighbor is named by nothing.
+func neighbor() {}
+-- target/b/b.go --
+// Package b joins its declarations to package a's.
+package b
+
+import _ "unsafe"
+
+//go:linkname pull example.com/target/a.impl
+func pull() int
+
+//go:linkname shared example.com/target/a.counter
+var shared int

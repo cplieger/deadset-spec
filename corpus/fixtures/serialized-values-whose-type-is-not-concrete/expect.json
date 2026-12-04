@@ -14,7 +14,7 @@
       "report": "none",
       "retained_by": [
         "serialization-contract"
-      ]
+      ], "witnesses": ["references-ts.41"]
     },
     {
       "symbol": "Frozen.id",

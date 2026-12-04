@@ -29,7 +29,9 @@
       "report": {
         "file": "contract/kinds.json",
         "field": "kinds[].code",
-        "also": ["none"],
+        "also": [
+          "none"
+        ],
         "description": "The code of a live issue kind, or the literal none for a subject that must not be reported."
       },
       "retained_by": {
@@ -81,9 +83,26 @@
   },
   "subject_shapes": {
     "description": "Which shape each subject of a finding has, drawn from the symbol.kind vocabulary of contract/finding.schema.json, because the shape is what decides whether the suppression phase below applies to an expectation about that subject. A part is a piece of one declaration, judged by no liveness relation of its own and suppressed through the declaration its reference names, an import binding being a piece of its file whose reference is its own. A dependency is a row of a module file or a manifest that a dependency kind reports, judged by no liveness relation and bound by an ignore entry naming its reference and the file that declares it, never by an inline directive. A row is any other record of a document rather than a thing the program declares, judged by no relation and bound by no suppression, because a suppression record names a declaration or a dependency row. Every other kind is a declaration, suppressed at its own position, and is named by none of the lists: a kind these lists leave out is one. Every kind the finding schema lists as carrying no liveness relation is named by one of the three lists.",
-    "part": ["case", "import", "parameter", "receiver", "result", "statement", "store"],
-    "dependency": ["dependency", "module-directive"],
-    "row": ["configured-declaration", "edge", "file", "root", "suppression"]
+    "part": [
+      "case",
+      "import",
+      "parameter",
+      "receiver",
+      "result",
+      "statement",
+      "store"
+    ],
+    "dependency": [
+      "dependency",
+      "module-directive"
+    ],
+    "row": [
+      "configured-declaration",
+      "edge",
+      "file",
+      "root",
+      "suppression"
+    ]
   },
   "runner": {
     "description": "What an analyzer does with a fixture, stated so that two analyzers sharing no code answer it the same way.",
@@ -97,5 +116,1920 @@
     "suppression_phase": "The phase runs for every expectation whose report is a code about a subject the subject_shapes block above names a declaration, a part of one or a dependency, and for no other expectation, because contract/grammar/suppression.md binds a record to a declaration or to a dependency row: a part is suppressed through the declaration its reference names, a dependency through the entry naming its own reference, and a row reports a record of a document and no declaration, so no record can bind to it and the remedy for such a finding is the change it names or the severity the configuration gives its code. For the expectations the phase applies to, the analyzer writes the reported finding into the rendering's ignore file in the documented form, runs again over the same scratch copy, and must produce no finding at that position and no stale-suppression finding for the entry. Both languages run the same two phases, so a divergence in matching or scoping is a conformance failure.",
     "capabilities": "A declared gap names one code row of one fixture: the fixture, the row's logical name, the row's report code and the rule of the analysis pages that states the finding, one the fixture cites and the product's language follows. The runner admits it only where the results record of the product's last tagged release, handed to the run, already lacked that finding, in a fixture that record marks pending or a row it reports as the same gap, so no row the tagged release passed or failed becomes a gap. An admitted gap reports its row as a gap only where the analysis is clean and holds no finding at the row's site; a row it names that the analyzer answers as written fails, and so does a finding at the site under any code or confidence. A none row, a retention class and a fixture-level member admit no gap.",
     "results": "Each fixture ends as pass, gap or fail. An expectation the analyzer neither answers nor declares a gap for is a fail, never a silence. The run's result is fail when any fixture fails; otherwise it is diagnostic when the run answered a selection of fixtures rather than every fixture of its language, or answered none, and a diagnostic result is never a release pass; otherwise it is pass."
+  },
+  "rules": {
+    "description": "Every rule the analysis pages state, the index page contract/grammar/analysis.md among them, by its id. liveness lists each rule that adds a root, a use or a retention, as analysis.1 names them, and not_liveness every other rule, each with its language scope: the languages that follow it, which a fixture citing it lists no language outside of. A rule is in exactly one of the two. A liveness rule is pinned in a language of its scope only by a none row of a fixture listing that language whose witnesses member names it, reviewed as a row whose answer depends on that rule; any other rule is pinned by a fixture citing it. uncited lists every rule not so pinned in full, and no rule that is, each under one class: defines-a-term, a rule that names a term or a structure the other rules use and decides no answer of its own; refusal-only, a rule whose one outcome is a failure a command-line vector pins, named by vector; witness-owed, a rule whose witness no fixture holds yet, named by the ledger row that owes it; runner-cannot-render, a rule no rendering can exercise, with the limit that stops the runner and the product tests that pin it instead. A liveness rule is listed only as witness-owed or runner-cannot-render.",
+    "liveness": {
+      "bindings.11": [
+        "go",
+        "ts"
+      ],
+      "bindings.12": [
+        "go",
+        "ts"
+      ],
+      "bindings.13": [
+        "go",
+        "ts"
+      ],
+      "bindings.14": [
+        "go",
+        "ts"
+      ],
+      "bindings.15": [
+        "go",
+        "ts"
+      ],
+      "bindings.16": [
+        "go",
+        "ts"
+      ],
+      "bindings.17": [
+        "go",
+        "ts"
+      ],
+      "confidence.16": [
+        "go",
+        "ts"
+      ],
+      "confidence.17": [
+        "go",
+        "ts"
+      ],
+      "confidence.18": [
+        "go",
+        "ts"
+      ],
+      "confidence.19": [
+        "go",
+        "ts"
+      ],
+      "conventions.10": [
+        "ts"
+      ],
+      "conventions.11": [
+        "ts"
+      ],
+      "conventions.12": [
+        "ts"
+      ],
+      "conventions.13": [
+        "ts"
+      ],
+      "conventions.14": [
+        "ts"
+      ],
+      "conventions.2": [
+        "ts"
+      ],
+      "conventions.3": [
+        "ts"
+      ],
+      "conventions.4": [
+        "ts"
+      ],
+      "conventions.5": [
+        "ts"
+      ],
+      "conventions.6": [
+        "ts"
+      ],
+      "conventions.7": [
+        "ts"
+      ],
+      "conventions.8": [
+        "ts"
+      ],
+      "conventions.9": [
+        "ts"
+      ],
+      "matrix.4": [
+        "go",
+        "ts"
+      ],
+      "matrix.5": [
+        "go",
+        "ts"
+      ],
+      "matrix.6": [
+        "go",
+        "ts"
+      ],
+      "program.17": [
+        "ts"
+      ],
+      "program.20": [
+        "ts"
+      ],
+      "program.22": [
+        "ts"
+      ],
+      "program.23": [
+        "ts"
+      ],
+      "program.24": [
+        "ts"
+      ],
+      "program.25": [
+        "ts"
+      ],
+      "program.33": [
+        "go",
+        "ts"
+      ],
+      "program.38": [
+        "ts"
+      ],
+      "program.7": [
+        "go"
+      ],
+      "program.8": [
+        "go"
+      ],
+      "references-go.1": [
+        "go"
+      ],
+      "references-go.10": [
+        "go"
+      ],
+      "references-go.11": [
+        "go"
+      ],
+      "references-go.12": [
+        "go"
+      ],
+      "references-go.13": [
+        "go"
+      ],
+      "references-go.14": [
+        "go"
+      ],
+      "references-go.15": [
+        "go"
+      ],
+      "references-go.16": [
+        "go"
+      ],
+      "references-go.2": [
+        "go"
+      ],
+      "references-go.3": [
+        "go"
+      ],
+      "references-go.4": [
+        "go"
+      ],
+      "references-go.5": [
+        "go"
+      ],
+      "references-go.6": [
+        "go"
+      ],
+      "references-go.7": [
+        "go"
+      ],
+      "references-go.8": [
+        "go"
+      ],
+      "references-go.9": [
+        "go"
+      ],
+      "references-ts.1": [
+        "ts"
+      ],
+      "references-ts.10": [
+        "ts"
+      ],
+      "references-ts.11": [
+        "ts"
+      ],
+      "references-ts.12": [
+        "ts"
+      ],
+      "references-ts.13": [
+        "ts"
+      ],
+      "references-ts.14": [
+        "ts"
+      ],
+      "references-ts.15": [
+        "ts"
+      ],
+      "references-ts.16": [
+        "ts"
+      ],
+      "references-ts.17": [
+        "ts"
+      ],
+      "references-ts.18": [
+        "ts"
+      ],
+      "references-ts.19": [
+        "ts"
+      ],
+      "references-ts.2": [
+        "ts"
+      ],
+      "references-ts.20": [
+        "ts"
+      ],
+      "references-ts.21": [
+        "ts"
+      ],
+      "references-ts.22": [
+        "ts"
+      ],
+      "references-ts.23": [
+        "ts"
+      ],
+      "references-ts.24": [
+        "ts"
+      ],
+      "references-ts.25": [
+        "ts"
+      ],
+      "references-ts.26": [
+        "ts"
+      ],
+      "references-ts.27": [
+        "ts"
+      ],
+      "references-ts.28": [
+        "ts"
+      ],
+      "references-ts.29": [
+        "ts"
+      ],
+      "references-ts.3": [
+        "ts"
+      ],
+      "references-ts.30": [
+        "ts"
+      ],
+      "references-ts.31": [
+        "ts"
+      ],
+      "references-ts.32": [
+        "ts"
+      ],
+      "references-ts.33": [
+        "ts"
+      ],
+      "references-ts.35": [
+        "ts"
+      ],
+      "references-ts.37": [
+        "ts"
+      ],
+      "references-ts.38": [
+        "ts"
+      ],
+      "references-ts.39": [
+        "ts"
+      ],
+      "references-ts.4": [
+        "ts"
+      ],
+      "references-ts.40": [
+        "ts"
+      ],
+      "references-ts.41": [
+        "ts"
+      ],
+      "references-ts.42": [
+        "ts"
+      ],
+      "references-ts.43": [
+        "ts"
+      ],
+      "references-ts.44": [
+        "ts"
+      ],
+      "references-ts.5": [
+        "ts"
+      ],
+      "references-ts.6": [
+        "ts"
+      ],
+      "references-ts.7": [
+        "ts"
+      ],
+      "references-ts.8": [
+        "ts"
+      ],
+      "references-ts.9": [
+        "ts"
+      ],
+      "roots.1": [
+        "go",
+        "ts"
+      ],
+      "roots.10": [
+        "ts"
+      ],
+      "roots.11": [
+        "ts"
+      ],
+      "roots.12": [
+        "ts"
+      ],
+      "roots.13": [
+        "ts"
+      ],
+      "roots.14": [
+        "ts"
+      ],
+      "roots.15": [
+        "ts"
+      ],
+      "roots.16": [
+        "ts"
+      ],
+      "roots.17": [
+        "ts"
+      ],
+      "roots.18": [
+        "ts"
+      ],
+      "roots.19": [
+        "ts"
+      ],
+      "roots.2": [
+        "ts"
+      ],
+      "roots.20": [
+        "ts"
+      ],
+      "roots.21": [
+        "ts"
+      ],
+      "roots.22": [
+        "ts"
+      ],
+      "roots.23": [
+        "ts"
+      ],
+      "roots.24": [
+        "ts"
+      ],
+      "roots.25": [
+        "go"
+      ],
+      "roots.26": [
+        "go"
+      ],
+      "roots.27": [
+        "go"
+      ],
+      "roots.28": [
+        "go"
+      ],
+      "roots.29": [
+        "go"
+      ],
+      "roots.3": [
+        "ts"
+      ],
+      "roots.30": [
+        "go"
+      ],
+      "roots.31": [
+        "go"
+      ],
+      "roots.4": [
+        "ts"
+      ],
+      "roots.5": [
+        "ts"
+      ],
+      "roots.6": [
+        "ts"
+      ],
+      "roots.7": [
+        "ts"
+      ],
+      "roots.8": [
+        "ts"
+      ],
+      "roots.9": [
+        "ts"
+      ],
+      "schemas.19": [
+        "proto"
+      ],
+      "schemas.2": [
+        "proto"
+      ],
+      "schemas.24": [
+        "proto"
+      ],
+      "schemas.5": [
+        "proto"
+      ],
+      "schemas.6": [
+        "proto"
+      ],
+      "schemas.7": [
+        "proto"
+      ],
+      "schemas.8": [
+        "proto"
+      ],
+      "tests.10": [
+        "go",
+        "ts"
+      ],
+      "tests.3": [
+        "go",
+        "ts"
+      ],
+      "tests.4": [
+        "go",
+        "ts"
+      ],
+      "tests.5": [
+        "go",
+        "ts"
+      ],
+      "tests.6": [
+        "go",
+        "ts"
+      ],
+      "tests.7": [
+        "go",
+        "ts"
+      ],
+      "tests.9": [
+        "go",
+        "ts"
+      ]
+    },
+    "not_liveness": {
+      "analysis.1": [
+        "go",
+        "ts"
+      ],
+      "analysis.2": [
+        "ts"
+      ],
+      "analysis.3": [
+        "go",
+        "ts"
+      ],
+      "bindings.1": [
+        "go",
+        "ts"
+      ],
+      "bindings.10": [
+        "go",
+        "ts"
+      ],
+      "bindings.18": [
+        "go",
+        "ts"
+      ],
+      "bindings.19": [
+        "go",
+        "ts"
+      ],
+      "bindings.2": [
+        "go",
+        "ts"
+      ],
+      "bindings.20": [
+        "go",
+        "ts"
+      ],
+      "bindings.3": [
+        "go",
+        "ts"
+      ],
+      "bindings.4": [
+        "go",
+        "ts"
+      ],
+      "bindings.5": [
+        "go",
+        "ts"
+      ],
+      "bindings.6": [
+        "go",
+        "ts"
+      ],
+      "bindings.7": [
+        "go",
+        "ts"
+      ],
+      "bindings.8": [
+        "go",
+        "ts"
+      ],
+      "bindings.9": [
+        "go",
+        "ts"
+      ],
+      "confidence.1": [
+        "go",
+        "ts"
+      ],
+      "confidence.10": [
+        "go"
+      ],
+      "confidence.11": [
+        "go"
+      ],
+      "confidence.12": [
+        "go"
+      ],
+      "confidence.13": [
+        "ts"
+      ],
+      "confidence.14": [
+        "go"
+      ],
+      "confidence.15": [
+        "go",
+        "ts"
+      ],
+      "confidence.2": [
+        "go",
+        "ts"
+      ],
+      "confidence.20": [
+        "ts"
+      ],
+      "confidence.21": [
+        "go"
+      ],
+      "confidence.22": [
+        "go",
+        "ts"
+      ],
+      "confidence.23": [
+        "go",
+        "ts"
+      ],
+      "confidence.24": [
+        "go",
+        "ts"
+      ],
+      "confidence.25": [
+        "ts"
+      ],
+      "confidence.26": [
+        "ts"
+      ],
+      "confidence.27": [
+        "ts"
+      ],
+      "confidence.28": [
+        "go",
+        "ts"
+      ],
+      "confidence.29": [
+        "go",
+        "ts"
+      ],
+      "confidence.3": [
+        "go",
+        "ts"
+      ],
+      "confidence.30": [
+        "go",
+        "ts"
+      ],
+      "confidence.31": [
+        "go",
+        "ts"
+      ],
+      "confidence.32": [
+        "go",
+        "ts"
+      ],
+      "confidence.33": [
+        "go",
+        "ts"
+      ],
+      "confidence.34": [
+        "go",
+        "ts"
+      ],
+      "confidence.35": [
+        "ts"
+      ],
+      "confidence.4": [
+        "go",
+        "ts"
+      ],
+      "confidence.5": [
+        "go",
+        "ts"
+      ],
+      "confidence.6": [
+        "go",
+        "ts"
+      ],
+      "confidence.7": [
+        "go",
+        "ts"
+      ],
+      "confidence.8": [
+        "go"
+      ],
+      "confidence.9": [
+        "go"
+      ],
+      "conventions.1": [
+        "ts"
+      ],
+      "fixability.1": [
+        "go",
+        "ts"
+      ],
+      "fixability.2": [
+        "go",
+        "ts"
+      ],
+      "fixability.3": [
+        "go"
+      ],
+      "fixability.4": [
+        "ts"
+      ],
+      "fixability.5": [
+        "go",
+        "ts"
+      ],
+      "fixability.6": [
+        "go",
+        "ts"
+      ],
+      "fixability.7": [
+        "go",
+        "ts"
+      ],
+      "matrix.1": [
+        "go"
+      ],
+      "matrix.2": [
+        "go"
+      ],
+      "matrix.3": [
+        "go"
+      ],
+      "notes.1": [
+        "go",
+        "ts"
+      ],
+      "notes.2": [
+        "go"
+      ],
+      "notes.3": [
+        "go"
+      ],
+      "notes.4": [
+        "ts"
+      ],
+      "notes.5": [
+        "ts"
+      ],
+      "notes.6": [
+        "ts"
+      ],
+      "notes.7": [
+        "ts"
+      ],
+      "notes.8": [
+        "go"
+      ],
+      "notes.9": [
+        "go"
+      ],
+      "program.1": [
+        "go",
+        "ts"
+      ],
+      "program.10": [
+        "go"
+      ],
+      "program.11": [
+        "ts"
+      ],
+      "program.12": [
+        "ts"
+      ],
+      "program.13": [
+        "ts"
+      ],
+      "program.14": [
+        "ts"
+      ],
+      "program.15": [
+        "ts"
+      ],
+      "program.16": [
+        "ts"
+      ],
+      "program.18": [
+        "ts"
+      ],
+      "program.19": [
+        "ts"
+      ],
+      "program.2": [
+        "go",
+        "ts"
+      ],
+      "program.21": [
+        "ts"
+      ],
+      "program.26": [
+        "ts"
+      ],
+      "program.27": [
+        "ts"
+      ],
+      "program.28": [
+        "ts"
+      ],
+      "program.29": [
+        "ts"
+      ],
+      "program.3": [
+        "ts"
+      ],
+      "program.30": [
+        "go",
+        "ts"
+      ],
+      "program.31": [
+        "go",
+        "ts"
+      ],
+      "program.32": [
+        "go"
+      ],
+      "program.34": [
+        "ts"
+      ],
+      "program.35": [
+        "ts"
+      ],
+      "program.36": [
+        "ts"
+      ],
+      "program.37": [
+        "ts"
+      ],
+      "program.39": [
+        "ts"
+      ],
+      "program.4": [
+        "go"
+      ],
+      "program.5": [
+        "go"
+      ],
+      "program.6": [
+        "go"
+      ],
+      "program.9": [
+        "go"
+      ],
+      "references-go.17": [
+        "go"
+      ],
+      "references-ts.34": [
+        "ts"
+      ],
+      "references-ts.36": [
+        "ts"
+      ],
+      "schemas.1": [
+        "proto"
+      ],
+      "schemas.10": [
+        "proto"
+      ],
+      "schemas.11": [
+        "proto"
+      ],
+      "schemas.12": [
+        "proto"
+      ],
+      "schemas.13": [
+        "proto"
+      ],
+      "schemas.14": [
+        "proto"
+      ],
+      "schemas.15": [
+        "proto"
+      ],
+      "schemas.16": [
+        "proto"
+      ],
+      "schemas.17": [
+        "proto"
+      ],
+      "schemas.18": [
+        "proto"
+      ],
+      "schemas.20": [
+        "proto"
+      ],
+      "schemas.21": [
+        "proto"
+      ],
+      "schemas.22": [
+        "proto"
+      ],
+      "schemas.23": [
+        "proto"
+      ],
+      "schemas.3": [
+        "proto"
+      ],
+      "schemas.4": [
+        "proto"
+      ],
+      "schemas.9": [
+        "proto"
+      ],
+      "setup-failures.1": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.10": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.11": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.12": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.13": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.14": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.15": [
+        "go"
+      ],
+      "setup-failures.2": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.3": [
+        "go"
+      ],
+      "setup-failures.4": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.5": [
+        "ts"
+      ],
+      "setup-failures.6": [
+        "ts"
+      ],
+      "setup-failures.7": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.8": [
+        "go",
+        "ts"
+      ],
+      "setup-failures.9": [
+        "go",
+        "ts"
+      ],
+      "tests.1": [
+        "go",
+        "ts"
+      ],
+      "tests.2": [
+        "go",
+        "ts"
+      ],
+      "tests.8": [
+        "go",
+        "ts"
+      ]
+    },
+    "uncited": {
+      "analysis.1": {
+        "class": "defines-a-term"
+      },
+      "analysis.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-analysis"
+      },
+      "analysis.3": {
+        "class": "runner-cannot-render",
+        "limit": "The runner copies a rendering it can read, and a file the runner can read stays readable to the analyzer: a mode of 0 leaves a file readable to root, the user the corpus jobs run as, and Windows has no such mode, so no rendering can hold a file the analyzer cannot open.",
+        "tests": [
+          "deadset-go internal/load/walk_unix_test.go TestDiscoverSortsEveryEntryKindBeforeOpeningIt",
+          "deadset-ts src/load/unreadable-source.test.ts"
+        ]
+      },
+      "bindings.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.15": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.16": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.17": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.18": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.19": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.20": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "bindings.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-bindings"
+      },
+      "confidence.1": {
+        "class": "defines-a-term"
+      },
+      "confidence.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.15": {
+        "class": "defines-a-term"
+      },
+      "confidence.16": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.17": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.18": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.19": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.20": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.21": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.22": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.23": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.24": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.25": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.26": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.27": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.28": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.29": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.30": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.31": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.32": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.33": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.34": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.35": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.7": {
+        "class": "defines-a-term"
+      },
+      "confidence.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "confidence.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-confidence"
+      },
+      "conventions.1": {
+        "class": "defines-a-term"
+      },
+      "conventions.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "conventions.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-conventions"
+      },
+      "fixability.1": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-fixability"
+      },
+      "fixability.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-fixability"
+      },
+      "fixability.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-fixability"
+      },
+      "fixability.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-fixability"
+      },
+      "fixability.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-fixability"
+      },
+      "fixability.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-fixability"
+      },
+      "fixability.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-fixability"
+      },
+      "matrix.1": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-matrix"
+      },
+      "matrix.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-matrix"
+      },
+      "matrix.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-matrix"
+      },
+      "matrix.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-matrix"
+      },
+      "matrix.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-matrix"
+      },
+      "matrix.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-matrix"
+      },
+      "notes.1": {
+        "class": "defines-a-term"
+      },
+      "notes.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-notes"
+      },
+      "notes.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-notes"
+      },
+      "notes.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-notes"
+      },
+      "notes.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-notes"
+      },
+      "notes.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-notes"
+      },
+      "notes.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-notes"
+      },
+      "notes.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-notes"
+      },
+      "notes.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-notes"
+      },
+      "program.1": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.15": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.16": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.17": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.18": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.19": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.2": {
+        "class": "defines-a-term"
+      },
+      "program.20": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.21": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.22": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.23": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.24": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.25": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.26": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.27": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.28": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.29": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.30": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.31": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.32": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.33": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.34": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.35": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.36": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.37": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.38": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.39": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "program.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-program"
+      },
+      "references-go.1": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.15": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.16": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-go.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-go"
+      },
+      "references-ts.1": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.15": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.16": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.17": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.18": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.19": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.20": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.21": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.22": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.23": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.24": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.25": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.26": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.27": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.28": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.29": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.30": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.31": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.32": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.33": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.35": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.42": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.44": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "references-ts.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-references-ts"
+      },
+      "roots.1": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.15": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.16": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.17": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.18": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.19": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.20": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.21": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.22": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.23": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.24": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.25": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.26": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.27": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.28": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.29": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.31": {
+        "class": "runner-cannot-render",
+        "limit": "A Go file that imports \"C\" makes linkname-cgo-asm-plugin retain every declaration of its package, so no fixture can show the export root alone, and the runner builds no cgo toolchain.",
+        "tests": [
+          "deadset-go internal/liveness/roots_test.go TestRootsReachesTheCgoExportTheOpaqueCheckRead"
+        ]
+      },
+      "roots.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "roots.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-roots"
+      },
+      "schemas.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.14": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.15": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.16": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.19": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.2": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.23": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.24": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "schemas.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-schemas"
+      },
+      "setup-failures.1": {
+        "class": "defines-a-term"
+      },
+      "setup-failures.10": {
+        "class": "defines-a-term"
+      },
+      "setup-failures.11": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.12": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.13": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.14": {
+        "class": "refusal-only",
+        "vector": "derived-compiler-configuration-the-compiler-cannot-read"
+      },
+      "setup-failures.15": {
+        "class": "refusal-only",
+        "vector": "go-module-file-the-toolchain-cannot-read"
+      },
+      "setup-failures.2": {
+        "class": "refusal-only",
+        "vector": "two-missing-modules-print-one-class-line"
+      },
+      "setup-failures.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.4": {
+        "class": "refusal-only",
+        "vector": "javascript-consumer-whose-dependencies-are-not-installed"
+      },
+      "setup-failures.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.7": {
+        "class": "refusal-only",
+        "vector": "configured-language-whose-analyzer-finds-no-program-ends-the-run"
+      },
+      "setup-failures.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-setup-failures"
+      },
+      "setup-failures.9": {
+        "class": "refusal-only",
+        "vector": "unreadable-ignore-document"
+      },
+      "tests.1": {
+        "class": "defines-a-term"
+      },
+      "tests.10": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      },
+      "tests.2": {
+        "class": "defines-a-term"
+      },
+      "tests.3": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      },
+      "tests.4": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      },
+      "tests.5": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      },
+      "tests.6": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      },
+      "tests.7": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      },
+      "tests.8": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      },
+      "tests.9": {
+        "class": "witness-owed",
+        "ledger": "x2-rule-witness-tests"
+      }
+    }
   }
 }

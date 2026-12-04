@@ -15,7 +15,7 @@
       "report": "none",
       "retained_by": [
         "framework-lifecycle"
-      ]
+      ], "witnesses": ["references-ts.38", "references-ts.39"]
     },
     {
       "symbol": "ByArrow.connectedCallback",

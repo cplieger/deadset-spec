@@ -14,7 +14,7 @@
       "report": "none",
       "retained_by": [
         "interface-satisfaction"
-      ]
+      ], "witnesses": ["references-ts.40"]
     },
     {
       "symbol": "ByGlobalThis.spare",

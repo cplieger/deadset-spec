@@ -20,7 +20,7 @@
       "minLength": 1
     },
     "rules": {
-      "description": "The rules of the analysis pages the fixture pins, each by its id. A rule of a page that is not one language's own, which is every page but the references page of each language, is followed by every language, and once a fixture cites it, at least one fixture listing every language cites it, so the corpus pins its parity. A fixture lists no language the cited rule's page does not cover.",
+      "description": "The rules of the analysis pages the fixture pins, each by its id. A fixture lists no language outside the language scope corpus/corpus.json's rules member gives the cited rule, and once a fixture cites a rule whose scope holds more than one language, at least one fixture listing every language of that scope cites it, so the corpus pins its parity.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
@@ -587,6 +587,16 @@
               "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
             }
           },
+          "witnesses": {
+            "description": "The liveness rules this row witnesses, each by its id: rules corpus/corpus.json lists under rules.liveness, which the fixture cites and whose language scope holds every language the fixture lists. Allowed only when report is none, and only on a row whose answer depends on each rule it names, reviewed as such: the subject is live through that rule alone, so the row fails where the analyzer stops applying it. A row that something else roots on its own witnesses nothing. A liveness rule counts as witnessed in a language only through such a row of a fixture listing that language.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z-]*\\.[0-9]+$"
+            }
+          },
           "details": {
             "description": "The members of the reported finding's details the row pins, each named and shaped as the details object of contract/finding.schema.json declares it for the row's report code. Every member is optional and the row pins exactly the members it names, so a runner compares those and states nothing about the ones it omits; the object is never empty, because a details naming no member pins nothing. The member set is what a language-neutral expectation can state: a details member whose value is a position or a stable symbol reference spells one language's own names, which no field of an expectation does, so implementations, write_positions, entry and sides have no form here. name_literal is the exception: its value is one position, which a logical name the rendering's manifest binds spells in every rendering, so a row names it by that logical name. The arms below carry the rest under the codes whose details arm names each. A member named under a code whose arm does not carry it is refused rather than ignored, and details is forbidden altogether when report is none, because no finding is reported there whose details a row could pin. A member whose value one language alone spells, a build constraint or a dependency section, is named only by a fixture that lists that one language, for the reason symbol_kind states: every expectation applies to every rendering the fixture lists.",
             "type": "object",
@@ -712,7 +722,7 @@
         },
         "else": {
           "required": ["confidence"],
-          "not": { "required": ["retained_by"] }
+          "not": { "anyOf": [{ "required": ["retained_by"] }, { "required": ["witnesses"] }] }
         },
         "allOf": [
           {

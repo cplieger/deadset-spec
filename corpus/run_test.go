@@ -294,16 +294,6 @@ func TestCheckCoverageRefusesATwoLanguageRuleNoTwoLanguageFixtureCites(t *testin
 			}
 		})
 	}
-	read, err := ReadRules()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if langs := read["confidence.23"]; !slices.Equal(langs, []string{"go", "ts"}) {
-		t.Errorf("ReadRules()[confidence.23] = %v, want every language", langs)
-	}
-	if langs := read["references-go.1"]; !slices.Equal(langs, []string{"go"}) {
-		t.Errorf("ReadRules()[references-go.1] = %v, want go alone", langs)
-	}
 }
 
 func TestCheckExpectationRefusesValuesOutsideTheVocabularies(t *testing.T) {
