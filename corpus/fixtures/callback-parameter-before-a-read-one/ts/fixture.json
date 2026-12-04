@@ -2,7 +2,8 @@
   "symbols": {
     "First": {
       "file": "target/main.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/main.ts#total(first)"
     },
     "Underscored": {
       "file": "target/main.ts",

@@ -4,8 +4,8 @@ the fake to, with one method used as a value and one with no receiver name.
 -- fixture.json --
 {
   "symbols": {
-    "Epoch.f": { "file": "target/main.go", "line": 15 },
-    "Label.f": { "file": "target/main.go", "line": 18 },
+    "Epoch.f": { "file": "target/main.go", "line": 15, "ref": "go://example.com/target#fake.epoch" },
+    "Label.f": { "file": "target/main.go", "line": 18, "ref": "go://example.com/target#fake.label" },
     "Zone": { "file": "target/main.go", "line": 21 }
   }
 }

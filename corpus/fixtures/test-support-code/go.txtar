@@ -8,9 +8,9 @@ rendering loads with no network access.
 {
   "symbols": {
     "Live": { "file": "target/codec/codec.go", "line": 4 },
-    "Encode": { "file": "target/codec/codec.go", "line": 7 },
+    "Encode": { "file": "target/codec/codec.go", "line": 7, "ref": "go://example.com/target/codec#Encode" },
     "Fixture": { "file": "target/testsupport/testsupport.go", "line": 10 },
-    "Unused": { "file": "target/testsupport/testsupport.go", "line": 16 }
+    "Unused": { "file": "target/testsupport/testsupport.go", "line": 16, "ref": "go://example.com/target/testsupport#Unused" }
   }
 }
 -- target/go.mod --

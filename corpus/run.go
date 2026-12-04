@@ -342,7 +342,7 @@ func (r *runner) answer(ctx context.Context, fixture *Fixture) (FixtureResult, e
 		actual, message := answerOf(expect, &rows[i], sites, &rendering.Manifest, answering)
 		held[i] = ExpectationResult{Symbol: rows[i].Symbol, Result: Fail, Actual: actual, Message: message}
 	}
-	written, phaseMessage, err := r.suppressionPhase(ctx, at, expect, sites, &first, raw, rows, held)
+	written, phaseMessage, err := r.suppressionPhase(ctx, at, expect, sites, &rendering.Manifest, &first, raw, rows, held)
 	if err != nil {
 		return FixtureResult{}, err
 	}
@@ -414,7 +414,7 @@ func (at *scratch) prepare(expect *Expectation, rendering *Rendering, language s
 func (r *runner) fixtureResult(fixture *Fixture, sites map[string]Site, first, view *analysis, held []ExpectationResult, phases []string) FixtureResult {
 	rendering := fixture.Renderings[r.analyzer.Language]
 	expect, manifest := &fixture.Expect, &rendering.Manifest
-	unexpected := unexpectedOf(first.report, expect, sites)
+	unexpected := unexpectedOf(first.report, expect, sites, manifest)
 	messages := slices.DeleteFunc(slices.Clone(phases), func(message string) bool { return message == "" })
 	sides := map[string]string{}
 	if data, held := rendering.Files[edgesDocumentPath]; held {

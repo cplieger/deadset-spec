@@ -1,7 +1,7 @@
 {
   "symbols": {
     "Row.label": { "file": "target/main.ts", "line": 4 },
-    "Row.key": { "file": "target/main.ts", "line": 3 },
-    "Row.spare": { "file": "target/main.ts", "line": 5 }
+    "Row.key": { "file": "target/main.ts", "line": 3, "ref": "ts://@example/target/main.ts#Row.key" },
+    "Row.spare": { "file": "target/main.ts", "line": 5, "ref": "ts://@example/target/main.ts#Row.spare" }
   }
 }

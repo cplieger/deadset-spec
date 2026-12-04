@@ -6,7 +6,8 @@
     },
     "Job.state": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/main.ts#Job.state"
     }
   }
 }

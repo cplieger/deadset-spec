@@ -2,6 +2,6 @@
   "symbols": {
     "started": { "file": "target/main.ts", "line": 3 },
     "boot": { "file": "target/worker.ts", "line": 2 },
-    "handle": { "file": "target/worker.ts", "line": 7 }
+    "handle": { "file": "target/worker.ts", "line": 7, "ref": "ts://@example/target/worker.ts#handle" }
   }
 }

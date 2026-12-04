@@ -2,19 +2,23 @@
   "symbols": {
     "DeadFile": {
       "file": "target/src/dead.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/dead.ts#"
     },
     "deadImporter": {
       "file": "target/src/dead.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/src/dead.ts#deadImporter"
     },
     "ZodFile": {
       "file": "target/src/zod.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/zod.ts#"
     },
     "z": {
       "file": "target/src/zod.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/zod.ts#z"
     }
   }
 }

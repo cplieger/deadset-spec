@@ -10,11 +10,13 @@
     },
     "Bare": {
       "file": "target/support/bare.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/support/bare.ts#bare"
     },
     "Shared": {
       "file": "target/support/shared.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/support/shared.ts#shared"
     }
   }
 }

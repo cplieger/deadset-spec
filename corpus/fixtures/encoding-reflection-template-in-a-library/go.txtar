@@ -6,15 +6,18 @@ package-level variable with a value of an unexported type, writing one field.
   "symbols": {
     "T8.page.Body": {
       "file": "target/page.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/target#page.Body"
     },
     "T8.page.tag": {
       "file": "target/page.go",
-      "line": 12
+      "line": 12,
+      "ref": "go://example.com/target#page.tag"
     },
     "Render": {
       "file": "target/page.go",
-      "line": 18
+      "line": 18,
+      "ref": "go://example.com/target#Render"
     }
   }
 }

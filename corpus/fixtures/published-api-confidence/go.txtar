@@ -7,10 +7,10 @@ names.
 {
   "symbols": {
     "Catalog": { "file": "target/catalog.go", "line": 4 },
-    "Exposed": { "file": "target/catalog.go", "line": 6 },
-    "hidden": { "file": "target/catalog.go", "line": 8 },
-    "Count": { "file": "target/catalog.go", "line": 12 },
-    "orphan": { "file": "target/catalog.go", "line": 20 }
+    "Exposed": { "file": "target/catalog.go", "line": 6, "ref": "go://example.com/catalog#Catalog.Exposed" },
+    "hidden": { "file": "target/catalog.go", "line": 8, "ref": "go://example.com/catalog#Catalog.hidden" },
+    "Count": { "file": "target/catalog.go", "line": 12, "ref": "go://example.com/catalog#Count" },
+    "orphan": { "file": "target/catalog.go", "line": 20, "ref": "go://example.com/catalog#orphan" }
   }
 }
 -- target/go.mod --

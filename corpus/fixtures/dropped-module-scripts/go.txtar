@@ -11,7 +11,8 @@ directory, so its package does not build. One script calls a method of the targe
     },
     "Spare": {
       "file": "target/repo/repo.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/target/repo#Repo.Spare"
     }
   }
 }

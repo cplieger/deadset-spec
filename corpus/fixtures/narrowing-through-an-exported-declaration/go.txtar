@@ -28,7 +28,8 @@ library, so the rendering loads with no network access.
     },
     "Inner": {
       "file": "target/internal/client/wire.go",
-      "line": 17
+      "line": 17,
+      "ref": "go://example.com/app/internal/client#Inner"
     },
     "Me": {
       "file": "target/internal/client/wire.go",
@@ -52,7 +53,8 @@ library, so the rendering loads with no network access.
     },
     "Local": {
       "file": "target/internal/client/wire.go",
-      "line": 44
+      "line": 44,
+      "ref": "go://example.com/app/internal/client#Local"
     },
     "Tag": {
       "file": "target/internal/client/wire.go",

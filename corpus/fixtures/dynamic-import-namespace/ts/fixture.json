@@ -3,9 +3,9 @@
     "home": { "file": "target/routes.ts", "line": 2 },
     "about": { "file": "target/routes.ts", "line": 7 },
     "used": { "file": "target/widgets.ts", "line": 2 },
-    "spare": { "file": "target/widgets.ts", "line": 7 },
+    "spare": { "file": "target/widgets.ts", "line": 7, "ref": "ts://@example/target/widgets.ts#spare" },
     "shown": { "file": "target/gadgets.ts", "line": 2 },
-    "unshown": { "file": "target/gadgets.ts", "line": 7 },
-    "dropped": { "file": "target/effects.ts", "line": 2 }
+    "unshown": { "file": "target/gadgets.ts", "line": 7, "ref": "ts://@example/target/gadgets.ts#unshown" },
+    "dropped": { "file": "target/effects.ts", "line": 2, "ref": "ts://@example/target/effects.ts#dropped" }
   }
 }

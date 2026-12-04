@@ -9,7 +9,7 @@ and route handler carry go-swagger directives, beside a type with none.
     "Body": { "file": "target/api/api.go", "line": 10 },
     "Message": { "file": "target/api/api.go", "line": 11 },
     "handler": { "file": "target/api/api.go", "line": 18 },
-    "plain": { "file": "target/api/api.go", "line": 21 }
+    "plain": { "file": "target/api/api.go", "line": 21, "ref": "go://example.com/target/api#plain" }
   }
 }
 -- target/go.mod --

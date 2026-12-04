@@ -1,17 +1,17 @@
 {
   "symbols": {
     "load": { "file": "target/src/routes/(app)/+layout.ts", "line": 2 },
-    "layoutTitle": { "file": "target/src/routes/(app)/+layout.ts", "line": 7 },
-    "PageFile": { "file": "target/src/routes/(app)/+page.ts", "line": 1 },
+    "layoutTitle": { "file": "target/src/routes/(app)/+layout.ts", "line": 7, "ref": "ts://@example/target/src/routes/(app)/+layout.ts#layoutTitle" },
+    "PageFile": { "file": "target/src/routes/(app)/+page.ts", "line": 1, "ref": "ts://@example/target/src/routes/(app)/+page.ts#" },
     "GET": { "file": "target/dashboard/src/routes/+page.server.ts", "line": 2 },
-    "POST": { "file": "target/dashboard/src/routes/+page.server.ts", "line": 7 },
+    "POST": { "file": "target/dashboard/src/routes/+page.server.ts", "line": 7, "ref": "ts://@example/target/dashboard/src/routes/+page.server.ts#POST" },
     "loader": { "file": "target/app/routes/$id.ts", "line": 2 },
-    "action": { "file": "target/app/routes/$id.ts", "line": 7 },
+    "action": { "file": "target/app/routes/$id.ts", "line": 7, "ref": "ts://@example/target/app/routes/$id.ts#action" },
     "handler": { "file": "target/pages/api/auth/[...nextauth].ts", "line": 2 },
-    "signOut": { "file": "target/pages/api/auth/[...nextauth].ts", "line": 7 },
+    "signOut": { "file": "target/pages/api/auth/[...nextauth].ts", "line": 7, "ref": "ts://@example/target/pages/api/auth/[...nextauth].ts#signOut" },
     "format": { "file": "target/src/lib/date utils/format.ts", "line": 2 },
-    "formatLong": { "file": "target/src/lib/date utils/format.ts", "line": 7 },
+    "formatLong": { "file": "target/src/lib/date utils/format.ts", "line": 7, "ref": "ts://@example/target/src/lib/date%20utils/format.ts#formatLong" },
     "summary": { "file": "target/src/lib/résumé.ts", "line": 2 },
-    "headline": { "file": "target/src/lib/résumé.ts", "line": 7 }
+    "headline": { "file": "target/src/lib/résumé.ts", "line": 7, "ref": "ts://@example/target/src/lib/résumé.ts#headline" }
   }
 }

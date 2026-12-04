@@ -2,11 +2,11 @@
   "symbols": {
     "Counter.Live": { "file": "target/catalog.ts", "line": 33 },
     "Counter.Total": { "file": "target/catalog.ts", "line": 41 },
-    "Counter.stale": { "file": "target/catalog.ts", "line": 35 },
-    "Recurse": { "file": "target/catalog.ts", "line": 26 },
-    "Resolve": { "file": "target/catalog.ts", "line": 10 },
+    "Counter.stale": { "file": "target/catalog.ts", "line": 35, "ref": "ts://@example/target/catalog.ts#Counter.stale" },
+    "Recurse": { "file": "target/catalog.ts", "line": 26, "ref": "ts://@example/target/catalog.ts#recurse" },
+    "Resolve": { "file": "target/catalog.ts", "line": 10, "ref": "ts://@example/target/catalog.ts#resolve" },
     "Used": { "file": "target/catalog.ts", "line": 5 },
-    "helper": { "file": "target/catalog.ts", "line": 20 },
+    "helper": { "file": "target/catalog.ts", "line": 20, "ref": "ts://@example/target/catalog.ts#helper" },
     "usedHelper": { "file": "target/catalog.ts", "line": 15 }
   }
 }

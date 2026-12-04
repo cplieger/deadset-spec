@@ -11,7 +11,7 @@ fills a struct nothing encodes the same way.
     "indexed.C": { "file": "target/main.go", "line": 45 },
     "listed.D": { "file": "target/main.go", "line": 50 },
     "held.E": { "file": "target/main.go", "line": 55 },
-    "unsent.F": { "file": "target/main.go", "line": 60 }
+    "unsent.F": { "file": "target/main.go", "line": 60, "ref": "go://example.com/target#unsent.F" }
   }
 }
 -- target/go.mod --

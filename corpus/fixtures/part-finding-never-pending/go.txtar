@@ -8,7 +8,7 @@ does not declare.
   "symbols": {
     "Called": { "file": "target/wire.go", "line": 7 },
     "Uncalled": { "file": "target/wire.go", "line": 12 },
-    "Uncalled.chunk": { "file": "target/wire.go", "line": 13 }
+    "Uncalled.chunk": { "file": "target/wire.go", "line": 13, "ref": "go://example.com/app#decode(chunk)" }
   }
 }
 -- target/go.mod --

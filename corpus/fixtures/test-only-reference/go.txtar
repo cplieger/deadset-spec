@@ -6,7 +6,7 @@ library, so the rendering loads with no network access.
 -- fixture.json --
 {
   "symbols": {
-    "OnlyTested": { "file": "target/catalog/catalog.go", "line": 4 },
+    "OnlyTested": { "file": "target/catalog/catalog.go", "line": 4, "ref": "go://example.com/target/catalog#OnlyTested" },
     "Production": { "file": "target/catalog/catalog.go", "line": 7 }
   }
 }

@@ -2,7 +2,8 @@
   "symbols": {
     "Key": {
       "file": "target/main.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/main.ts#sum"
     },
     "Value": {
       "file": "target/main.ts",
@@ -10,7 +11,8 @@
     },
     "ForIn": {
       "file": "target/main.ts",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/target/main.ts#sum"
     },
     "ReadForIn": {
       "file": "target/main.ts",

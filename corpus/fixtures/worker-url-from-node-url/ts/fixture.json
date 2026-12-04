@@ -2,15 +2,18 @@
   "symbols": {
     "spawn": {
       "file": "target/src/loaders.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/src/loaders.ts#spawn"
     },
     "WorkerFile": {
       "file": "target/src/worker/one.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/worker/one.ts#"
     },
     "workerValue": {
       "file": "target/src/worker/one.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/worker/one.ts#workerValue"
     }
   }
 }

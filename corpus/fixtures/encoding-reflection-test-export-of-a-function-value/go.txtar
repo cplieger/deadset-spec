@@ -6,10 +6,10 @@ analysis does not hold the code of.
 -- fixture.json --
 {
   "symbols": {
-    "probeConfig.Name": { "file": "target/conf/strict_test.go", "line": 10 },
-    "probeConfig.Nested": { "file": "target/conf/strict_test.go", "line": 11 },
-    "directProbe.Name": { "file": "target/conf/strict_test.go", "line": 17 },
-    "Read": { "file": "target/conf/strict.go", "line": 7 }
+    "probeConfig.Name": { "file": "target/conf/strict_test.go", "line": 10, "ref": "go://example.com/target/conf_test#probeConfig.Name" },
+    "probeConfig.Nested": { "file": "target/conf/strict_test.go", "line": 11, "ref": "go://example.com/target/conf_test#probeConfig.Nested" },
+    "directProbe.Name": { "file": "target/conf/strict_test.go", "line": 17, "ref": "go://example.com/target/conf_test#directProbe.Name" },
+    "Read": { "file": "target/conf/strict.go", "line": 7, "ref": "go://example.com/target/conf#Read" }
   }
 }
 -- target/go.mod --

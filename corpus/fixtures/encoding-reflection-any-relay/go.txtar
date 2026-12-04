@@ -6,7 +6,7 @@ encodes its any-typed parameter, and a value to a function that only stores it.
   "symbols": {
     "status.Code": { "file": "target/main.go", "line": 26 },
     "user.Name": { "file": "target/main.go", "line": 31 },
-    "ignored.Level": { "file": "target/main.go", "line": 36 }
+    "ignored.Level": { "file": "target/main.go", "line": 36, "ref": "go://example.com/target#ignored.Level" }
   }
 }
 -- target/go.mod --

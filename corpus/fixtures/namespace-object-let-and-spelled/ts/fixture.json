@@ -14,7 +14,8 @@
     },
     "spareBySpelling": {
       "file": "target/spelled.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/spelled.ts#spareBySpelling"
     }
   }
 }

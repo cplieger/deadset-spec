@@ -4,7 +4,7 @@ and passing another to a function that calls it.
 -- fixture.json --
 {
   "symbols": {
-    "CalledName": { "file": "target/main.go", "line": 10 },
+    "CalledName": { "file": "target/main.go", "line": 10, "ref": "go://example.com/target#main(name)" },
     "PassedName": { "file": "target/main.go", "line": 12 }
   }
 }

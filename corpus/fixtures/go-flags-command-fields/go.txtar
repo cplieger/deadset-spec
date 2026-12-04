@@ -10,7 +10,8 @@ local copy of its API.
     },
     "options.Spare": {
       "file": "target/main.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/target#options.Spare"
     },
     "serveCommand": {
       "file": "target/main.go",

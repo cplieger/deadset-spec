@@ -10,7 +10,7 @@ reported.
     "Any": { "file": "target/lib/lib.go", "line": 4 },
     "WinOnly": { "file": "target/lib/lib.go", "line": 7 },
     "PlanOnly": { "file": "target/lib/lib.go", "line": 10 },
-    "Unused": { "file": "target/lib/lib.go", "line": 13 }
+    "Unused": { "file": "target/lib/lib.go", "line": 13, "ref": "go://example.com/m/lib#Unused" }
   }
 }
 -- target/go.mod --

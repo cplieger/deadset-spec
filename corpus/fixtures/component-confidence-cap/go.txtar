@@ -7,12 +7,12 @@ with no network access.
 -- fixture.json --
 {
   "symbols": {
-    "Published": { "file": "target/catalog/catalog.go", "line": 7 },
+    "Published": { "file": "target/catalog/catalog.go", "line": 7, "ref": "go://example.com/target/catalog#Published" },
     "TestPublished": { "file": "target/catalog/catalog_test.go", "line": 9 },
-    "Live": { "file": "target/catalog/catalog.go", "line": 10 },
-    "Internal": { "file": "target/internal/helper/helper.go", "line": 5 },
+    "Live": { "file": "target/catalog/catalog.go", "line": 10, "ref": "go://example.com/target/catalog#Live" },
+    "Internal": { "file": "target/internal/helper/helper.go", "line": 5, "ref": "go://example.com/target/internal/helper#Internal" },
     "Kept": { "file": "target/internal/helper/helper.go", "line": 8 },
-    "TestInternal": { "file": "target/internal/helper/helper_test.go", "line": 5 }
+    "TestInternal": { "file": "target/internal/helper/helper_test.go", "line": 5, "ref": "go://example.com/target/internal/helper#TestInternal" }
   }
 }
 -- target/go.mod --

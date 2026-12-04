@@ -5,7 +5,7 @@ after its package clause.
 -- fixture.json --
 {
   "symbols": {
-    "lateSize": { "file": "target/late.go", "line": 5 },
+    "lateSize": { "file": "target/late.go", "line": 5, "ref": "go://example.com/target#lateSize" },
     "tableSize": { "file": "target/table.go", "line": 7 }
   }
 }

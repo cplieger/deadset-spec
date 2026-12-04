@@ -5,6 +5,6 @@
     "RenameUser": { "file": "target/operations.ts", "line": 5 },
     "SuspendUser": { "file": "target/operations.ts", "line": 6 },
     "RemoveUser": { "file": "target/operations.ts", "line": 7 },
-    "DeleteUser": { "file": "target/operations.ts", "line": 8 }
+    "DeleteUser": { "file": "target/operations.ts", "line": 8, "ref": "ts://@example/target/operations.ts#Operations.deleteUser" }
   }
 }

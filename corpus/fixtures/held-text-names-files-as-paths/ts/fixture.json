@@ -10,15 +10,18 @@
     },
     "Unsent": {
       "file": "target/src/notify.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/src/notify.ts#unsent"
     },
     "Hide": {
       "file": "target/src/toast/view.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/src/toast/view.ts#hide"
     },
     "Unacted": {
       "file": "target/src/actions/index.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/src/actions/index.ts#unacted"
     }
   }
 }

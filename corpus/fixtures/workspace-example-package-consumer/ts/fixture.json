@@ -6,11 +6,13 @@
     },
     "spare": {
       "file": "target/packages/kit/src/index.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/kit/src/index.ts#spare"
     },
     "unusedInternal": {
       "file": "target/packages/kit/src/internal.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/kit/src/internal.ts#unusedInternal"
     }
   }
 }

@@ -6,7 +6,8 @@
     },
     "api": {
       "file": "target/src/index.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/src/index.ts#api"
     }
   }
 }

@@ -6,7 +6,7 @@ returns a call of two results.
 {
   "symbols": {
     "deployment.Replicas": { "file": "target/main.go", "line": 16 },
-    "unreturned.Count": { "file": "target/main.go", "line": 21 },
+    "unreturned.Count": { "file": "target/main.go", "line": 21, "ref": "go://example.com/target#unreturned.Count" },
     "pod.Phase": { "file": "target/main.go", "line": 30 }
   }
 }

@@ -34,19 +34,23 @@ reflect.Value of a struct.
     },
     "P3.code3.GoString": {
       "file": "target/main.go",
-      "line": 37
+      "line": 37,
+      "ref": "go://example.com/target#code3.GoString"
     },
     "P4.outer4.V": {
       "file": "target/main.go",
-      "line": 47
+      "line": 47,
+      "ref": "go://example.com/target#outer4.V"
     },
     "P4.t4.String": {
       "file": "target/main.go",
-      "line": 44
+      "line": 44,
+      "ref": "go://example.com/target#t4.String"
     },
     "P4.t4.n": {
       "file": "target/main.go",
-      "line": 40
+      "line": 40,
+      "ref": "go://example.com/target#t4.n"
     },
     "P5.count5.L": {
       "file": "target/main.go",
@@ -54,7 +58,8 @@ reflect.Value of a struct.
     },
     "P5.label5.String": {
       "file": "target/main.go",
-      "line": 53
+      "line": 53,
+      "ref": "go://example.com/target#label5.String"
     },
     "P6.flags6.GoString": {
       "file": "target/main.go",
@@ -62,7 +67,8 @@ reflect.Value of a struct.
     },
     "P7.hex7.GoString": {
       "file": "target/main.go",
-      "line": 67
+      "line": 67,
+      "ref": "go://example.com/target#hex7.GoString"
     },
     "P8.row8.Note": {
       "file": "target/main.go",

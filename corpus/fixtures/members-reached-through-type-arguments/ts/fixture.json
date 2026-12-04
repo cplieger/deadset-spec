@@ -14,11 +14,13 @@
     },
     "ResultExtra": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/main.ts#Result.extra"
     },
     "ViewIdle": {
       "file": "target/main.ts",
-      "line": 16
+      "line": 16,
+      "ref": "ts://@example/target/main.ts#View.idle"
     },
     "ViewTick": {
       "file": "target/main.ts",

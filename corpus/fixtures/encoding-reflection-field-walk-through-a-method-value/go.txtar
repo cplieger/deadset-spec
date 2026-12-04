@@ -16,7 +16,8 @@ sibling the walk never reaches, and a value Interface returns that fmt prints.
     },
     "R12.r12T.hint": {
       "file": "target/rows.go",
-      "line": 60
+      "line": 60,
+      "ref": "go://example.com/target#r12T.hint"
     },
     "R13.r13T.String": {
       "file": "target/rows.go",
@@ -36,7 +37,8 @@ sibling the walk never reaches, and a value Interface returns that fmt prints.
     },
     "R15.r15U.hint": {
       "file": "target/rows.go",
-      "line": 84
+      "line": 84,
+      "ref": "go://example.com/target#r15U.hint"
     },
     "R16.r16T.String": {
       "file": "target/rows.go",
@@ -48,7 +50,8 @@ sibling the walk never reaches, and a value Interface returns that fmt prints.
     },
     "R16.r16U.hint": {
       "file": "target/rows.go",
-      "line": 94
+      "line": 94,
+      "ref": "go://example.com/target#r16U.hint"
     },
     "R17.r17T.String": {
       "file": "target/rows.go",
@@ -60,11 +63,13 @@ sibling the walk never reaches, and a value Interface returns that fmt prints.
     },
     "R18.r18U.String": {
       "file": "target/rows.go",
-      "line": 113
+      "line": 113,
+      "ref": "go://example.com/target#r18U.String"
     },
     "R19.r19T.String": {
       "file": "target/rows.go",
-      "line": 122
+      "line": 122,
+      "ref": "go://example.com/target#r19T.String"
     },
     "R4.r4T.String": {
       "file": "target/rows.go",
@@ -96,7 +101,8 @@ sibling the walk never reaches, and a value Interface returns that fmt prints.
     },
     "chat.Mute": {
       "file": "target/main.go",
-      "line": 27
+      "line": 27,
+      "ref": "go://example.com/target#chat.Mute"
     },
     "chat.Validate": {
       "file": "target/main.go",

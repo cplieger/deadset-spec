@@ -2,11 +2,13 @@
   "symbols": {
     "fixtures": {
       "file": "target/src/a.test.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/a.test.ts#fixtures"
     },
     "nobody": {
       "file": "target/src/a.test.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/a.test.ts#nobody"
     },
     "testFixtures": {
       "file": "target/src/a.test.ts",

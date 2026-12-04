@@ -5,7 +5,7 @@ with its path spelled in Windows separators, and one names it with solidi.
 -- fixture.json --
 {
   "symbols": {
-    "spare": { "file": "target/internal/legacy/catalog.go", "line": 7 },
+    "spare": { "file": "target/internal/legacy/catalog.go", "line": 7, "ref": "go://example.com/app/internal/legacy#spare" },
     "WindowsEntry": { "file": "target/deadset-ignore.json", "line": 4 },
     "kept": { "file": "target/internal/legacy/catalog.go", "line": 10 },
     "SolidusEntry": { "file": "target/deadset-ignore.json", "line": 10 }

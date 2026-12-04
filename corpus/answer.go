@@ -105,6 +105,15 @@ func configuredEntry(expect *Expectation, name string) (code, ref string, ok boo
 	return "", "", false
 }
 
+// identityOfRow is the reference a row's finding carries, the manifest's ref
+// for a row that pins one and nothing for a record.
+func identityOfRow(row *Row, manifest *Manifest) string {
+	if !row.pinsRef() {
+		return ""
+	}
+	return manifest.Symbols[row.Symbol].Ref
+}
+
 func findingsAt(findings []wireFinding, site Site) []wireFinding {
 	var held []wireFinding
 	for i := range findings {
@@ -123,15 +132,33 @@ func codesOf(found []wireFinding) string {
 	return strings.Join(codes, " ")
 }
 
-// pinsRef reports whether the row reports a finding about a declaration of the
-// rendering, whose reference a manifest entry may pin.
+// pinsRef reports whether the row reports a finding about a subject of the
+// rendering that has a reference of its own, which its manifest entry pins: a
+// declaration, a part, a binding, a file or a dependency. A record (a stale
+// suppression, a refused entry, a configured entry) is matched by its own
+// identity, its code at its position and its entry.
 func (r *Row) pinsRef() bool {
-	return r.Report != ReportNone && r.Report != string(vocab.StaleSuppression)
+	return r.Report != ReportNone && vocab.Code(r.Report).Subject() != vocab.SubjectRecord
+}
+
+// identityOf is the reference a finding is matched to a row by: its symbol.ref
+// for a subject with a reference of its own, nothing for a record.
+func identityOf(found *wireFinding) string {
+	if vocab.Code(found.Code).Subject() == vocab.SubjectRecord {
+		return ""
+	}
+	return found.Symbol.Ref
+}
+
+// findingsOf is the findings at the row's site whose reference is the row's.
+func findingsOf(findings []wireFinding, site Site, ref string) []wireFinding {
+	return slices.DeleteFunc(findingsAt(findings, site), func(one wireFinding) bool { return identityOf(&one) != ref })
 }
 
 // answerOf is what the analyzer answered for one row and what differs from it,
-// or an empty message. A row whose manifest entry carries a ref is answered by
-// a finding carrying that reference as well.
+// or an empty message. A row reporting a finding about a subject is answered by
+// the finding at its site carrying the reference its manifest entry pins, so a
+// finding about another subject there answers nothing.
 func answerOf(expect *Expectation, row *Row, sites map[string]Site, manifest *Manifest, held *analysis) (actual Answer, message string) {
 	if code, ref, ok := configuredEntry(expect, row.Symbol); ok {
 		return answerEntry(row, code, ref, sites, held)
@@ -142,11 +169,12 @@ func answerOf(expect *Expectation, row *Row, sites map[string]Site, manifest *Ma
 	}
 	found := findingsAt(held.report.Findings, site)
 	if row.Report != ReportNone {
-		actual, message = answered(row, found, sites, "finding at "+site.String())
-		if want := manifest.Symbols[row.Symbol].Ref; message == "" && want != "" && found[0].Symbol.Ref != want {
-			message = fmt.Sprintf("want the finding at %s to carry the reference %s, got %s", site, want, found[0].Symbol.Ref)
+		want := identityOfRow(row, manifest)
+		own := findingsOf(held.report.Findings, site, want)
+		if len(own) == 0 && len(found) > 0 {
+			return answerFrom(row, &found[0], sites), fmt.Sprintf("want %s as the finding at %s carrying the reference %s, got %s naming %s", row.Report, site, want, found[0].Code, identityOf(&found[0]))
 		}
-		return actual, message
+		return answered(row, own, sites, "finding at "+site.String())
 	}
 	if len(found) > 0 {
 		return answerFrom(row, &found[0], sites), fmt.Sprintf("want no finding at %s, got %s", site, codesOf(found))
@@ -423,14 +451,15 @@ func nonNil(values []string) []string {
 	return values
 }
 
-// unexpectedOf is every finding and record no row names, by position and code,
-// ordered by file, line and code. A finding about a configured entry is named by
-// a row naming that entry under that code.
-func unexpectedOf(report *wireReport, expect *Expectation, sites map[string]Site) []Unexpected {
-	named := namedByRows(expect, sites)
+// unexpectedOf is every finding and record no row names, by position, code and
+// reference, ordered by file, line and code. A finding about a configured entry
+// is named by a row naming that entry under that code, and a finding about
+// another subject at a row's site is named by no row.
+func unexpectedOf(report *wireReport, expect *Expectation, sites map[string]Site, manifest *Manifest) []Unexpected {
+	named := namedByRows(expect, sites, manifest)
 	held := []Unexpected{}
-	add := func(code, ref string, at wirePosition) {
-		key := at.site().String() + " " + code
+	add := func(code, ref, identity string, at wirePosition) {
+		key := at.site().String() + " " + code + " " + identity
 		if code == string(vocab.UnmatchedRoot) || code == string(vocab.UnmatchedConfiguredDeclaration) {
 			key = code + " " + ref
 		}
@@ -439,10 +468,10 @@ func unexpectedOf(report *wireReport, expect *Expectation, sites map[string]Site
 		}
 	}
 	for i := range report.Findings {
-		add(report.Findings[i].Code, report.Findings[i].Symbol.Ref, report.Findings[i].Position)
+		add(report.Findings[i].Code, report.Findings[i].Symbol.Ref, identityOf(&report.Findings[i]), report.Findings[i].Position)
 	}
 	for i := range report.StaleSuppressions {
-		add(report.StaleSuppressions[i].Code, "", report.StaleSuppressions[i].Position)
+		add(report.StaleSuppressions[i].Code, "", "", report.StaleSuppressions[i].Position)
 	}
 	slices.SortFunc(held, func(a, b Unexpected) int {
 		if c := strings.Compare(a.File, b.File); c != 0 {
@@ -456,9 +485,9 @@ func unexpectedOf(report *wireReport, expect *Expectation, sites map[string]Site
 	return held
 }
 
-// namedByRows is what the rows name: each site and code, and each configured
-// entry's code and subject reference.
-func namedByRows(expect *Expectation, sites map[string]Site) map[string]bool {
+// namedByRows is what the rows name: each site, code and reference, and each
+// configured entry's code and subject reference.
+func namedByRows(expect *Expectation, sites map[string]Site, manifest *Manifest) map[string]bool {
 	named := map[string]bool{}
 	for i := range expect.Expect {
 		row := &expect.Expect[i]
@@ -469,7 +498,7 @@ func namedByRows(expect *Expectation, sites map[string]Site) map[string]bool {
 			continue
 		}
 		if site, ok := sites[row.Symbol]; ok && row.Report != ReportNone {
-			named[site.String()+" "+row.Report] = true
+			named[site.String()+" "+row.Report+" "+identityOfRow(row, manifest)] = true
 		}
 	}
 	return named
@@ -487,10 +516,10 @@ type ignoreEntry struct {
 // again, and records for each such row whether its position fell silent and
 // whether its entry was reported stale. It returns the digest of what it wrote,
 // or "" where it wrote nothing.
-func (r *runner) suppressionPhase(ctx context.Context, at *scratch, expect *Expectation, sites map[string]Site,
+func (r *runner) suppressionPhase(ctx context.Context, at *scratch, expect *Expectation, sites map[string]Site, manifest *Manifest,
 	first, raw *analysis, rows []Row, held []ExpectationResult,
 ) (written, message string, err error) {
-	covered, order := r.ignoreEntries(expect, sites, first)
+	covered, order := r.ignoreEntries(expect, sites, manifest, first)
 	if len(covered) == 0 {
 		return "", "", nil
 	}
@@ -522,7 +551,7 @@ func (r *runner) suppressionPhase(ctx context.Context, at *scratch, expect *Expe
 // first-phase finding a record binds to, and the distinct entries in row order:
 // two parts of one declaration under one code are one entry, which a second
 // copy of would make stale.
-func (r *runner) ignoreEntries(expect *Expectation, sites map[string]Site, first *analysis) (map[string]ignoreEntry, []ignoreEntry) {
+func (r *runner) ignoreEntries(expect *Expectation, sites map[string]Site, manifest *Manifest, first *analysis) (map[string]ignoreEntry, []ignoreEntry) {
 	covered := map[string]ignoreEntry{}
 	var order []ignoreEntry
 	for i := range expect.Expect {
@@ -530,7 +559,7 @@ func (r *runner) ignoreEntries(expect *Expectation, sites map[string]Site, first
 		if _, _, configured := configuredEntry(expect, row.Symbol); configured || row.Report == ReportNone || row.Report == string(vocab.StaleSuppression) {
 			continue
 		}
-		found := findingsAt(first.report.Findings, sites[row.Symbol])
+		found := findingsOf(first.report.Findings, sites[row.Symbol], identityOfRow(row, manifest))
 		if len(found) == 0 || r.rows[found[0].Symbol.Kind] {
 			continue
 		}

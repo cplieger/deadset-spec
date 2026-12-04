@@ -7,7 +7,7 @@ stores.
   "symbols": {
     "kernel.OS": { "file": "target/main.go", "line": 11 },
     "node.Label": { "file": "target/main.go", "line": 16 },
-    "stored.Level": { "file": "target/main.go", "line": 26 }
+    "stored.Level": { "file": "target/main.go", "line": 26, "ref": "go://example.com/target#stored.Level" }
   }
 }
 -- target/go.mod --

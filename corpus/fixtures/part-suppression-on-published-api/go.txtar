@@ -5,15 +5,15 @@ all read carrying a record that matches nothing.
 -- fixture.json --
 {
   "symbols": {
-    "HeldAbove": { "file": "target/lib.go", "line": 4 },
-    "TrailingMethod": { "file": "target/lib.go", "line": 8 },
-    "HeldByEntry": { "file": "target/lib.go", "line": 12 },
-    "BothOnFirstLine": { "file": "target/lib.go", "line": 15 },
+    "HeldAbove": { "file": "target/lib.go", "line": 4, "ref": "go://example.com/lib#Held" },
+    "TrailingMethod": { "file": "target/lib.go", "line": 8, "ref": "go://example.com/lib#Store.Mark" },
+    "HeldByEntry": { "file": "target/lib.go", "line": 12, "ref": "go://example.com/lib#Entry" },
+    "BothOnFirstLine": { "file": "target/lib.go", "line": 15, "ref": "go://example.com/lib#Both" },
     "WrappedFirst": { "file": "target/lib.go", "line": 18 },
     "WrappedSecond": { "file": "target/lib.go", "line": 19 },
     "StaleDirective": { "file": "target/lib.go", "line": 24 },
-    "ReadsEverything": { "file": "target/lib.go", "line": 25 },
-    "Wrapped": { "file": "target/lib.go", "line": 17 }
+    "ReadsEverything": { "file": "target/lib.go", "line": 25, "ref": "go://example.com/lib#Reads" },
+    "Wrapped": { "file": "target/lib.go", "line": 17, "ref": "go://example.com/lib#Wrapped" }
   }
 }
 -- target/go.mod --

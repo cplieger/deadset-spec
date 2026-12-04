@@ -5,7 +5,7 @@ call to an unexported function, and a file built everywhere else.
 {
   "configurations_not_built": [],
   "symbols": {
-    "Name": { "file": "target/lib.go", "line": 4 },
+    "Name": { "file": "target/lib.go", "line": 4, "ref": "go://example.com/lib#Name" },
     "spare": { "file": "target/lib.go", "line": 6 }
   }
 }

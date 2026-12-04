@@ -6,7 +6,7 @@ module imports anything, so the rendering loads with no network access.
 -- fixture.json --
 {
   "symbols": {
-    "ledger": { "file": "target/main.go", "line": 6 },
+    "ledger": { "file": "target/main.go", "line": 6, "ref": "go://example.com/target#ledger" },
     "ledger.entries": { "file": "target/main.go", "line": 7 },
     "ledger.total": { "file": "target/main.go", "line": 8 },
     "ledger.count": { "file": "target/main.go", "line": 12 }

@@ -1,7 +1,7 @@
 {
   "symbols": {
     "AdjudicatedDependency": { "file": "target/package.json", "line": 8 },
-    "UnadjudicatedDependency": { "file": "target/package.json", "line": 9 },
+    "UnadjudicatedDependency": { "file": "target/package.json", "line": 9, "ref": "ts://@example/target/package.json#unadjudicated-tool:dev-dependency" },
     "EntryInEffect": { "file": "target/deadset-ignore.json", "line": 4 },
     "WrongCodeEntry": { "file": "target/deadset-ignore.json", "line": 10 },
     "AbsentRowEntry": { "file": "target/deadset-ignore.json", "line": 16 }

@@ -10,11 +10,13 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
   "symbols": {
     "Alias.Mid": {
       "file": "target/steps.go",
-      "line": 102
+      "line": 102,
+      "ref": "go://example.com/target#aliasMid"
     },
     "B": {
       "file": "target/builds.go",
-      "line": 112
+      "line": 112,
+      "ref": "go://example.com/target#b"
     },
     "Blank.Mid": {
       "file": "target/builds.go",
@@ -26,7 +28,8 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
     },
     "Flag.Tail": {
       "file": "target/steps.go",
-      "line": 146
+      "line": 146,
+      "ref": "go://example.com/target#flagTail"
     },
     "Floor.M1": {
       "file": "target/builds.go",
@@ -38,7 +41,8 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
     },
     "Keep.M": {
       "file": "target/builds.go",
-      "line": 96
+      "line": 96,
+      "ref": "go://example.com/target#keepM"
     },
     "Least.Mid": {
       "file": "target/builds.go",
@@ -46,35 +50,43 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
     },
     "Listed.X": {
       "file": "target/steps.go",
-      "line": 46
+      "line": 46,
+      "ref": "go://example.com/target#listedX"
     },
     "Local.First": {
       "file": "target/steps.go",
-      "line": 216
+      "line": 216,
+      "ref": "go://example.com/target#locals"
     },
     "Mid.B": {
       "file": "target/steps.go",
-      "line": 227
+      "line": 227,
+      "ref": "go://example.com/target#midB"
     },
     "Mode.Auto": {
       "file": "target/steps.go",
-      "line": 201
+      "line": 201,
+      "ref": "go://example.com/target#modeAuto"
     },
     "Mode.Off": {
       "file": "target/steps.go",
-      "line": 199
+      "line": 199,
+      "ref": "go://example.com/target#modeOff"
     },
     "Mode.On": {
       "file": "target/steps.go",
-      "line": 200
+      "line": 200,
+      "ref": "go://example.com/target#modeOn"
     },
     "Pace.B": {
       "file": "target/steps.go",
-      "line": 255
+      "line": 255,
+      "ref": "go://example.com/target#paceB"
     },
     "Pace.C": {
       "file": "target/steps.go",
-      "line": 256
+      "line": 256,
+      "ref": "go://example.com/target#paceC"
     },
     "Power.Mid": {
       "file": "target/steps.go",
@@ -82,11 +94,13 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
     },
     "Power.Tail": {
       "file": "target/steps.go",
-      "line": 10
+      "line": 10,
+      "ref": "go://example.com/target#powerTail"
     },
     "Ratio.Hidden": {
       "file": "target/builds.go",
-      "line": 9
+      "line": 9,
+      "ref": "go://example.com/target#ratioHidden"
     },
     "Ratio.Mid": {
       "file": "target/builds.go",
@@ -98,7 +112,8 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
     },
     "Shift.Hidden": {
       "file": "target/builds.go",
-      "line": 62
+      "line": 62,
+      "ref": "go://example.com/target#shiftHidden"
     },
     "Shift.Mid": {
       "file": "target/builds.go",
@@ -106,7 +121,8 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
     },
     "State.Unknown": {
       "file": "target/steps.go",
-      "line": 181
+      "line": 181,
+      "ref": "go://example.com/target#stateUnknown"
     },
     "Times.Mid": {
       "file": "target/steps.go",
@@ -126,7 +142,8 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
     },
     "Unit.B": {
       "file": "target/steps.go",
-      "line": 243
+      "line": 243,
+      "ref": "go://example.com/target#unitB"
     },
     "Wave.Mid": {
       "file": "target/steps.go",
@@ -134,7 +151,8 @@ whose name a deletion replaces with a blank one, and controls a deletion moves c
     },
     "Wave.Tail": {
       "file": "target/steps.go",
-      "line": 165
+      "line": 165,
+      "ref": "go://example.com/target#waveTail"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
   "symbols": {
-    "UnusedTool": { "file": "target/package.json", "line": 11 }
+    "UnusedTool": { "file": "target/package.json", "line": 11, "ref": "ts://@example/target/package.json#example-unused-tool:dev-dependency" }
   }
 }

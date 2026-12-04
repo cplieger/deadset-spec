@@ -5,6 +5,6 @@
     "AngularBuild": { "file": "target/package.json", "line": 15 },
     "AngularCli": { "file": "target/package.json", "line": 16 },
     "CompilerCli": { "file": "target/package.json", "line": 17 },
-    "UnreadPrefix": { "file": "target/package.json", "line": 18 }
+    "UnreadPrefix": { "file": "target/package.json", "line": 18, "ref": "ts://@example/target/package.json#unread-prefix:dev-dependency" }
   }
 }

@@ -5,7 +5,8 @@
   "symbols": {
     "orphan": {
       "file": "target/src/main.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/main.ts#orphan"
     },
     "made": {
       "file": "target/cycle/gen.ts",
@@ -13,11 +14,13 @@
     },
     "used": {
       "file": "target/user/use.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/user/use.ts#used"
     },
     "UseFile": {
       "file": "target/user/use.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/user/use.ts#"
     }
   }
 }

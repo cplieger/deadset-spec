@@ -8,19 +8,19 @@ nothing on. Both modules are local modules the target requires and replaces.
 -- fixture.json --
 {
   "symbols": {
-    "busy.Pause": { "file": "target/busy.go", "line": 42 },
+    "busy.Pause": { "file": "target/busy.go", "line": 42, "ref": "go://example.com/target#busy.Pause" },
     "stamp.Show": { "file": "target/stamp.go", "line": 13 },
-    "stamp.Label": { "file": "target/stamp.go", "line": 15 },
+    "stamp.Label": { "file": "target/stamp.go", "line": 15, "ref": "go://example.com/target#stamp.Label" },
     "busy.Backoff": { "file": "target/busy.go", "line": 18 },
     "busy.Attempts": { "file": "target/busy.go", "line": 20 },
-    "busy.Remaining": { "file": "target/busy.go", "line": 22 },
-    "busy.Spare": { "file": "target/busy.go", "line": 24 },
+    "busy.Remaining": { "file": "target/busy.go", "line": 22, "ref": "go://example.com/target#busy.Remaining" },
+    "busy.Spare": { "file": "target/busy.go", "line": 24, "ref": "go://example.com/target#busy.Spare" },
     "budget.Remaining": { "file": "target/busy.go", "line": 28 },
-    "deadQuota": { "file": "target/busy.go", "line": 34 },
+    "deadQuota": { "file": "target/busy.go", "line": 34, "ref": "go://example.com/target#deadQuota" },
     "fault.Code": { "file": "target/fault.go", "line": 7 },
     "fault.Close": { "file": "target/fault.go", "line": 9 },
-    "fault.Flush": { "file": "target/fault.go", "line": 11 },
-    "recorder.Close": { "file": "target/recorder.go", "line": 7 }
+    "fault.Flush": { "file": "target/fault.go", "line": 11, "ref": "go://example.com/target#fault.Flush" },
+    "recorder.Close": { "file": "target/recorder.go", "line": 7, "ref": "go://example.com/target#recorder.Close" }
   }
 }
 -- target/go.mod --

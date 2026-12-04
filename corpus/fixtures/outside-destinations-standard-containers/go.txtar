@@ -4,10 +4,10 @@ atomic.Value and one in a context, and reads each back.
 -- fixture.json --
 {
   "symbols": {
-    "status.String": { "file": "target/main.go", "line": 15 },
-    "entry.Status": { "file": "target/main.go", "line": 19 },
-    "role.Name": { "file": "target/main.go", "line": 24 },
-    "role.String": { "file": "target/main.go", "line": 28 },
+    "status.String": { "file": "target/main.go", "line": 15, "ref": "go://example.com/target#status.String" },
+    "entry.Status": { "file": "target/main.go", "line": 19, "ref": "go://example.com/target#entry.Status" },
+    "role.Name": { "file": "target/main.go", "line": 24, "ref": "go://example.com/target#role.Name" },
+    "role.String": { "file": "target/main.go", "line": 28, "ref": "go://example.com/target#role.String" },
     "key.ID": { "file": "target/main.go", "line": 32 },
     "tracer.String": { "file": "target/main.go", "line": 39 }
   }

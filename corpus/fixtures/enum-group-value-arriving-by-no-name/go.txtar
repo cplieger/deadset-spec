@@ -16,7 +16,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "AnyDecoded.Tail": {
       "file": "target/variables.go",
-      "line": 12
+      "line": 12,
+      "ref": "go://example.com/target#anyDecodedTail"
     },
     "Both.Mid": {
       "file": "target/conversions.go",
@@ -24,7 +25,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Both.Tail": {
       "file": "target/conversions.go",
-      "line": 161
+      "line": 161,
+      "ref": "go://example.com/target#bothTail"
     },
     "Boxed.Mid": {
       "file": "target/conversions.go",
@@ -32,7 +34,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Boxed.Tail": {
       "file": "target/conversions.go",
-      "line": 86
+      "line": 86,
+      "ref": "go://example.com/target#boxedTail"
     },
     "Counter.Mid": {
       "file": "target/conversions.go",
@@ -40,7 +43,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Counter.Tail": {
       "file": "target/conversions.go",
-      "line": 50
+      "line": 50,
+      "ref": "go://example.com/target#counterTail"
     },
     "Embedded.Mid": {
       "file": "target/decoders.go",
@@ -48,7 +52,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Embedded.Tail": {
       "file": "target/decoders.go",
-      "line": 191
+      "line": 191,
+      "ref": "go://example.com/target#embeddedTail"
     },
     "Fielded.Mid": {
       "file": "target/decoders.go",
@@ -56,7 +61,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Fielded.Tail": {
       "file": "target/decoders.go",
-      "line": 165
+      "line": 165,
+      "ref": "go://example.com/target#fieldedTail"
     },
     "First.Mid": {
       "file": "target/decoders.go",
@@ -64,7 +70,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "First.Tail": {
       "file": "target/decoders.go",
-      "line": 216
+      "line": 216,
+      "ref": "go://example.com/target#firstTail"
     },
     "Iterated.Mid": {
       "file": "target/ranges.go",
@@ -72,7 +79,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Iterated.Tail": {
       "file": "target/ranges.go",
-      "line": 55
+      "line": 55,
+      "ref": "go://example.com/target#iteratedTail"
     },
     "Keyed.Mid": {
       "file": "target/decoders.go",
@@ -80,7 +88,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Keyed.Tail": {
       "file": "target/decoders.go",
-      "line": 106
+      "line": 106,
+      "ref": "go://example.com/target#keyedTail"
     },
     "Overwritten.Mid": {
       "file": "target/conversions.go",
@@ -88,15 +97,18 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Overwritten.Tail": {
       "file": "target/conversions.go",
-      "line": 106
+      "line": 106,
+      "ref": "go://example.com/target#overwrittenTail"
     },
     "PtrDecoded.Mid": {
       "file": "target/variables.go",
-      "line": 38
+      "line": 38,
+      "ref": "go://example.com/target#ptrDecodedMid"
     },
     "PtrDecoded.Tail": {
       "file": "target/variables.go",
-      "line": 40
+      "line": 40,
+      "ref": "go://example.com/target#ptrDecodedTail"
     },
     "Ranged.Mid": {
       "file": "target/ranges.go",
@@ -104,7 +116,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Ranged.Tail": {
       "file": "target/ranges.go",
-      "line": 10
+      "line": 10,
+      "ref": "go://example.com/target#rangedTail"
     },
     "ReadBinary.Mid": {
       "file": "target/decoders.go",
@@ -112,7 +125,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "ReadBinary.Tail": {
       "file": "target/decoders.go",
-      "line": 87
+      "line": 87,
+      "ref": "go://example.com/target#readBinaryTail"
     },
     "Received.Mid": {
       "file": "target/conversions.go",
@@ -120,7 +134,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Received.Tail": {
       "file": "target/conversions.go",
-      "line": 123
+      "line": 123,
+      "ref": "go://example.com/target#receivedTail"
     },
     "Reflected.Mid": {
       "file": "target/conversions.go",
@@ -128,7 +143,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Reflected.Tail": {
       "file": "target/conversions.go",
-      "line": 68
+      "line": 68,
+      "ref": "go://example.com/target#reflectedTail"
     },
     "Scanned.Mid": {
       "file": "target/decoders.go",
@@ -136,7 +152,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Scanned.Tail": {
       "file": "target/decoders.go",
-      "line": 68
+      "line": 68,
+      "ref": "go://example.com/target#scannedTail"
     },
     "Second.Mid": {
       "file": "target/decoders.go",
@@ -144,7 +161,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Second.Tail": {
       "file": "target/decoders.go",
-      "line": 241
+      "line": 241,
+      "ref": "go://example.com/target#secondTail"
     },
     "Sent.Mid": {
       "file": "target/conversions.go",
@@ -152,7 +170,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Sent.Tail": {
       "file": "target/conversions.go",
-      "line": 143
+      "line": 143,
+      "ref": "go://example.com/target#sentTail"
     },
     "Spread.Mid": {
       "file": "target/decoders.go",
@@ -160,7 +179,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Spread.Tail": {
       "file": "target/decoders.go",
-      "line": 145
+      "line": 145,
+      "ref": "go://example.com/target#spreadTail"
     },
     "Stepped.Mid": {
       "file": "target/ranges.go",
@@ -168,7 +188,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Stepped.Tail": {
       "file": "target/ranges.go",
-      "line": 31
+      "line": 31,
+      "ref": "go://example.com/target#steppedTail"
     },
     "TOMLLevel.Mid": {
       "file": "target/decoders.go",
@@ -176,7 +197,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "TOMLLevel.Tail": {
       "file": "target/decoders.go",
-      "line": 44
+      "line": 44,
+      "ref": "go://example.com/target#tomlLevelTail"
     },
     "Through.Mid": {
       "file": "target/decoders.go",
@@ -184,7 +206,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "Through.Tail": {
       "file": "target/decoders.go",
-      "line": 125
+      "line": 125,
+      "ref": "go://example.com/target#throughTail"
     },
     "ViaPointer.Mid": {
       "file": "target/conversions.go",
@@ -192,7 +215,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "ViaPointer.Tail": {
       "file": "target/conversions.go",
-      "line": 34
+      "line": 34,
+      "ref": "go://example.com/target#viaPointerTail"
     },
     "ViaUnsafe.Mid": {
       "file": "target/conversions.go",
@@ -200,7 +224,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "ViaUnsafe.Tail": {
       "file": "target/conversions.go",
-      "line": 18
+      "line": 18,
+      "ref": "go://example.com/target#viaUnsafeTail"
     },
     "YAMLLevel.Mid": {
       "file": "target/decoders.go",
@@ -208,7 +233,8 @@ target requires and replaces, so the rendering loads with no network access.
     },
     "YAMLLevel.Tail": {
       "file": "target/decoders.go",
-      "line": 20
+      "line": 20,
+      "ref": "go://example.com/target#yamlLevelTail"
     }
   }
 }

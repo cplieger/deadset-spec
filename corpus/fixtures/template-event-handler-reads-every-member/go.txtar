@@ -14,7 +14,8 @@ carries an onclick attribute holding an action.
     },
     "Gadget": {
       "file": "target/main.go",
-      "line": 8
+      "line": 8,
+      "ref": "go://example.com/handler#Gadget"
     }
   }
 }

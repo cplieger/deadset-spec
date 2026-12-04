@@ -6,7 +6,8 @@
     },
     "spare": {
       "file": "target/src/lib/mapped.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/lib/mapped.ts#spare"
     },
     "bare": {
       "file": "target/src/bare.ts",

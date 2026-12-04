@@ -11,7 +11,7 @@ prints only the name of a fourth type. No field is written.
     "cell.Value": { "file": "target/main.go", "line": 17 },
     "cell.hint": { "file": "target/main.go", "line": 18 },
     "header.Title": { "file": "target/main.go", "line": 23 },
-    "badge.Text": { "file": "target/main.go", "line": 28 }
+    "badge.Text": { "file": "target/main.go", "line": 28, "ref": "go://example.com/target#badge.Text" }
   }
 }
 -- target/go.mod --

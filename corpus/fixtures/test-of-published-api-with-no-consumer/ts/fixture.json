@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "unmarshal": { "file": "target/src/index.ts", "line": 1 },
+    "unmarshal": { "file": "target/src/index.ts", "line": 1, "ref": "ts://@example/target/src/index.ts#unmarshal" },
     "testUnmarshal": { "file": "target/src/index.test.ts", "line": 3 }
   }
 }

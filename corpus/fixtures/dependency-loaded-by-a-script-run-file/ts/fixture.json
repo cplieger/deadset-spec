@@ -6,7 +6,8 @@
     },
     "NeverLoaded": {
       "file": "target/package.json",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/target/package.json#never-loaded:dev-dependency"
     }
   }
 }

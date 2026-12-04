@@ -11,7 +11,8 @@ interface requires.
     },
     "AddAddon": {
       "file": "target/proxy/proxy.go",
-      "line": 13
+      "line": 13,
+      "ref": "go://example.com/lib/proxy#AddAddon"
     }
   }
 }

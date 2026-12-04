@@ -11,7 +11,8 @@ field whose type prints itself.
     },
     "User.Email": {
       "file": "target/main.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/view#User.Email"
     },
     "Status.String": {
       "file": "target/main.go",
@@ -19,7 +20,8 @@ field whose type prints itself.
     },
     "Status.Code": {
       "file": "target/main.go",
-      "line": 18
+      "line": 18,
+      "ref": "go://example.com/view#Status.Code"
     },
     "View.Shown": {
       "file": "target/main.go",
@@ -27,19 +29,23 @@ field whose type prints itself.
     },
     "View.WithSuccess": {
       "file": "target/main.go",
-      "line": 26
+      "line": 26,
+      "ref": "go://example.com/view#View.WithSuccess"
     },
     "User": {
       "file": "target/main.go",
-      "line": 9
+      "line": 9,
+      "ref": "go://example.com/view#User"
     },
     "Status": {
       "file": "target/main.go",
-      "line": 14
+      "line": 14,
+      "ref": "go://example.com/view#Status"
     },
     "View": {
       "file": "target/main.go",
-      "line": 20
+      "line": 20,
+      "ref": "go://example.com/view#View"
     }
   }
 }

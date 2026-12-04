@@ -6,9 +6,9 @@ closed world, with an external test file naming two of the package's exports.
   "symbols": {
     "Config": { "file": "target/internal/config/config.go", "line": 5 },
     "Default": { "file": "target/internal/config/config.go", "line": 10 },
-    "Local": { "file": "target/internal/config/config.go", "line": 13 },
+    "Local": { "file": "target/internal/config/config.go", "line": 13, "ref": "go://example.com/target/internal/config#Local" },
     "Load": { "file": "target/internal/config/config.go", "line": 16 },
-    "Fixture": { "file": "target/internal/config/config.go", "line": 19 }
+    "Fixture": { "file": "target/internal/config/config.go", "line": 19, "ref": "go://example.com/target/internal/config#Fixture" }
   }
 }
 -- target/go.mod --

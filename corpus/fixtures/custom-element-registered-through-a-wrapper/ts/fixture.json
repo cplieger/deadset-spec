@@ -22,7 +22,8 @@
     },
     "Described.connectedCallback": {
       "file": "target/src/elements.ts",
-      "line": 22
+      "line": 22,
+      "ref": "ts://@example/target/src/elements.ts#Described.connectedCallback"
     },
     "ByProperty.connectedCallback": {
       "file": "target/src/elements.ts",

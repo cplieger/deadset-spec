@@ -5,7 +5,8 @@ The Go rendering: an initializer both branches overwrite, and one only one branc
   "symbols": {
     "Initial": {
       "file": "target/main.go",
-      "line": 7
+      "line": 7,
+      "ref": "go://example.com/target#main"
     },
     "OneBranch": {
       "file": "target/main.go",

@@ -6,7 +6,7 @@ code a library and the TypeScript code an application.
   "symbols": {
     "Run": { "file": "target/core/core.go", "line": 4 },
     "ClientFile": { "file": "target/client/client.go", "line": 1 },
-    "Fetch": { "file": "target/client/client.go", "line": 4 }
+    "Fetch": { "file": "target/client/client.go", "line": 4, "ref": "go://example.com/service/client#Fetch" }
   }
 }
 -- target/go.mod --

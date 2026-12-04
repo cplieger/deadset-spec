@@ -1,6 +1,6 @@
 {
   "symbols": {
     "Loaded": { "file": "target/src/loaded.ts", "line": 1 },
-    "After": { "file": "target/src/after.ts", "line": 1 }
+    "After": { "file": "target/src/after.ts", "line": 1, "ref": "ts://@example/target/src/after.ts#" }
   }
 }

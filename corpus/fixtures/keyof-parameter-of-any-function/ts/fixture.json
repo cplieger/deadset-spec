@@ -6,7 +6,8 @@
     },
     "Opened": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/main.ts#Events.opened"
     },
     "A": {
       "file": "target/main.ts",
@@ -14,7 +15,8 @@
     },
     "B": {
       "file": "target/main.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/main.ts#Options.b"
     }
   }
 }

@@ -77,27 +77,33 @@ argument is a reflect.Value.
     },
     "T16.item16.Name": {
       "file": "target/main.go",
-      "line": 93
+      "line": 93,
+      "ref": "go://example.com/target#item16.Name"
     },
     "T16.item16.Note": {
       "file": "target/main.go",
-      "line": 94
+      "line": 94,
+      "ref": "go://example.com/target#item16.Note"
     },
     "T16.stored16.Name": {
       "file": "target/main.go",
-      "line": 98
+      "line": 98,
+      "ref": "go://example.com/target#stored16.Name"
     },
     "T16.stored16.Note": {
       "file": "target/main.go",
-      "line": 99
+      "line": 99,
+      "ref": "go://example.com/target#stored16.Note"
     },
     "T18.detail18.Body": {
       "file": "target/main.go",
-      "line": 111
+      "line": 111,
+      "ref": "go://example.com/target#detail18.Body"
     },
     "T19.detail19.Body": {
       "file": "target/main.go",
-      "line": 120
+      "line": 120,
+      "ref": "go://example.com/target#detail19.Body"
     },
     "T2.note.Body": {
       "file": "target/main.go",
@@ -109,7 +115,8 @@ argument is a reflect.Value.
     },
     "T20.row20.Body": {
       "file": "target/main.go",
-      "line": 125
+      "line": 125,
+      "ref": "go://example.com/target#row20.Body"
     },
     "T3.card.Body": {
       "file": "target/main.go",
@@ -117,11 +124,13 @@ argument is a reflect.Value.
     },
     "T4.page.Extra": {
       "file": "target/main.go",
-      "line": 15
+      "line": 15,
+      "ref": "go://example.com/target#page.Extra"
     },
     "T5.page.Draft": {
       "file": "target/main.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/target#page.Draft"
     },
     "T6.story.Body": {
       "file": "target/main.go",

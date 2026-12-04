@@ -7,8 +7,8 @@ converts.
   "symbols": {
     "Store.Find": { "file": "target/store/store.go", "line": 5 },
     "Plain.Find": { "file": "target/store/store.go", "line": 12 },
-    "newEncrypted": { "file": "target/store/store.go", "line": 21 },
-    "Encrypted": { "file": "target/store/store.go", "line": 15 },
+    "newEncrypted": { "file": "target/store/store.go", "line": 21, "ref": "go://example.com/target/store#newEncrypted" },
+    "Encrypted": { "file": "target/store/store.go", "line": 15, "ref": "go://example.com/target/store#encrypted" },
     "Encrypted.Find": { "file": "target/store/store.go", "line": 18 },
     "Use": { "file": "target/store/store.go", "line": 24 }
   }

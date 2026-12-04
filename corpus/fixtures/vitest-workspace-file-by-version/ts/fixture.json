@@ -6,11 +6,13 @@
     },
     "PlainWorkspace": {
       "file": "target/plain/vitest.workspace.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/plain/vitest.workspace.ts#"
     },
     "PlainWorkspaceDefault": {
       "file": "target/plain/vitest.workspace.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/plain/vitest.workspace.ts#default:alias"
     }
   }
 }

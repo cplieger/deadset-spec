@@ -6,7 +6,7 @@ concrete type, and the consumer module that calls both.
 {
   "symbols": {
     "Fault.Unwrap": { "file": "target/fault.go", "line": 10 },
-    "Slip.Unwrap": { "file": "target/slip.go", "line": 10 }
+    "Slip.Unwrap": { "file": "target/slip.go", "line": 10, "ref": "go://example.com/target#Slip.Unwrap" }
   }
 }
 -- target/go.mod --

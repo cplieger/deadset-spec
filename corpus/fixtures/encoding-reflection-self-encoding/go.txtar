@@ -5,9 +5,9 @@ receiver through a pointer, and a type with the same method as a value.
 {
   "symbols": {
     "call.ID": { "file": "target/main.go", "line": 11 },
-    "call.Hidden": { "file": "target/main.go", "line": 12 },
-    "call.Unit": { "file": "target/main.go", "line": 13 },
-    "unit.Label": { "file": "target/main.go", "line": 18 },
+    "call.Hidden": { "file": "target/main.go", "line": 12, "ref": "go://example.com/target#call.Hidden" },
+    "call.Unit": { "file": "target/main.go", "line": 13, "ref": "go://example.com/target#call.Unit" },
+    "unit.Label": { "file": "target/main.go", "line": 18, "ref": "go://example.com/target#unit.Label" },
     "copied.Shown": { "file": "target/main.go", "line": 25 }
   }
 }

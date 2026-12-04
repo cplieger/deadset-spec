@@ -6,7 +6,7 @@ and asserts the field's value to an interface it calls.
   "symbols": {
     "email.Validate": { "file": "target/main.go", "line": 18 },
     "chat.Validate": { "file": "target/main.go", "line": 24 },
-    "chat.Mute": { "file": "target/main.go", "line": 27 }
+    "chat.Mute": { "file": "target/main.go", "line": 27, "ref": "go://example.com/target#chat.Mute" }
   }
 }
 -- target/go.mod --

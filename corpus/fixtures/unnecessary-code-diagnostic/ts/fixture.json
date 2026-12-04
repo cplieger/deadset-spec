@@ -1,6 +1,6 @@
 {
   "symbols": {
     "scaled": { "file": "target/main.ts", "line": 3 },
-    "label": { "file": "target/main.ts", "line": 5 }
+    "label": { "file": "target/main.ts", "line": 5, "ref": "ts://@example/target/main.ts#scaled(label)" }
   }
 }

@@ -38,7 +38,8 @@
     },
     "Lookalike.onMutantTested": {
       "file": "target/tool.config.mjs",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/target/tool.config.mjs#Lookalike.onMutantTested"
     },
     "Lookalike.used": {
       "file": "target/tool.config.mjs",
@@ -50,35 +51,43 @@
     },
     "Seeder.plant": {
       "file": "target/scripts/seed.mjs",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/scripts/seed.mjs#Seeder.plant"
     },
     "Kit.made": {
       "file": "target/packages/kit/src/index.js",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/kit/src/index.js#Kit.made:static"
     },
     "Kit.run": {
       "file": "target/packages/kit/src/index.js",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/kit/src/index.js#Kit.run"
     },
     "kit": {
       "file": "target/packages/kit/src/index.js",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/kit/src/index.js#kit"
     },
     "Route.draft": {
       "file": "target/app/page.js",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/app/page.js#Route.#draft"
     },
     "Job.run": {
       "file": "target/scripts/job.mjs",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/scripts/job.mjs#Job.run"
     },
     "Tool.go": {
       "file": "target/bin/tool.mjs",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/target/bin/tool.mjs#Tool.go"
     },
     "Page.draw": {
       "file": "target/src/page.mjs",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/src/page.mjs#Page.draw"
     },
     "Panel.draw": {
       "file": "target/src/inline.mjs",

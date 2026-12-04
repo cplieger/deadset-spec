@@ -2,7 +2,8 @@
   "symbols": {
     "Dialog": {
       "file": "target/main.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/main.ts#View.dialog"
     },
     "Title": {
       "file": "target/main.ts",

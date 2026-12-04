@@ -7,7 +7,8 @@ variable in a third.
   "symbols": {
     "Named.Describe": {
       "file": "target/main.go",
-      "line": 7
+      "line": 7,
+      "ref": "go://example.com/finder#Named.Describe"
     },
     "Runner.Run": {
       "file": "target/main.go",
@@ -19,15 +20,18 @@ variable in a third.
     },
     "Named": {
       "file": "target/main.go",
-      "line": 5
+      "line": 5,
+      "ref": "go://example.com/finder#Named"
     },
     "Runner": {
       "file": "target/main.go",
-      "line": 9
+      "line": 9,
+      "ref": "go://example.com/finder#Runner"
     },
     "Held": {
       "file": "target/main.go",
-      "line": 13
+      "line": 13,
+      "ref": "go://example.com/finder#Held"
     }
   }
 }

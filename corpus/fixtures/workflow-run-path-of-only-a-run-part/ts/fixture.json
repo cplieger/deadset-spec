@@ -6,23 +6,28 @@
     },
     "LintFile": {
       "file": "target/lint.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/lint.js#"
     },
     "Lint": {
       "file": "target/lint.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/lint.js#lint"
     },
     "Helper": {
       "file": "target/lint.js",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/app/lint.js#unusedHelper"
     },
     "CheckFile": {
       "file": "target/tools/check.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/tools/check.js#"
     },
     "Check": {
       "file": "target/tools/check.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/tools/check.js#check"
     }
   }
 }

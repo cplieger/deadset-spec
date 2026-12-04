@@ -6,7 +6,7 @@ zero value of each member's type through reflect.TypeAssert and reflect.Zero.
 {
   "symbols": {
     "waitMS.Range": { "file": "target/main.go", "line": 19 },
-    "stray.Range": { "file": "target/main.go", "line": 30 }
+    "stray.Range": { "file": "target/main.go", "line": 30, "ref": "go://example.com/target#stray.Range" }
   }
 }
 -- target/go.mod --

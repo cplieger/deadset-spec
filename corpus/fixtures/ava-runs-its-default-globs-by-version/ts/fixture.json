@@ -14,15 +14,18 @@
     },
     "HelperFile": {
       "file": "target/tests/helpers/unused.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/tests/helpers/unused.js#"
     },
     "PrivateFile": {
       "file": "target/tests/_private.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/tests/_private.js#"
     },
     "onlyTested": {
       "file": "target/lib/tested.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/lib/tested.js#onlyTested"
     }
   }
 }

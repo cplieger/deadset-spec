@@ -8,14 +8,14 @@ method, each with a member nothing names.
 {
   "symbols": {
     "kindEnd": { "file": "target/kinds/kinds.go", "line": 13 },
-    "kindSpare": { "file": "target/kinds/kinds.go", "line": 10 },
-    "modeSpare": { "file": "target/kinds/mode.go", "line": 11 },
-    "formatSpare": { "file": "target/kinds/format.go", "line": 9 },
-    "FormatText": { "file": "target/kinds/format.go", "line": 7 },
-    "format.MarshalText": { "file": "target/kinds/format.go", "line": 13 },
-    "labels": { "file": "target/kinds/kinds.go", "line": 16 },
-    "errorKind.String": { "file": "target/kinds/kinds.go", "line": 19 },
-    "mode.UnmarshalText": { "file": "target/kinds/mode.go", "line": 15 }
+    "kindSpare": { "file": "target/kinds/kinds.go", "line": 10, "ref": "go://example.com/target/kinds#kindSpare" },
+    "modeSpare": { "file": "target/kinds/mode.go", "line": 11, "ref": "go://example.com/target/kinds#modeSpare" },
+    "formatSpare": { "file": "target/kinds/format.go", "line": 9, "ref": "go://example.com/target/kinds#formatSpare" },
+    "FormatText": { "file": "target/kinds/format.go", "line": 7, "ref": "go://example.com/target/kinds#FormatText" },
+    "format.MarshalText": { "file": "target/kinds/format.go", "line": 13, "ref": "go://example.com/target/kinds#format.MarshalText" },
+    "labels": { "file": "target/kinds/kinds.go", "line": 16, "ref": "go://example.com/target/kinds#labels" },
+    "errorKind.String": { "file": "target/kinds/kinds.go", "line": 19, "ref": "go://example.com/target/kinds#errorKind.String" },
+    "mode.UnmarshalText": { "file": "target/kinds/mode.go", "line": 15, "ref": "go://example.com/target/kinds#mode.UnmarshalText" }
   }
 }
 -- target/go.mod --

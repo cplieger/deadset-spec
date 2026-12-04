@@ -8,8 +8,8 @@ calls.
     "Format": { "file": "target/target.go", "line": 7 },
     "Prefix": { "file": "target/prefix.go", "line": 4 },
     "Open": { "file": "target/internal/store/store.go", "line": 5 },
-    "Normalize": { "file": "target/internal/store/normalize.go", "line": 6 },
-    "Run": { "file": "target/cmd/tool/run.go", "line": 6 }
+    "Normalize": { "file": "target/internal/store/normalize.go", "line": 6, "ref": "go://example.com/target/internal/store#Normalize" },
+    "Run": { "file": "target/cmd/tool/run.go", "line": 6, "ref": "go://example.com/target/cmd/tool#Run" }
   }
 }
 -- target/go.mod --

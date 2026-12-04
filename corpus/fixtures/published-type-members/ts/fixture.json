@@ -1,14 +1,14 @@
 {
   "symbols": {
-    "configure": { "file": "target/index.ts", "line": 10 },
+    "configure": { "file": "target/index.ts", "line": 10, "ref": "ts://@example/target/index.ts#configure" },
     "Options.name": { "file": "target/options.ts", "line": 3 },
-    "Options.plugin": { "file": "target/options.ts", "line": 4 },
-    "Plugin.webpack": { "file": "target/options.ts", "line": 9 },
-    "Internal.spare": { "file": "target/index.ts", "line": 6 },
-    "load": { "file": "target/index.ts", "line": 16 },
-    "Loaded.id": { "file": "target/options.ts", "line": 14 },
-    "Loaded.extra": { "file": "target/options.ts", "line": 15 },
-    "Registry": { "file": "target/index.ts", "line": 21 },
-    "Entry.label": { "file": "target/options.ts", "line": 20 }
+    "Options.plugin": { "file": "target/options.ts", "line": 4, "ref": "ts://@example/target/options.ts#Options.plugin" },
+    "Plugin.webpack": { "file": "target/options.ts", "line": 9, "ref": "ts://@example/target/options.ts#Plugin.webpack" },
+    "Internal.spare": { "file": "target/index.ts", "line": 6, "ref": "ts://@example/target/index.ts#Internal.spare" },
+    "load": { "file": "target/index.ts", "line": 16, "ref": "ts://@example/target/index.ts#load" },
+    "Loaded.id": { "file": "target/options.ts", "line": 14, "ref": "ts://@example/target/options.ts#Loaded.id" },
+    "Loaded.extra": { "file": "target/options.ts", "line": 15, "ref": "ts://@example/target/options.ts#Loaded.extra" },
+    "Registry": { "file": "target/index.ts", "line": 21, "ref": "ts://@example/target/index.ts#Registry" },
+    "Entry.label": { "file": "target/options.ts", "line": 20, "ref": "ts://@example/target/options.ts#Entry.label" }
   }
 }

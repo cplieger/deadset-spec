@@ -8,12 +8,12 @@ with no network access.
 {
   "symbols": {
     "Counter.Live": { "file": "target/catalog/catalog.go", "line": 27 },
-    "Counter.Old": { "file": "target/catalog/catalog.go", "line": 30 },
+    "Counter.Old": { "file": "target/catalog/catalog.go", "line": 30, "ref": "go://example.com/target/catalog#Counter.Old" },
     "Fresh": { "file": "target/catalog/catalog.go", "line": 22 },
     "Kept": { "file": "target/catalog/catalog.go", "line": 11 },
-    "Old": { "file": "target/catalog/catalog.go", "line": 6 },
-    "Stale": { "file": "target/catalog/catalog.go", "line": 17 },
-    "StaleToo": { "file": "target/catalog/catalog.go", "line": 18 }
+    "Old": { "file": "target/catalog/catalog.go", "line": 6, "ref": "go://example.com/target/catalog#Old" },
+    "Stale": { "file": "target/catalog/catalog.go", "line": 17, "ref": "go://example.com/target/catalog#Stale" },
+    "StaleToo": { "file": "target/catalog/catalog.go", "line": 18, "ref": "go://example.com/target/catalog#StaleToo" }
   }
 }
 -- target/go.mod --

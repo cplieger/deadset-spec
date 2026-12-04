@@ -2,11 +2,13 @@
   "symbols": {
     "UtilFile": {
       "file": "target/util.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/util.js#"
     },
     "helper": {
       "file": "target/util.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/util.js#helper"
     }
   }
 }

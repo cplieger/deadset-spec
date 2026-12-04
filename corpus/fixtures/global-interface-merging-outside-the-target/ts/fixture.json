@@ -2,7 +2,7 @@
   "symbols": {
     "global": { "file": "target/main.ts", "line": 1 },
     "Window": { "file": "target/main.ts", "line": 2 },
-    "chrome": { "file": "target/main.ts", "line": 3 },
+    "chrome": { "file": "target/main.ts", "line": 3, "ref": "ts://@example/target/main.ts#global.Window.chrome" },
     "ToolOptions": { "file": "target/env.d.ts", "line": 3 },
     "strictOption": { "file": "target/env.d.ts", "line": 4 }
   }

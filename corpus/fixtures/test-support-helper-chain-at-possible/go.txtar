@@ -9,10 +9,10 @@ rendering loads with no network access.
 {
   "symbols": {
     "Live": { "file": "target/catalog/catalog.go", "line": 4 },
-    "Seed": { "file": "target/catalog/catalog.go", "line": 7 },
+    "Seed": { "file": "target/catalog/catalog.go", "line": 7, "ref": "go://example.com/target/catalog#Seed" },
     "NewService": { "file": "target/internal/apitest/apitest.go", "line": 10 },
     "Open": { "file": "target/teststore/teststore.go", "line": 10 },
-    "Unused": { "file": "target/teststore/teststore.go", "line": 16 }
+    "Unused": { "file": "target/teststore/teststore.go", "line": 16, "ref": "go://example.com/target/teststore#Unused" }
   }
 }
 -- target/go.mod --

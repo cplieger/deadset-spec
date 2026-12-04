@@ -9,10 +9,10 @@ library, so the rendering loads with no network access.
 {
   "symbols": {
     "Total": { "file": "target/store/store.go", "line": 15 },
-    "Seed": { "file": "target/store/store.go", "line": 18 },
+    "Seed": { "file": "target/store/store.go", "line": 18, "ref": "go://example.com/target/store#Seed" },
     "New": { "file": "target/fake/fake.go", "line": 13 },
     "Get": { "file": "target/fake/fake.go", "line": 19 },
-    "Unused": { "file": "target/fake/fake.go", "line": 22 }
+    "Unused": { "file": "target/fake/fake.go", "line": 22, "ref": "go://example.com/target/fake#Unused" }
   }
 }
 -- target/go.mod --

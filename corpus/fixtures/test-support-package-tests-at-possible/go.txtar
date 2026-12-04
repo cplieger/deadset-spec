@@ -10,7 +10,7 @@ rendering loads with no network access.
     "Total": { "file": "target/internal/ledger/ledger.go", "line": 6 },
     "TestTotal": { "file": "target/internal/ledger/ledger_test.go", "line": 5 },
     "Count": { "file": "target/tally/tally.go", "line": 6 },
-    "Unused": { "file": "target/tally/tally.go", "line": 12 },
+    "Unused": { "file": "target/tally/tally.go", "line": 12, "ref": "go://example.com/target/tally#Unused" },
     "TestCount": { "file": "target/tally/tally_test.go", "line": 9 }
   }
 }

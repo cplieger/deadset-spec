@@ -6,11 +6,13 @@
     },
     "HeldFile": {
       "file": "target/src/held.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/held.ts#"
     },
     "Held": {
       "file": "target/src/held.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/src/held.ts#held"
     },
     "ThreadFile": {
       "file": "target/src/thread.js",
@@ -18,7 +20,8 @@
     },
     "UnthreadedFile": {
       "file": "target/src/unthreaded.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/unthreaded.js#"
     }
   }
 }

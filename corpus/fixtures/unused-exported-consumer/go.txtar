@@ -4,7 +4,7 @@ of its two exported functions.
 -- fixture.json --
 {
   "symbols": {
-    "DeadExport": { "file": "target/lib.go", "line": 6 },
+    "DeadExport": { "file": "target/lib.go", "line": 6, "ref": "go://example.com/target#DeadExport" },
     "UsedByConsumer": { "file": "target/lib.go", "line": 11 }
   }
 }

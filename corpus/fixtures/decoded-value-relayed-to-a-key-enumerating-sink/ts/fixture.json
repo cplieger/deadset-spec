@@ -2,7 +2,8 @@
   "symbols": {
     "Local.unused": {
       "file": "target/main.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/main.ts#Local.unused"
     },
     "Settings.theme": {
       "file": "target/main.ts",

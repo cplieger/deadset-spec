@@ -12,10 +12,10 @@ with no network access.
     "Document": { "file": "target/internal/edges/edges.go", "line": 8 },
     "Load": { "file": "target/internal/edges/edges.go", "line": 11 },
     "Own": { "file": "target/internal/edges/edges.go", "line": 14 },
-    "Helper": { "file": "target/internal/edges/edges.go", "line": 17 },
+    "Helper": { "file": "target/internal/edges/edges.go", "line": 17, "ref": "go://example.com/target/internal/edges#Helper" },
     "Handle": { "file": "target/api/api.go", "line": 7 },
     "Open": { "file": "target/api/api.go", "line": 12 },
-    "Shared": { "file": "target/api/api.go", "line": 15 },
+    "Shared": { "file": "target/api/api.go", "line": 15, "ref": "go://example.com/target/api#Shared" },
     "Reached": { "file": "target/svc/svc.go", "line": 7 }
   }
 }

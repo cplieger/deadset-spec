@@ -7,16 +7,16 @@ test file of the package reads every field the command only writes.
 {
   "symbols": {
     "inner": { "file": "target/main.go", "line": 5 },
-    "inner.x": { "file": "target/main.go", "line": 6 },
-    "outer.inner": { "file": "target/main.go", "line": 12 },
+    "inner.x": { "file": "target/main.go", "line": 6, "ref": "go://example.com/target#inner.x" },
+    "outer.inner": { "file": "target/main.go", "line": 12, "ref": "go://example.com/target#outer.inner" },
     "spelled": { "file": "target/main.go", "line": 16 },
-    "spelled.y": { "file": "target/main.go", "line": 17 },
-    "nested.spelled": { "file": "target/main.go", "line": 23 },
+    "spelled.y": { "file": "target/main.go", "line": 17, "ref": "go://example.com/target#spelled.y" },
+    "nested.spelled": { "file": "target/main.go", "line": 23, "ref": "go://example.com/target#nested.spelled" },
     "leaf": { "file": "target/main.go", "line": 27 },
-    "leaf.z": { "file": "target/main.go", "line": 28 },
+    "leaf.z": { "file": "target/main.go", "line": 28, "ref": "go://example.com/target#leaf.z" },
     "middle": { "file": "target/main.go", "line": 32 },
-    "middle.leaf": { "file": "target/main.go", "line": 33 },
-    "top.middle": { "file": "target/main.go", "line": 39 }
+    "middle.leaf": { "file": "target/main.go", "line": 33, "ref": "go://example.com/target#middle.leaf" },
+    "top.middle": { "file": "target/main.go", "line": 39, "ref": "go://example.com/target#top.middle" }
   }
 }
 -- target/go.mod --

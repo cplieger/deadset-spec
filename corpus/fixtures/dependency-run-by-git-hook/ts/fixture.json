@@ -6,7 +6,8 @@
     },
     "IdleTool": {
       "file": "target/package.json",
-      "line": 11
+      "line": 11,
+      "ref": "ts://@example/target/package.json#idle-tool:dev-dependency"
     },
     "NeverRun": {
       "file": "target/package.json",

@@ -2,35 +2,43 @@
   "symbols": {
     "loadLiteral": {
       "file": "target/src/loaders.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/src/loaders.ts#loadLiteral"
     },
     "loadPlugin": {
       "file": "target/src/loaders.ts",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/target/src/loaders.ts#loadPlugin"
     },
     "loadEager": {
       "file": "target/src/loaders.ts",
-      "line": 14
+      "line": 14,
+      "ref": "ts://@example/target/src/loaders.ts#loadEager"
     },
     "workerURL": {
       "file": "target/src/loaders.ts",
-      "line": 18
+      "line": 18,
+      "ref": "ts://@example/target/src/loaders.ts#workerURL"
     },
     "LiteralFile": {
       "file": "target/src/literal/one.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/literal/one.ts#"
     },
     "literalValue": {
       "file": "target/src/literal/one.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/literal/one.ts#literalValue"
     },
     "PluginFile": {
       "file": "target/src/plugins/one.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/plugins/one.ts#"
     },
     "pluginValue": {
       "file": "target/src/plugins/one.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/plugins/one.ts#pluginValue"
     },
     "EagerFile": {
       "file": "target/src/eager/one.ts",
@@ -38,15 +46,18 @@
     },
     "eagerValue": {
       "file": "target/src/eager/one.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/eager/one.ts#eagerValue"
     },
     "WorkerFile": {
       "file": "target/src/worker/one.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/worker/one.ts#"
     },
     "workerValue": {
       "file": "target/src/worker/one.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/worker/one.ts#workerValue"
     }
   }
 }

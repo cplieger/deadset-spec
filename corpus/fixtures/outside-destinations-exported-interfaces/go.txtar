@@ -9,10 +9,10 @@ package imports its diag package.
   "symbols": {
     "record.Label": { "file": "target/main.go", "line": 13 },
     "record.Describe": { "file": "target/main.go", "line": 16 },
-    "record.Name": { "file": "target/main.go", "line": 19 },
+    "record.Name": { "file": "target/main.go", "line": 19, "ref": "go://example.com/target#record.Name" },
     "service.Addr": { "file": "target/main.go", "line": 23 },
     "service.Label": { "file": "target/main.go", "line": 27 },
-    "service.Name": { "file": "target/main.go", "line": 30 }
+    "service.Name": { "file": "target/main.go", "line": 30, "ref": "go://example.com/target#service.Name" }
   }
 }
 -- target/go.mod --

@@ -2,7 +2,8 @@
   "symbols": {
     "Plain": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/main.ts#plain(unused)"
     },
     "Trailing": {
       "file": "target/main.ts",

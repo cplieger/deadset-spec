@@ -6,9 +6,9 @@ calls.
 {
   "symbols": {
     "Settings.Name": { "file": "target/main.go", "line": 11 },
-    "Settings.Theme": { "file": "target/main.go", "line": 12 },
+    "Settings.Theme": { "file": "target/main.go", "line": 12, "ref": "go://example.com/target#settings.Theme" },
     "Level.UnmarshalJSON": { "file": "target/main.go", "line": 20 },
-    "Level.Describe": { "file": "target/main.go", "line": 26 }
+    "Level.Describe": { "file": "target/main.go", "line": 26, "ref": "go://example.com/target#level.Describe" }
   }
 }
 -- target/go.mod --

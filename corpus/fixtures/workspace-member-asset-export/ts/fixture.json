@@ -6,7 +6,8 @@
     },
     "orphan": {
       "file": "target/packages/app/src/main.ts",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/app/src/main.ts#orphan"
     },
     "used": {
       "file": "target/packages/ui/src/index.ts",

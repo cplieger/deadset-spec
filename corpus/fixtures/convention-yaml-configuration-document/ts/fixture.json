@@ -3,6 +3,6 @@
     "Parser": { "file": "target/package.json", "line": 11 },
     "Eslint": { "file": "target/package.json", "line": 12 },
     "Plugin": { "file": "target/package.json", "line": 13 },
-    "NeverNamed": { "file": "target/package.json", "line": 14 }
+    "NeverNamed": { "file": "target/package.json", "line": 14, "ref": "ts://@example/target/package.json#never-named:dev-dependency" }
   }
 }

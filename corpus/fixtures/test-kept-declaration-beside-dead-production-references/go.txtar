@@ -7,9 +7,9 @@ loads with no network access.
 -- fixture.json --
 {
   "symbols": {
-    "FixedNow": { "file": "target/clock/clock.go", "line": 7 },
-    "deadOnly": { "file": "target/clock/clock.go", "line": 9 },
-    "Stale": { "file": "target/clock/clock.go", "line": 12 },
+    "FixedNow": { "file": "target/clock/clock.go", "line": 7, "ref": "go://example.com/target/clock#FixedNow" },
+    "deadOnly": { "file": "target/clock/clock.go", "line": 9, "ref": "go://example.com/target/clock#deadOnly" },
+    "Stale": { "file": "target/clock/clock.go", "line": 12, "ref": "go://example.com/target/clock#Stale" },
     "TestClock": { "file": "target/clock/clock_test.go", "line": 6 }
   }
 }

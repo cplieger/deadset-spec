@@ -1,18 +1,18 @@
 {
   "symbols": {
-    "UnusedRuntime": { "file": "target/package.json", "line": 11 },
+    "UnusedRuntime": { "file": "target/package.json", "line": 11, "ref": "ts://@example/target/package.json#unused-runtime:dependency" },
     "UsedRuntime": { "file": "target/package.json", "line": 12 },
-    "CycleA": { "file": "target/package.json", "line": 15 },
-    "CycleB": { "file": "target/package.json", "line": 16 },
-    "Command": { "file": "target/package.json", "line": 17 },
+    "CycleA": { "file": "target/package.json", "line": 15, "ref": "ts://@example/target/package.json#cycle-a:dev-dependency" },
+    "CycleB": { "file": "target/package.json", "line": 16, "ref": "ts://@example/target/package.json#cycle-b:dev-dependency" },
+    "Command": { "file": "target/package.json", "line": 17, "ref": "ts://@example/target/package.json#dev-tool:dev-dependency" },
     "RequiredPeer": { "file": "target/package.json", "line": 18 },
     "PeerHost": { "file": "target/package.json", "line": 19 },
     "OptionalPeer": { "file": "target/package.json", "line": 20 },
-    "OrphanPeer": { "file": "target/package.json", "line": 21 },
+    "OrphanPeer": { "file": "target/package.json", "line": 21, "ref": "ts://@example/target/package.json#orphan-peer:dev-dependency" },
     "PeerOfPeer": { "file": "target/package.json", "line": 22 },
     "ScriptCommand": { "file": "target/package.json", "line": 23 },
-    "UnusedDev": { "file": "target/package.json", "line": 24 },
-    "UnusedPeer": { "file": "target/package.json", "line": 27 },
+    "UnusedDev": { "file": "target/package.json", "line": 24, "ref": "ts://@example/target/package.json#unused-dev:dev-dependency" },
+    "UnusedPeer": { "file": "target/package.json", "line": 27, "ref": "ts://@example/target/package.json#peer-unused:peer-dependency" },
     "UsedPeer": { "file": "target/package.json", "line": 28 }
   }
 }

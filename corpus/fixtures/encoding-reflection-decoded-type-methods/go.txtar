@@ -6,10 +6,10 @@ struct whose interface field holds a pointer it wrote.
 {
   "symbols": {
     "level.UnmarshalText": { "file": "target/main.go", "line": 25 },
-    "settings.String": { "file": "target/main.go", "line": 31 },
+    "settings.String": { "file": "target/main.go", "line": 31, "ref": "go://example.com/target#settings.String" },
     "settings.base": { "file": "target/main.go", "line": 13 },
     "envelope.Data": { "file": "target/main.go", "line": 35 },
-    "envelope.Note": { "file": "target/main.go", "line": 36 }
+    "envelope.Note": { "file": "target/main.go", "line": 36, "ref": "go://example.com/target#envelope.Note" }
   }
 }
 -- target/go.mod --

@@ -6,7 +6,8 @@
     },
     "Implemented.spare": {
       "file": "target/src/main.ts",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/target/src/main.ts#Implemented.spare"
     }
   }
 }

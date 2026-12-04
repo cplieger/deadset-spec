@@ -1,10 +1,10 @@
 {
   "symbols": {
-    "OrphanFile": { "file": "target/orphan.ts", "line": 1 },
-    "Orphan": { "file": "target/orphan.ts", "line": 2 },
-    "StrykerDependency": { "file": "target/e2e/package.json", "line": 7 },
+    "OrphanFile": { "file": "target/orphan.ts", "line": 1, "ref": "ts://@example/target/orphan.ts#" },
+    "Orphan": { "file": "target/orphan.ts", "line": 2, "ref": "ts://@example/target/orphan.ts#orphan" },
+    "StrykerDependency": { "file": "target/e2e/package.json", "line": 7, "ref": "ts://@example/e2e/package.json#@stryker-mutator/core:dev-dependency" },
     "Live": { "file": "target/e2e/hooks.ts", "line": 1 },
-    "ResetForTest": { "file": "target/e2e/hooks.ts", "line": 5 },
+    "ResetForTest": { "file": "target/e2e/hooks.ts", "line": 5, "ref": "ts://@example/e2e/hooks.ts#resetForTest" },
     "LeftPadDependency": { "file": "target/fixtures/sample/package.json", "line": 6 }
   }
 }

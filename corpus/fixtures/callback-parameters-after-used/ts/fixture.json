@@ -1,20 +1,20 @@
 {
   "symbols": {
     "Unused": { "file": "target/main.ts", "line": 7 },
-    "First": { "file": "target/main.ts", "line": 18 },
+    "First": { "file": "target/main.ts", "line": 18, "ref": "ts://@example/target/main.ts#total(first)" },
     "Second": { "file": "target/main.ts", "line": 19 },
-    "Third": { "file": "target/main.ts", "line": 20 },
-    "Value": { "file": "target/main.ts", "line": 26 },
+    "Third": { "file": "target/main.ts", "line": 20, "ref": "ts://@example/target/main.ts#total(third)" },
+    "Value": { "file": "target/main.ts", "line": 26, "ref": "ts://@example/target/main.ts#total(value)" },
     "Skipped": { "file": "target/main.ts", "line": 31 },
     "Kept": { "file": "target/main.ts", "line": 32 },
-    "PatternNameUnread": { "file": "target/main.ts", "line": 39 },
-    "BeforeReadPattern": { "file": "target/main.ts", "line": 46 },
+    "PatternNameUnread": { "file": "target/main.ts", "line": 39, "ref": "ts://@example/target/main.ts#total(right)" },
+    "BeforeReadPattern": { "file": "target/main.ts", "line": 46, "ref": "ts://@example/target/main.ts#total(factor)" },
     "RestSibling": { "file": "target/main.ts", "line": 55 },
-    "RestUnreadInPattern": { "file": "target/main.ts", "line": 64 },
-    "RestUnread": { "file": "target/main.ts", "line": 71 },
-    "BeforeReadRest": { "file": "target/main.ts", "line": 77 },
+    "RestUnreadInPattern": { "file": "target/main.ts", "line": 64, "ref": "ts://@example/target/main.ts#total(unreadRest)" },
+    "RestUnread": { "file": "target/main.ts", "line": 71, "ref": "ts://@example/target/main.ts#total(tail)" },
+    "BeforeReadRest": { "file": "target/main.ts", "line": 77, "ref": "ts://@example/target/main.ts#total(skippedHead)" },
     "ThisParameter": { "file": "target/main.ts", "line": 83 },
-    "DeclaredPatternUnread": { "file": "target/main.ts", "line": 96 },
+    "DeclaredPatternUnread": { "file": "target/main.ts", "line": 96, "ref": "ts://@example/target/main.ts#measure(right)" },
     "DeclaredRestSibling": { "file": "target/main.ts", "line": 105 }
   }
 }

@@ -1,5 +1,5 @@
 {
   "symbols": {
-    "GhostLib": { "file": "target/tools/package.json", "line": 7 }
+    "GhostLib": { "file": "target/tools/package.json", "line": 7, "ref": "ts://@example/tools/package.json#ghost-lib:dependency" }
   }
 }

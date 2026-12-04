@@ -2,7 +2,8 @@
   "symbols": {
     "clock.last": {
       "file": "target/main.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/main.ts#Clock.last"
     },
     "stamp": {
       "file": "target/main.ts",
@@ -10,7 +11,8 @@
     },
     "stamp.at": {
       "file": "target/main.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/main.ts#Stamp.at"
     }
   }
 }

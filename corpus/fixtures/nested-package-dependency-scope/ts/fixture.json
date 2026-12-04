@@ -10,7 +10,8 @@
     },
     "RootOnly": {
       "file": "target/package.json",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/package.json#rootonly:dependency"
     },
     "RootShared": {
       "file": "target/package.json",
@@ -18,7 +19,8 @@
     },
     "ScopedShared": {
       "file": "target/scoped/package.json",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/scoped/package.json#shared:dependency"
     }
   }
 }

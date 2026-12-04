@@ -18,7 +18,8 @@
     },
     "ByLeft.connectedCallback": {
       "file": "target/src/main.ts",
-      "line": 18
+      "line": 18,
+      "ref": "ts://@example/target/src/main.ts#ByLeft.connectedCallback"
     },
     "ByRight.connectedCallback": {
       "file": "target/src/main.ts",

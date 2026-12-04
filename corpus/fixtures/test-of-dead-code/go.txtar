@@ -6,10 +6,10 @@ outside the standard library, so the rendering loads with no network access.
 -- fixture.json --
 {
   "symbols": {
-    "DeadOne": { "file": "target/catalog/catalog.go", "line": 4 },
-    "DeadTwo": { "file": "target/catalog/catalog.go", "line": 7 },
+    "DeadOne": { "file": "target/catalog/catalog.go", "line": 4, "ref": "go://example.com/target/catalog#DeadOne" },
+    "DeadTwo": { "file": "target/catalog/catalog.go", "line": 7, "ref": "go://example.com/target/catalog#DeadTwo" },
     "Live": { "file": "target/catalog/catalog.go", "line": 10 },
-    "TestDeadOnly": { "file": "target/catalog/catalog_test.go", "line": 5 },
+    "TestDeadOnly": { "file": "target/catalog/catalog_test.go", "line": 5, "ref": "go://example.com/target/catalog#TestDeadOnly" },
     "TestMixed": { "file": "target/catalog/catalog_test.go", "line": 9 },
     "assertSum": { "file": "target/catalog/catalog_test.go", "line": 15 }
   }

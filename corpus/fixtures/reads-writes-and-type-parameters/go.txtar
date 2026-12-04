@@ -5,11 +5,11 @@ function whose type parameter neither its signature nor its body names.
 -- fixture.json --
 {
   "symbols": {
-    "WriteOnly": { "file": "target/counters.go", "line": 4 },
+    "WriteOnly": { "file": "target/counters.go", "line": 4, "ref": "go://example.com/app#tally" },
     "Read": { "file": "target/counters.go", "line": 7 },
     "NamedMember": { "file": "target/modes.go", "line": 7 },
-    "UnnamedMember": { "file": "target/modes.go", "line": 9 },
-    "UnusedTypeParameter": { "file": "target/convert.go", "line": 4 },
+    "UnnamedMember": { "file": "target/modes.go", "line": 9, "ref": "go://example.com/app#modeWrite" },
+    "UnusedTypeParameter": { "file": "target/convert.go", "line": 4, "ref": "go://example.com/app#convert[T]" },
     "UsedTypeParameter": { "file": "target/convert.go", "line": 7 }
   }
 }

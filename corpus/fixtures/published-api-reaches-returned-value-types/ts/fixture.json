@@ -2,19 +2,23 @@
   "symbols": {
     "runtime": {
       "file": "target/src/index.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/index.ts#Meta.runtime"
     },
     "getMeta": {
       "file": "target/src/index.ts",
-      "line": 21
+      "line": 21,
+      "ref": "ts://@example/target/src/index.ts#getMeta"
     },
     "version": {
       "file": "target/src/index.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/src/index.ts#Static.version"
     },
     "date": {
       "file": "target/src/index.ts",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/target/src/index.ts#Full.date"
     }
   }
 }

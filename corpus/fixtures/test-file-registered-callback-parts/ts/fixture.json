@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "Unused": { "file": "target/catalog.test.ts", "line": 13 },
+    "Unused": { "file": "target/catalog.test.ts", "line": 13, "ref": "ts://@example/target/catalog.test.ts#" },
     "Value": { "file": "target/catalog.test.ts", "line": 14 },
     "register": { "file": "target/catalog.test.ts", "line": 5 },
     "live": { "file": "target/catalog.ts", "line": 2 }

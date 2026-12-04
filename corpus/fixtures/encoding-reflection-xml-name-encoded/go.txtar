@@ -5,7 +5,8 @@ The Go rendering: a type an XML encoder alone reaches.
   "symbols": {
     "item.Spare": {
       "file": "target/main.go",
-      "line": 12
+      "line": 12,
+      "ref": "go://example.com/target#item.Spare"
     },
     "item.Title": {
       "file": "target/main.go",

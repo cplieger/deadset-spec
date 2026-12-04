@@ -1,6 +1,6 @@
 {
   "symbols": {
     "g": { "file": "target/src/impl-b.ts", "line": 1 },
-    "spare": { "file": "target/src/impl-b.ts", "line": 5 }
+    "spare": { "file": "target/src/impl-b.ts", "line": 5, "ref": "ts://@example/target/src/impl-b.ts#spare" }
   }
 }

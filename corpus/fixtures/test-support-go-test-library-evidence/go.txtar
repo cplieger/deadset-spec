@@ -12,7 +12,8 @@ no test library. Nothing is fetched, so the rendering loads with no network acce
     },
     "One": {
       "file": "target/plain/plain.go",
-      "line": 4
+      "line": 4,
+      "ref": "go://example.com/target/plain#One"
     }
   }
 }

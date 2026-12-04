@@ -10,7 +10,8 @@
     },
     "C": {
       "file": "target/main.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/main.ts#Payload.c"
     },
     "Click": {
       "file": "target/main.ts",
@@ -18,7 +19,8 @@
     },
     "Key": {
       "file": "target/main.ts",
-      "line": 11
+      "line": 11,
+      "ref": "ts://@example/target/main.ts#Handlers.key"
     }
   }
 }

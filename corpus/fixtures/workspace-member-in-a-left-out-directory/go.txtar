@@ -5,8 +5,8 @@ calls.
 -- fixture.json --
 {
   "symbols": {
-    "R": { "file": "target/r.go", "line": 4 },
-    "T": { "file": "target/_tools/t.go", "line": 4 }
+    "R": { "file": "target/r.go", "line": 4, "ref": "go://example.com/root#R" },
+    "T": { "file": "target/_tools/t.go", "line": 4, "ref": "go://example.com/tools#T" }
   }
 }
 -- target/go.work --

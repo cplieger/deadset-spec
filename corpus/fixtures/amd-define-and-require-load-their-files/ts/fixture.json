@@ -14,11 +14,13 @@
     },
     "LazyFile": {
       "file": "target/lazy.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/lazy.js#"
     },
     "SkippedFile": {
       "file": "target/own/skipped.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/own/skipped.js#"
     },
     "LeftPad": {
       "file": "target/package.json",
@@ -26,15 +28,18 @@
     },
     "UnusedPkg": {
       "file": "target/package.json",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/app/package.json#unused-pkg:dependency"
     },
     "never": {
       "file": "target/own/skipped.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/own/skipped.js#never"
     },
     "later": {
       "file": "target/index.js",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/app/index.js#later"
     }
   }
 }

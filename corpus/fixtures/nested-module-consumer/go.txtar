@@ -7,7 +7,7 @@ and calls one of its two functions.
   "symbols": {
     "Used": { "file": "target/lib.go", "line": 4 },
     "helper": { "file": "target/lib.go", "line": 6 },
-    "Spare": { "file": "target/lib.go", "line": 9 }
+    "Spare": { "file": "target/lib.go", "line": 9, "ref": "go://example.com/lib#Spare" }
   }
 }
 -- target/go.mod --

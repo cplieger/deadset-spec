@@ -1,9 +1,9 @@
 {
   "symbols": {
     "Total": { "file": "target/store.ts", "line": 14 },
-    "Seed": { "file": "target/store.ts", "line": 19 },
+    "Seed": { "file": "target/store.ts", "line": 19, "ref": "ts://@example/target/store.ts#seed" },
     "New": { "file": "target/fake/fake.ts", "line": 13 },
     "Get": { "file": "target/fake/fake.ts", "line": 7 },
-    "Unused": { "file": "target/fake/fake.ts", "line": 18 }
+    "Unused": { "file": "target/fake/fake.ts", "line": 18, "ref": "ts://@example/target/fake/fake.ts#unused" }
   }
 }

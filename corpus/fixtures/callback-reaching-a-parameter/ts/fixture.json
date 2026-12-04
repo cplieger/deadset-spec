@@ -10,7 +10,8 @@
     },
     "InitExtra": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/main.ts#Init.extra"
     },
     "InitUsed": {
       "file": "target/main.ts",
@@ -22,7 +23,8 @@
     },
     "NamedSpare": {
       "file": "target/main.ts",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/target/main.ts#Named.spare"
     }
   }
 }

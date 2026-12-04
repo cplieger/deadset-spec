@@ -5,7 +5,7 @@ project whose only Go file is one an installed npm package ships.
 -- fixture.json --
 {
   "symbols": {
-    "F": { "file": "target/alpha/a.go", "line": 4 },
+    "F": { "file": "target/alpha/a.go", "line": 4, "ref": "go://example.com/alpha#F" },
     "ToJSON": { "file": "target/web/node_modules/flatted/golang/pkg/flatted/flatted.go", "line": 4 }
   }
 }

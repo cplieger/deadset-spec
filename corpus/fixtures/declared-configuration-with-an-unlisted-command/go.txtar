@@ -8,9 +8,9 @@ ios/arm64, a platform the toolchain links only externally.
   "configurations": ["ios-arm64", "linux-amd64"],
   "symbols": {
     "Used": { "file": "target/lib/lib.go", "line": 4 },
-    "Mobile": { "file": "target/lib/mobile_ios.go", "line": 4 },
+    "Mobile": { "file": "target/lib/mobile_ios.go", "line": 4, "ref": "go://example.com/lib#Mobile" },
     "Name": { "file": "target/tool/tool.go", "line": 4 },
-    "Extra": { "file": "target/tool/tool.go", "line": 7 }
+    "Extra": { "file": "target/tool/tool.go", "line": 7, "ref": "go://example.com/tool#Extra" }
   }
 }
 -- target/app/go.mod --

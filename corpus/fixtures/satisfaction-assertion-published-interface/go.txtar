@@ -4,15 +4,15 @@ type, and an internal package asserting an exported interface nothing names.
 -- fixture.json --
 {
   "symbols": {
-    "PublishedInterface": { "file": "target/lib.go", "line": 5 },
-    "PublishedInterfaceMethod": { "file": "target/lib.go", "line": 6 },
-    "UnexportedInterfaceMethod": { "file": "target/lib.go", "line": 14 },
+    "PublishedInterface": { "file": "target/lib.go", "line": 5, "ref": "go://example.com/lib#Checker" },
+    "PublishedInterfaceMethod": { "file": "target/lib.go", "line": 6, "ref": "go://example.com/lib#Checker.Check" },
+    "UnexportedInterfaceMethod": { "file": "target/lib.go", "line": 14, "ref": "go://example.com/lib#checker.check" },
     "PublishedAssertion": { "file": "target/lib.go", "line": 27 },
     "NamedAssertion": { "file": "target/lib.go", "line": 29 },
-    "UnexportedAssertion": { "file": "target/lib.go", "line": 31 },
-    "InternalInterface": { "file": "target/internal/inner/inner.go", "line": 3 },
-    "InternalInterfaceMethod": { "file": "target/internal/inner/inner.go", "line": 4 },
-    "InternalAssertion": { "file": "target/internal/inner/inner.go", "line": 11 }
+    "UnexportedAssertion": { "file": "target/lib.go", "line": 31, "ref": "go://example.com/lib#checker" },
+    "InternalInterface": { "file": "target/internal/inner/inner.go", "line": 3, "ref": "go://example.com/lib/internal/inner#Prober" },
+    "InternalInterfaceMethod": { "file": "target/internal/inner/inner.go", "line": 4, "ref": "go://example.com/lib/internal/inner#Prober.Probe" },
+    "InternalAssertion": { "file": "target/internal/inner/inner.go", "line": 11, "ref": "go://example.com/lib/internal/inner#Prober" }
   }
 }
 -- target/go.mod --

@@ -2,11 +2,13 @@
   "symbols": {
     "DeadOnly": {
       "file": "target/package.json",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/package.json#dead-only:dependency"
     },
     "FileLevel": {
       "file": "target/package.json",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/package.json#file-level:dependency"
     },
     "Live": {
       "file": "target/package.json",
@@ -14,23 +16,28 @@
     },
     "Reached": {
       "file": "target/package.json",
-      "line": 11
+      "line": 11,
+      "ref": "ts://@example/target/package.json#reached:dependency"
     },
     "DeadFile": {
       "file": "target/dead.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/dead.ts#"
     },
     "first": {
       "file": "target/dead.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/dead.ts#first"
     },
     "second": {
       "file": "target/dead.ts",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/target/dead.ts#second"
     },
     "inner": {
       "file": "target/dead.ts",
-      "line": 16
+      "line": 16,
+      "ref": "ts://@example/target/dead.ts#inner"
     }
   }
 }

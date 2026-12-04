@@ -1,10 +1,10 @@
 {
   "symbols": {
     "Live": { "file": "target/catalog.ts", "line": 2 },
-    "Spare": { "file": "target/catalog.ts", "line": 7 },
+    "Spare": { "file": "target/catalog.ts", "line": 7, "ref": "ts://@example/target/catalog.ts#spare" },
     "TestLive": { "file": "target/catalog.test.ts", "line": 4 },
-    "unusedHelper": { "file": "target/catalog.test.ts", "line": 11 },
-    "checkedLive": { "file": "target/catalog.test.ts", "line": 16 },
-    "fixtureCase": { "file": "target/catalog.test.ts", "line": 21 }
+    "unusedHelper": { "file": "target/catalog.test.ts", "line": 11, "ref": "ts://@example/target/catalog.test.ts#unusedHelper" },
+    "checkedLive": { "file": "target/catalog.test.ts", "line": 16, "ref": "ts://@example/target/catalog.test.ts#checkedLive" },
+    "fixtureCase": { "file": "target/catalog.test.ts", "line": 21, "ref": "ts://@example/target/catalog.test.ts#FixtureCase" }
   }
 }

@@ -2,11 +2,13 @@
   "symbols": {
     "Parsed.unread": {
       "file": "target/main.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/main.ts#Parsed.unread"
     },
     "Fetched.unread": {
       "file": "target/main.ts",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/target/main.ts#Fetched.unread"
     }
   }
 }

@@ -26,7 +26,8 @@
     },
     "SizeBox.unused": {
       "file": "target/src/elements.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/src/elements.ts#SizeBox.unused"
     },
     "Field.observedAttributes": {
       "file": "target/src/elements.ts",
@@ -54,11 +55,13 @@
     },
     "Unregistered.connectedCallback": {
       "file": "target/src/elements.ts",
-      "line": 28
+      "line": 28,
+      "ref": "ts://@example/target/src/elements.ts#Unregistered.connectedCallback"
     },
     "Sub.connectedCallback": {
       "file": "target/src/elements.ts",
-      "line": 32
+      "line": 32,
+      "ref": "ts://@example/target/src/elements.ts#Sub.connectedCallback"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "symbols": {
     "readByVue": { "file": "target/lib.ts", "line": 1 },
-    "hiddenBySvelte": { "file": "target/lib.ts", "line": 2 }
+    "hiddenBySvelte": { "file": "target/lib.ts", "line": 2, "ref": "ts://@example/target/lib.ts#hiddenBySvelte" }
   }
 }

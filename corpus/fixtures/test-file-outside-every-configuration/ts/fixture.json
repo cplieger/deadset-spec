@@ -1,7 +1,7 @@
 {
   "symbols": {
     "live": { "file": "target/src/codec.ts", "line": 2 },
-    "forTests": { "file": "target/src/codec.ts", "line": 7 },
-    "Unused": { "file": "target/test/unit/codec.test.ts", "line": 4 }
+    "forTests": { "file": "target/src/codec.ts", "line": 7, "ref": "ts://@example/target/src/codec.ts#forTests" },
+    "Unused": { "file": "target/test/unit/codec.test.ts", "line": 4, "ref": "ts://@example/target/test/unit/codec.test.ts#testForTests" }
   }
 }

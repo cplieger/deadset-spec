@@ -2,15 +2,18 @@
   "symbols": {
     "Panel": {
       "file": "target/src/index.ts",
-      "line": 10
+      "line": 10,
+      "ref": "ts://@example/target/src/index.ts#Panel"
     },
     "label": {
       "file": "target/src/index.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/src/index.ts#Settings.label"
     },
     "Reading.level": {
       "file": "target/src/index.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/index.ts#Reading.level"
     }
   }
 }

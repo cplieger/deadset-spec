@@ -2,11 +2,13 @@
   "symbols": {
     "OrphanFile": {
       "file": "target/src/orphan.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/orphan.ts#"
     },
     "Unbuilt": {
       "file": "target/src/orphan.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/src/orphan.ts#unbuilt"
     },
     "Format": {
       "file": "target/src/browser.ts",

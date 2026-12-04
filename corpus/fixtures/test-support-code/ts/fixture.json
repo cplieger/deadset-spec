@@ -1,8 +1,8 @@
 {
   "symbols": {
     "Live": { "file": "target/codec.ts", "line": 2 },
-    "Encode": { "file": "target/codec.ts", "line": 7 },
+    "Encode": { "file": "target/codec.ts", "line": 7, "ref": "ts://@example/target/codec.ts#encode" },
     "Fixture": { "file": "target/support/fixtures.ts", "line": 5 },
-    "Unused": { "file": "target/support/fixtures.ts", "line": 10 }
+    "Unused": { "file": "target/support/fixtures.ts", "line": 10, "ref": "ts://@example/target/support/fixtures.ts#unused" }
   }
 }

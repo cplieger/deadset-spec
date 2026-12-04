@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "CalledName": { "file": "target/main.ts", "line": 7 },
+    "CalledName": { "file": "target/main.ts", "line": 7, "ref": "ts://@example/target/main.ts#check(name)" },
     "PassedName": { "file": "target/main.ts", "line": 12 }
   }
 }

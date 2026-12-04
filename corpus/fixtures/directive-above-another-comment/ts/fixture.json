@@ -1,10 +1,10 @@
 {
   "symbols": {
     "AboveMarkerDirective": { "file": "target/main.ts", "line": 6 },
-    "UnderMarker": { "file": "target/main.ts", "line": 8 },
+    "UnderMarker": { "file": "target/main.ts", "line": 8, "ref": "ts://@example/target/main.ts#listCommit" },
     "DecoratedAbove": { "file": "target/main.ts", "line": 12 },
     "BetweenDirective": { "file": "target/main.ts", "line": 15 },
-    "DecoratedBetween": { "file": "target/main.ts", "line": 16 },
+    "DecoratedBetween": { "file": "target/main.ts", "line": 16, "ref": "ts://@example/target/main.ts#BetweenDecoratorAndClass" },
     "TrailingOnDecorator": { "file": "target/main.ts", "line": 18 },
     "DecoratedTrailing": { "file": "target/main.ts", "line": 19 }
   }

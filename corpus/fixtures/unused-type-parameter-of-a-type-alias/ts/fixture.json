@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "Unread": { "file": "target/src/main.ts", "line": 1 },
+    "Unread": { "file": "target/src/main.ts", "line": 1, "ref": "ts://@example/target/src/main.ts#HandleArgs<Unread>" },
     "Value": { "file": "target/src/main.ts", "line": 3 },
     "Tag": { "file": "target/src/main.ts", "line": 5 }
   }

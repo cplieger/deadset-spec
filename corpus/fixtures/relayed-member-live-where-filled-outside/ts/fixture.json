@@ -2,6 +2,6 @@
   "symbols": {
     "Row.title": { "file": "target/main.ts", "line": 4 },
     "Made.label": { "file": "target/main.ts", "line": 8 },
-    "Kept.unread": { "file": "target/main.ts", "line": 13 }
+    "Kept.unread": { "file": "target/main.ts", "line": 13, "ref": "ts://@example/target/main.ts#Kept.unread" }
   }
 }

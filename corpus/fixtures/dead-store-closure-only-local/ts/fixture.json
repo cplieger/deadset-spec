@@ -2,7 +2,8 @@
   "symbols": {
     "Seen": {
       "file": "target/main.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/main.ts#setup"
     },
     "Read": {
       "file": "target/main.ts",

@@ -14,11 +14,13 @@
     },
     "UnrunFile": {
       "file": "target/smoke/unrun.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/smoke/unrun.js#"
     },
     "onlyTested": {
       "file": "target/lib/tested.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/lib/tested.js#onlyTested"
     }
   }
 }

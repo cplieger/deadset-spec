@@ -6,7 +6,7 @@ declares an interface the record satisfies through one of its two methods.
   "symbols": {
     "Repo.Name": { "file": "target/main.go", "line": 8 },
     "Repo.TableName": { "file": "target/main.go", "line": 12 },
-    "Repo.ResetName": { "file": "target/main.go", "line": 15 }
+    "Repo.ResetName": { "file": "target/main.go", "line": 15, "ref": "go://example.com/target#repo.ResetName" }
   }
 }
 -- target/go.mod --

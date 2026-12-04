@@ -47,7 +47,7 @@
             "minimum": 1
           },
           "ref": {
-            "description": "The stable symbol reference this rendering spells for the subject, as contract/grammar/symbol-ref.md states it: present for a subject a facts entry of the expectation file names, because a binding record names its subject by reference and not by position, and allowed besides only for a subject a row reports a finding about other than a stale suppression, whose finding must then carry it as its symbol.ref. It is a reference of the rendering's own language in a form of the grammar, its path segments spelled canonically.",
+            "description": "The stable symbol reference this rendering spells for the subject, as contract/grammar/symbol-ref.md states it: present for a subject a facts entry of the expectation file names, because a binding record names its subject by reference and not by position, and for a subject a row reports a finding about under a code whose subject is no record, whose finding must then carry it as its symbol.ref; absent on every other entry. It is a reference of the rendering's own language in a form of the grammar, its path segments spelled canonically. Where the grammar establishes exactly one reference from the declaration or the enclosing subject at the entry's site, the ref is that one, and deadset-gen -refs writes it; elsewhere it is written by hand from the grammar, never copied from an analyzer's report.",
             "type": "string",
             "minLength": 1
           }

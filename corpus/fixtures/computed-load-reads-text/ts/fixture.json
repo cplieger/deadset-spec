@@ -2,7 +2,8 @@
   "symbols": {
     "OnlyTested": {
       "file": "target/src/lib.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/src/lib.ts#onlyTested"
     },
     "Run": {
       "file": "target/src/lib.ts",
@@ -14,7 +15,8 @@
     },
     "Title": {
       "file": "target/src/pages/home.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/pages/home.ts#title"
     },
     "LogoFile": {
       "file": "target/src/links/logo.ts",
@@ -22,7 +24,8 @@
     },
     "Logo": {
       "file": "target/src/links/logo.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/links/logo.ts#logo"
     }
   }
 }

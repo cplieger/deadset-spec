@@ -6,12 +6,12 @@ nothing spells.
 {
   "symbols": {
     "KindLiteral": { "file": "target/main.go", "line": 9 },
-    "Kind": { "file": "target/internal/wire/wire.go", "line": 5 },
-    "KindA": { "file": "target/internal/wire/wire.go", "line": 8 },
-    "KindB": { "file": "target/internal/wire/wire.go", "line": 9 },
-    "Mode": { "file": "target/internal/wire/wire.go", "line": 12 },
-    "ModeA": { "file": "target/internal/wire/wire.go", "line": 15 },
-    "ModeB": { "file": "target/internal/wire/wire.go", "line": 16 }
+    "Kind": { "file": "target/internal/wire/wire.go", "line": 5, "ref": "go://example.com/app/internal/wire#Kind" },
+    "KindA": { "file": "target/internal/wire/wire.go", "line": 8, "ref": "go://example.com/app/internal/wire#KindA" },
+    "KindB": { "file": "target/internal/wire/wire.go", "line": 9, "ref": "go://example.com/app/internal/wire#KindB" },
+    "Mode": { "file": "target/internal/wire/wire.go", "line": 12, "ref": "go://example.com/app/internal/wire#Mode" },
+    "ModeA": { "file": "target/internal/wire/wire.go", "line": 15, "ref": "go://example.com/app/internal/wire#ModeA" },
+    "ModeB": { "file": "target/internal/wire/wire.go", "line": 16, "ref": "go://example.com/app/internal/wire#ModeB" }
   }
 }
 -- target/go.mod --

@@ -9,7 +9,7 @@ name holds a space in source mode, beside an interface no directive names.
     "Run": { "file": "target/app/app.go", "line": 6 },
     "Color": { "file": "target/app/app.go", "line": 8 },
     "Store": { "file": "target/app/app.go", "line": 10 },
-    "Spare": { "file": "target/app/app.go", "line": 12 },
+    "Spare": { "file": "target/app/app.go", "line": 12, "ref": "go://example.com/target/app#Spare" },
     "Port": { "file": "target/app/ports.go", "line": 5 },
     "Kind": { "file": "target/app/flags.go", "line": 6 },
     "Walker": { "file": "target/app/spaced file.go", "line": 3 }

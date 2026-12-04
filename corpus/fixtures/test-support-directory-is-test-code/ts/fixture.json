@@ -6,7 +6,8 @@
     },
     "spare": {
       "file": "target/test/helpers/make.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/test/helpers/make.ts#spare"
     },
     "onlyTested": {
       "file": "target/src/only-tested.ts",

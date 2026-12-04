@@ -7,7 +7,7 @@ network access.
 {
   "symbols": {
     "Scan.members": { "file": "target/scan.go", "line": 4 },
-    "Scan.total": { "file": "target/scan.go", "line": 5 }
+    "Scan.total": { "file": "target/scan.go", "line": 5, "ref": "go://example.com/target#scan.total" }
   }
 }
 -- target/go.mod --

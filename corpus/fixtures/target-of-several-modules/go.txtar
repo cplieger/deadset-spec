@@ -6,10 +6,10 @@ and one nothing calls.
 -- fixture.json --
 {
   "symbols": {
-    "UnusedReplace": { "file": "target/a/go.mod", "line": 9 },
-    "unusedA": { "file": "target/a/main.go", "line": 7 },
+    "UnusedReplace": { "file": "target/a/go.mod", "line": 9, "ref": "go://example.com/a#example.com/absent@v1.0.0:replace" },
+    "unusedA": { "file": "target/a/main.go", "line": 7, "ref": "go://example.com/a#unusedA" },
     "Used": { "file": "target/b/b.go", "line": 4 },
-    "Unused": { "file": "target/b/b.go", "line": 7 }
+    "Unused": { "file": "target/b/b.go", "line": 7, "ref": "go://example.com/b#Unused" }
   }
 }
 -- target/a/go.mod --

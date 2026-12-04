@@ -6,7 +6,7 @@ declared the same way that no event holds.
 {
   "symbols": {
     "Started.ID": { "file": "target/main.go", "line": 17 },
-    "Stopped.ID": { "file": "target/main.go", "line": 22 }
+    "Stopped.ID": { "file": "target/main.go", "line": 22, "ref": "go://example.com/target#stopped.ID" }
   }
 }
 -- target/go.mod --

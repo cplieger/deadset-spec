@@ -5,8 +5,8 @@ rendering loads with no network access.
 -- fixture.json --
 {
   "symbols": {
-    "Sample.Name": { "file": "target/record.go", "line": 6 },
-    "Draft.Name": { "file": "target/record.go", "line": 12 }
+    "Sample.Name": { "file": "target/record.go", "line": 6, "ref": "go://example.com/target#sample.Name" },
+    "Draft.Name": { "file": "target/record.go", "line": 12, "ref": "go://example.com/target#draft.Title" }
   }
 }
 -- target/go.mod --

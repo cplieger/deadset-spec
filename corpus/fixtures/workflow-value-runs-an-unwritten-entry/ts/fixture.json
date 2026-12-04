@@ -6,11 +6,13 @@
     },
     "ServerFile": {
       "file": "target/scripts/server.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/scripts/server.js#"
     },
     "Serve": {
       "file": "target/scripts/server.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/scripts/server.js#serve"
     }
   }
 }

@@ -5,7 +5,8 @@ The Go rendering: a template directory embedded and read file by file.
   "symbols": {
     "view.Hidden": {
       "file": "target/main.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/target#view.Hidden"
     },
     "view.Name": {
       "file": "target/main.go",

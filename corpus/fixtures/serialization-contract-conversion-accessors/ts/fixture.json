@@ -6,7 +6,8 @@
     },
     "Odd.label": {
       "file": "target/main.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/main.ts#Odd.label"
     },
     "Shape.toJSON": {
       "file": "target/main.ts",

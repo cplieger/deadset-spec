@@ -4,8 +4,8 @@
     "Card.properties": { "file": "target/main.ts", "line": 7 },
     "Card.renderRoot": { "file": "target/main.ts", "line": 9 },
     "Card.label": { "file": "target/main.ts", "line": 13 },
-    "Card.palette": { "file": "target/main.ts", "line": 16 },
-    "Orphan": { "file": "target/main.ts", "line": 20 },
+    "Card.palette": { "file": "target/main.ts", "line": 16, "ref": "ts://@example/target/main.ts#Card.palette:static" },
+    "Orphan": { "file": "target/main.ts", "line": 20, "ref": "ts://@example/target/main.ts#Orphan" },
     "Orphan.styles": { "file": "target/main.ts", "line": 21 }
   }
 }

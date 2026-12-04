@@ -2,7 +2,8 @@
   "symbols": {
     "LegacyPad": {
       "file": "target/package.json",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/package.json#left%7Epad:dependency"
     }
   }
 }

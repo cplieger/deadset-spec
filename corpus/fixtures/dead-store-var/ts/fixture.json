@@ -2,11 +2,13 @@
   "symbols": {
     "Overwritten": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/main.ts#hoisted"
     },
     "Nested": {
       "file": "target/main.ts",
-      "line": 11
+      "line": 11,
+      "ref": "ts://@example/target/main.ts#nested"
     },
     "Kept": {
       "file": "target/main.ts",

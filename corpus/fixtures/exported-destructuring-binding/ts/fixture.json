@@ -6,7 +6,8 @@
     },
     "Unimported": {
       "file": "target/hooks.ts",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/target/hooks.ts#useForm"
     }
   }
 }

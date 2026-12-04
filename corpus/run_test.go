@@ -53,7 +53,8 @@ func TestUnexpectedNamesEveryFindingAndRecordNoRowNames(t *testing.T) {
 		},
 		StaleSuppressions: []wireStale{{Code: "DS9003", Position: at("a.ts", 1)}},
 	}
-	got := unexpectedOf(report, expect, map[string]Site{"Kept": {File: "target/a.ts", Line: 3}})
+	manifest := &Manifest{Symbols: map[string]ManifestPosition{"Kept": {File: "target/a.ts", Line: new(3), Ref: "ts://@example/target/a.ts#kept"}}}
+	got := unexpectedOf(report, expect, map[string]Site{"Kept": {File: "target/a.ts", Line: 3}}, manifest)
 	want := []Unexpected{
 		{File: "target/a.ts", Line: 1, Report: "DS9003"},
 		{File: "target/a.ts", Line: 3, Report: "DS1503"},
@@ -135,9 +136,10 @@ func TestEdgeDifferencesHoldTheSymbolToTheDocumentsBytes(t *testing.T) {
 	}
 }
 
-// TestAnswerOfHoldsAFindingToTheRefTheManifestPins pins that a row whose
-// manifest entry spells a ref is answered by a finding carrying exactly that
-// reference, and a row whose entry spells none by its position alone.
+// TestAnswerOfHoldsAFindingToTheRefTheManifestPins pins that a row is answered
+// by a finding carrying exactly the reference its manifest entry spells, the
+// bytes of the canonical spelling, and a finding spelling it otherwise answers
+// nothing.
 func TestAnswerOfHoldsAFindingToTheRefTheManifestPins(t *testing.T) {
 	row := &Row{Symbol: "unused", Report: "DS1002", Confidence: "certain"}
 	sites := map[string]Site{"unused": {File: "target/src/my file.ts", Line: 1}}
@@ -149,15 +151,13 @@ func TestAnswerOfHoldsAFindingToTheRefTheManifestPins(t *testing.T) {
 		}()}}}
 	}
 	pinned := &Manifest{Symbols: map[string]ManifestPosition{"unused": {File: "target/src/my file.ts", Line: new(1), Ref: "ts://./src/my%20file.ts#unused"}}}
-	unpinned := &Manifest{Symbols: map[string]ManifestPosition{"unused": {File: "target/src/my file.ts", Line: new(1)}}}
 	for _, tc := range []struct {
 		manifest *Manifest
 		ref      string
 		want     string
 	}{
 		{pinned, "ts://./src/my%20file.ts#unused", ""},
-		{pinned, "ts://./src/my file.ts#unused", "want the finding at target/src/my file.ts:1 to carry the reference ts://./src/my%20file.ts#unused, got ts://./src/my file.ts#unused"},
-		{unpinned, "ts://./src/my file.ts#unused", ""},
+		{pinned, "ts://./src/my file.ts#unused", "want DS1002 as the finding at target/src/my file.ts:1 carrying the reference ts://./src/my%20file.ts#unused, got DS1002 naming ts://./src/my file.ts#unused"},
 	} {
 		if _, got := answerOf(&Expectation{}, row, sites, tc.manifest, held(tc.ref)); got != tc.want {
 			t.Errorf("answerOf(ref %q) message = %q, want %q", tc.ref, got, tc.want)

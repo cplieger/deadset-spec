@@ -4,9 +4,9 @@ type and on an unexported type. Nothing names the interface as a type.
 -- fixture.json --
 {
   "symbols": {
-    "CheckerMethod": { "file": "target/lib.go", "line": 6 },
+    "CheckerMethod": { "file": "target/lib.go", "line": 6, "ref": "go://example.com/lib#Checker.Check" },
     "PublishedPairAssertion": { "file": "target/lib.go", "line": 19 },
-    "UnexportedTypeAssertion": { "file": "target/lib.go", "line": 21 }
+    "UnexportedTypeAssertion": { "file": "target/lib.go", "line": 21, "ref": "go://example.com/lib#Checker" }
   }
 }
 -- target/go.mod --

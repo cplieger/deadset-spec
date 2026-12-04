@@ -2,11 +2,13 @@
   "symbols": {
     "HeldSecond": {
       "file": "target/main.js",
-      "line": 17
+      "line": 17,
+      "ref": "ts://@example/arity/main.js#(second)"
     },
     "UncountedThird": {
       "file": "target/main.js",
-      "line": 20
+      "line": 20,
+      "ref": "ts://@example/arity/main.js#(third)"
     },
     "MeasuredSecond": {
       "file": "target/main.js",
@@ -14,7 +16,8 @@
     },
     "LocalSecond": {
       "file": "target/main.js",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/arity/main.js#local(second)"
     }
   }
 }

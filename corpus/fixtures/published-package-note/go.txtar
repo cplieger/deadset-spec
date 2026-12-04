@@ -5,8 +5,8 @@ package nothing imports.
 {
   "symbols": {
     "Run": { "file": "target/core/core.go", "line": 4 },
-    "ClientFile": { "file": "target/client/client.go", "line": 1 },
-    "Fetch": { "file": "target/client/client.go", "line": 4 }
+    "ClientFile": { "file": "target/client/client.go", "line": 1, "ref": "go://example.com/service/client#client.go:file" },
+    "Fetch": { "file": "target/client/client.go", "line": 4, "ref": "go://example.com/service/client#Fetch" }
   }
 }
 -- target/go.mod --

@@ -10,11 +10,13 @@
     },
     "UnusedFile": {
       "file": "target/tools/unused.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/tools/unused.ts#"
     },
     "unused": {
       "file": "target/tools/unused.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/tools/unused.ts#unused"
     },
     "CheckFile": {
       "file": "target/tools/check.ts",

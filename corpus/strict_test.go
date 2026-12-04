@@ -1,7 +1,9 @@
 package corpus
 
 import (
+	"bytes"
 	"context"
+	"errors"
 	"os"
 	"strings"
 	"testing"
@@ -182,4 +184,112 @@ func mustEncode(t *testing.T, results *Results) []byte {
 		t.Fatal(err)
 	}
 	return data
+}
+
+// TestACodeRowNeedsTheRefOfItsSubject holds every row reporting a finding about
+// a declaration to a manifest ref: Resolve refuses an entry that spells none,
+// so the runner always answers the row by its subject's identity.
+func TestACodeRowNeedsTheRefOfItsSubject(t *testing.T) {
+	expect := Expectation{Expect: []Row{{Symbol: "Initial", Report: "DS1404", Confidence: "certain"}}}
+	manifest := Manifest{Symbols: map[string]ManifestPosition{"Initial": {File: "target/main.go", Line: new(7)}}}
+	if _, err := Resolve(&expect, "go", &manifest); !errors.Is(err, ErrNoRef) {
+		t.Errorf("Resolve(a DS1404 row with no ref) = %v, want %v", err, ErrNoRef)
+	}
+}
+
+// TestARowIsAnsweredByTheFindingOfItsRef holds a row to the finding whose
+// reference is the row's at its site: a finding for another subject there, or
+// for the renamed enclosing function, answers nothing and is unexpected, and a
+// second finding beside the row's own leaves the row passing.
+func TestARowIsAnsweredByTheFindingOfItsRef(t *testing.T) {
+	expect := &Expectation{Expect: []Row{{Symbol: "Initial", Report: "DS1404", Confidence: "certain"}}}
+	sites := map[string]Site{"Initial": {File: "target/main.go", Line: 7}}
+	manifest := &Manifest{Symbols: map[string]ManifestPosition{"Initial": {File: "target/main.go", Line: new(7), Ref: "go://example.com/app#main"}}}
+	finding := func(ref string, column int) wireFinding {
+		found := wireFinding{Code: "DS1404", Confidence: "certain", Position: wirePosition{Path: "main.go", Line: 7, Column: column}}
+		found.Symbol.Ref = ref
+		return found
+	}
+	for _, tc := range []struct {
+		name       string
+		findings   []wireFinding
+		answered   bool
+		unexpected int
+	}{
+		{"its_own_finding", []wireFinding{finding("go://example.com/app#main", 2)}, true, 0},
+		{"the_enclosing_function_renamed", []wireFinding{finding("go://example.com/app#renamed", 2)}, false, 1},
+		{"another_subject_beside_its_own", []wireFinding{finding("go://example.com/app#other", 2), finding("go://example.com/app#main", 9)}, true, 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			held := &analysis{report: &wireReport{Findings: tc.findings}}
+			_, message := answerOf(expect, &expect.Expect[0], sites, manifest, held)
+			if got := message == ""; got != tc.answered {
+				t.Errorf("answerOf() message = %q, want answered %t", message, tc.answered)
+			}
+			if got := unexpectedOf(held.report, expect, sites, manifest); len(got) != tc.unexpected {
+				t.Errorf("unexpectedOf() = %v, want %d", got, tc.unexpected)
+			}
+		})
+	}
+}
+
+// TestCheckRefusesARefTheGrammarDerivesOtherwise holds a manifest ref to the
+// one contract/grammar/symbol-ref.md derives from the declaration at its site,
+// in a txtar rendering and a directory rendering alike, and holds a code row
+// to carry one.
+func TestCheckRefusesARefTheGrammarDerivesOtherwise(t *testing.T) {
+	for _, tc := range []struct {
+		name, file, from, to, want string
+	}{
+		{"go_txtar_missing", "corpus/fixtures/planted/go.txtar", `"line":3,"ref":"go://example.test/target#DeadExport"`, `"line":3`, ErrNoRef.Error()},
+		{"go_txtar_mismatched", "corpus/fixtures/planted/go.txtar", `#DeadExport"`, `#UsedByConsumer"`, "derives go://example.test/target#DeadExport"},
+		{"ts_directory_missing", "corpus/fixtures/planted/ts/fixture.json", `"line":1,"ref":"ts://target/lib.ts#DeadExport"`, `"line":1`, ErrNoRef.Error()},
+		{"ts_directory_mismatched", "corpus/fixtures/planted/ts/fixture.json", `lib.ts#DeadExport"`, `lib.ts#Dead"`, "derives ts://target/lib.ts#DeadExport"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fsys := plantedFixture()
+			if err := checkPlanted(fsys); err != nil {
+				t.Fatalf("Setup: checkPlanted(planted) = %v, want nil", err)
+			}
+			file := fsys[tc.file]
+			if !bytes.Contains(file.Data, []byte(tc.from)) {
+				t.Fatalf("Setup: %s holds no %s", tc.file, tc.from)
+			}
+			file.Data = bytes.Replace(file.Data, []byte(tc.from), []byte(tc.to), 1)
+			if err := checkPlanted(fsys); err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Errorf("checkPlanted(%s) = %v, want an error naming %q", tc.name, err, tc.want)
+			}
+		})
+	}
+}
+
+// TestFillRefsWritesTheDerivedRefIntoEachRendering pins that deadset-gen -refs
+// writes the ref the grammar derives for a code row that spells none, in a txtar
+// rendering and a directory rendering alike, keeping the entry's layout, and
+// leaves a corpus whose rows all carry theirs unchanged.
+func TestFillRefsWritesTheDerivedRefIntoEachRendering(t *testing.T) {
+	fsys := plantedFixture()
+	files, err := FillRefs(plantedCorpus(fsys))
+	if err != nil || len(files) != 0 {
+		t.Fatalf("FillRefs(planted) = %d files, %v, want none and no error", len(files), err)
+	}
+	for name, spelled := range map[string]string{
+		"corpus/fixtures/planted/go.txtar":        `"line":3,"ref":"go://example.test/target#DeadExport"`,
+		"corpus/fixtures/planted/ts/fixture.json": `"line":1,"ref":"ts://target/lib.ts#DeadExport"`,
+	} {
+		file := fsys[name]
+		file.Data = bytes.Replace(file.Data, []byte(spelled), []byte(spelled[:strings.Index(spelled, ",")]), 1)
+	}
+	files, err = FillRefs(plantedCorpus(fsys))
+	if err != nil {
+		t.Fatalf("FillRefs(planted without refs) error = %v", err)
+	}
+	for name, want := range map[string]string{
+		"corpus/fixtures/planted/go.txtar":        `"line":3, "ref": "go://example.test/target#DeadExport"}`,
+		"corpus/fixtures/planted/ts/fixture.json": `"line":1, "ref": "ts://target/lib.ts#DeadExport"}`,
+	} {
+		if !bytes.Contains(files[name], []byte(want)) {
+			t.Errorf("FillRefs wrote %s as %q, want it to hold %s", name, files[name], want)
+		}
+	}
 }

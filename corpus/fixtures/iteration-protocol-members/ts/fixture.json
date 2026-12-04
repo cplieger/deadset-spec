@@ -6,7 +6,8 @@
     },
     "BagAsync": {
       "file": "target/main.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/main.ts#Bag.[Symbol.asyncIterator]"
     },
     "PairIterator": {
       "file": "target/main.ts",

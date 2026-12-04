@@ -5,7 +5,7 @@ method through the reflect package.
 {
   "symbols": {
     "sample.Name": { "file": "target/main.go", "line": 9 },
-    "sample.Describe": { "file": "target/main.go", "line": 13 }
+    "sample.Describe": { "file": "target/main.go", "line": 13, "ref": "go://example.com/target#sample.Describe" }
   }
 }
 -- target/go.mod --

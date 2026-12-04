@@ -1,6 +1,6 @@
 {
   "symbols": {
     "Scan.members": { "file": "target/scan.ts", "line": 2 },
-    "Scan.total": { "file": "target/scan.ts", "line": 3 }
+    "Scan.total": { "file": "target/scan.ts", "line": 3, "ref": "ts://@example/target/scan.ts#Scan.total" }
   }
 }

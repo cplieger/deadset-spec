@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "SvgModule": { "file": "target/src/shims.d.ts", "line": 2 },
+    "SvgModule": { "file": "target/src/shims.d.ts", "line": 2, "ref": "ts://@example/target/src/shims.d.ts#'*.svg'" },
     "PngModule": { "file": "target/src/shims.d.ts", "line": 7 }
   }
 }

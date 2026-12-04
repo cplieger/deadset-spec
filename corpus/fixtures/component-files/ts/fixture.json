@@ -2,10 +2,10 @@
   "symbols": {
     "localHelper": { "file": "target/Widget.vue", "line": 11 },
     "format": { "file": "target/format.ts", "line": 2 },
-    "unusedFormat": { "file": "target/format.ts", "line": 7 },
+    "unusedFormat": { "file": "target/format.ts", "line": 7, "ref": "ts://@example/target/format.ts#unusedFormat" },
     "title": { "file": "target/model.ts", "line": 4 },
-    "summary": { "file": "target/model.ts", "line": 9 },
+    "summary": { "file": "target/model.ts", "line": 9, "ref": "ts://@example/target/model.ts#Model.summary" },
     "heading": { "file": "target/heading.ts", "line": 2 },
-    "unusedHeading": { "file": "target/heading.ts", "line": 7 }
+    "unusedHeading": { "file": "target/heading.ts", "line": 7, "ref": "ts://@example/target/heading.ts#unusedHeading" }
   }
 }

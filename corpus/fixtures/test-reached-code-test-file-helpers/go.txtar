@@ -7,19 +7,23 @@ file that reads a variable of that file.
   "symbols": {
     "Sample": {
       "file": "target/samples/samples.go",
-      "line": 4
+      "line": 4,
+      "ref": "go://example.com/target/samples#Sample"
     },
     "base": {
       "file": "target/main_test.go",
-      "line": 9
+      "line": 9,
+      "ref": "go://example.com/target#base"
     },
     "helper": {
       "file": "target/main_test.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/target#helper"
     },
     "TestSample": {
       "file": "target/main_test.go",
-      "line": 13
+      "line": 13,
+      "ref": "go://example.com/target#TestSample"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "OnlyTested": { "file": "target/catalog.ts", "line": 6 },
+    "OnlyTested": { "file": "target/catalog.ts", "line": 6, "ref": "ts://@example/target/catalog.ts#onlyTested" },
     "Production": { "file": "target/catalog.ts", "line": 11 }
   }
 }

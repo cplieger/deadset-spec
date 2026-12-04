@@ -6,6 +6,6 @@
     "defaultHidden": { "file": "target/grouped.ts", "line": 7 },
     "wholeShown": { "file": "target/whole.ts", "line": 2 },
     "wholeHidden": { "file": "target/whole.ts", "line": 7 },
-    "barrelSpare": { "file": "target/barrel.ts", "line": 5 }
+    "barrelSpare": { "file": "target/barrel.ts", "line": 5, "ref": "ts://@example/target/barrel.ts#barrelSpare" }
   }
 }

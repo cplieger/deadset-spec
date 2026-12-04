@@ -1,6 +1,6 @@
 {
   "symbols": {
     "Kit": { "file": "target/kit.ts", "line": 2 },
-    "shown": { "file": "target/kit.ts", "line": 4 }
+    "shown": { "file": "target/kit.ts", "line": 4, "ref": "ts://@example/kit/kit.ts#Kit.shown" }
   }
 }

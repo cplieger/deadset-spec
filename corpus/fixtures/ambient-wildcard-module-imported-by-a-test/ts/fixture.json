@@ -10,7 +10,8 @@
     },
     "UnmatchedModule": {
       "file": "target/raw-assets.d.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/raw-assets.d.ts#'*?inline'"
     }
   }
 }

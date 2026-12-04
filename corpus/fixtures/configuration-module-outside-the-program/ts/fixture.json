@@ -3,6 +3,6 @@
     "LintPreset": { "file": "target/package.json", "line": 8 },
     "ListedPreset": { "file": "target/package.json", "line": 9 },
     "TypedPreset": { "file": "target/package.json", "line": 10 },
-    "UnusedKit": { "file": "target/package.json", "line": 11 }
+    "UnusedKit": { "file": "target/package.json", "line": 11, "ref": "ts://@example/target/package.json#@example/unused-kit:dev-dependency" }
   }
 }

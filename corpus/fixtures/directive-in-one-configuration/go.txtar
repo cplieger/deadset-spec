@@ -14,7 +14,8 @@ two configurations, and a directive in the arm64 file alone.
     },
     "unusedEverywhere": {
       "file": "target/main.go",
-      "line": 6
+      "line": 6,
+      "ref": "go://example.com/target#unusedEverywhere"
     }
   }
 }

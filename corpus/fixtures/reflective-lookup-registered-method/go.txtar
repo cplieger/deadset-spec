@@ -8,7 +8,7 @@ replaces, so the rendering loads with no network access.
     "controller.Login": { "file": "target/main.go", "line": 12 },
     "controller.Logout": { "file": "target/main.go", "line": 15 },
     "controller.Update": { "file": "target/main.go", "line": 18 },
-    "controller.Archive": { "file": "target/main.go", "line": 21 }
+    "controller.Archive": { "file": "target/main.go", "line": 21, "ref": "go://example.com/target#controller.Archive" }
   }
 }
 -- target/go.mod --

@@ -1,8 +1,8 @@
 {
   "symbols": {
-    "unused": { "file": "target/src/main.ts", "line": 2 },
-    "recursive": { "file": "target/src/main.ts", "line": 5 },
-    "never": { "file": "target/src/main.ts", "line": 8 },
+    "unused": { "file": "target/src/main.ts", "line": 2, "ref": "ts://@example/target/src/main.ts#outer" },
+    "recursive": { "file": "target/src/main.ts", "line": 5, "ref": "ts://@example/target/src/main.ts#outer" },
+    "never": { "file": "target/src/main.ts", "line": 8, "ref": "ts://@example/target/src/main.ts#outer" },
     "later": { "file": "target/src/main.ts", "line": 10 }
   }
 }

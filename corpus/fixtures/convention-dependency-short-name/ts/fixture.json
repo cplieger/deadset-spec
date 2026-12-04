@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "CoverageIstanbul": { "file": "target/package.json", "line": 8 },
+    "CoverageIstanbul": { "file": "target/package.json", "line": 8, "ref": "ts://@example/target/package.json#@vitest/coverage-istanbul:dev-dependency" },
     "CoverageV8": { "file": "target/package.json", "line": 9 },
     "Vitest": { "file": "target/package.json", "line": 10 }
   }

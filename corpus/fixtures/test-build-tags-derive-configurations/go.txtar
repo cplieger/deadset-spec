@@ -7,10 +7,10 @@ integration test, and a pair of files the race detector's tag selects between.
   "configurations_not_built": [],
   "symbols": {
     "label": { "file": "target/main.go", "line": 5 },
-    "unusedHelper": { "file": "target/main_test.go", "line": 13 },
+    "unusedHelper": { "file": "target/main_test.go", "line": 13, "ref": "go://example.com/app#unusedHelper" },
     "raceOn": { "file": "target/race_on_test.go", "line": 5 },
     "raceOff": { "file": "target/race_off_test.go", "line": 5 },
-    "raceOnly": { "file": "target/race_on_test.go", "line": 7 }
+    "raceOnly": { "file": "target/race_on_test.go", "line": 7, "ref": "go://example.com/app#raceOnly" }
   }
 }
 -- target/go.mod --

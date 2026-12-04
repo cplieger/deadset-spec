@@ -6,14 +6,14 @@ call site invokes through it.
 -- fixture.json --
 {
   "symbols": {
-    "ExportedInterface": { "file": "target/main.go", "line": 13 },
-    "UnexportedInterfaceUncalled": { "file": "target/main.go", "line": 9 },
-    "UnexportedImplementation": { "file": "target/main.go", "line": 33 },
+    "ExportedInterface": { "file": "target/main.go", "line": 13, "ref": "go://example.com/target#Shape" },
+    "UnexportedInterfaceUncalled": { "file": "target/main.go", "line": 9, "ref": "go://example.com/target#shape.sides" },
+    "UnexportedImplementation": { "file": "target/main.go", "line": 33, "ref": "go://example.com/target#square.sides" },
     "ExportedInterfaceUncalled": { "file": "target/main.go", "line": 15 },
     "ExportedImplementation": { "file": "target/main.go", "line": 37 },
     "EmbeddedInSealed": { "file": "target/main.go", "line": 20 },
     "EmbeddedImplementation": { "file": "target/main.go", "line": 39 },
-    "SealedEmbedder": { "file": "target/main.go", "line": 24 }
+    "SealedEmbedder": { "file": "target/main.go", "line": 24, "ref": "go://example.com/target#Failure" }
   }
 }
 -- target/go.mod --

@@ -2,11 +2,13 @@
   "symbols": {
     "LoginFile": {
       "file": "target/e2e/login.flow.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/e2e/login.flow.ts#"
     },
     "Login": {
       "file": "target/e2e/login.flow.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/e2e/login.flow.ts#login"
     },
     "CheckoutFile": {
       "file": "target/app/flows/checkout.flow.ts",

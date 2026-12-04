@@ -8,11 +8,11 @@ loads with no network access.
 {
   "symbols": {
     "Live": { "file": "target/core/core.go", "line": 4 },
-    "Legacy": { "file": "target/core/core.go", "line": 7 },
-    "Shared": { "file": "target/core/core.go", "line": 10 },
-    "shared": { "file": "target/core/core.go", "line": 12 },
-    "Make": { "file": "target/helpers/helpers.go", "line": 6 },
-    "TestMake": { "file": "target/main_test.go", "line": 9 }
+    "Legacy": { "file": "target/core/core.go", "line": 7, "ref": "go://example.com/target/core#Legacy" },
+    "Shared": { "file": "target/core/core.go", "line": 10, "ref": "go://example.com/target/core#Shared" },
+    "shared": { "file": "target/core/core.go", "line": 12, "ref": "go://example.com/target/core#shared" },
+    "Make": { "file": "target/helpers/helpers.go", "line": 6, "ref": "go://example.com/target/helpers#Make" },
+    "TestMake": { "file": "target/main_test.go", "line": 9, "ref": "go://example.com/target#TestMake" }
   }
 }
 -- target/go.mod --

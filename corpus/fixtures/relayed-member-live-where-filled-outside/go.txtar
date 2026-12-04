@@ -9,7 +9,7 @@ target requires and replaces, so the rendering loads with no network access.
   "symbols": {
     "Row.title": { "file": "target/main.go", "line": 14 },
     "Made.label": { "file": "target/main.go", "line": 19 },
-    "Kept.unread": { "file": "target/main.go", "line": 25 }
+    "Kept.unread": { "file": "target/main.go", "line": 25, "ref": "go://example.com/target#kept.Unread" }
   }
 }
 -- target/go.mod --

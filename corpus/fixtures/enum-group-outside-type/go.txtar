@@ -6,7 +6,7 @@ conversion from an integer produces, naming the first member and no other.
 {
   "symbols": {
     "rttFailed": { "file": "target/rtt.go", "line": 11 },
-    "rttUntested": { "file": "target/rtt.go", "line": 12 }
+    "rttUntested": { "file": "target/rtt.go", "line": 12, "ref": "go://example.com/target#rttUntested" }
   }
 }
 -- target/go.mod --

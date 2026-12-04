@@ -1,8 +1,8 @@
 {
   "symbols": {
-    "inSpec": { "file": "target/catalog.ts", "line": 2 },
-    "inTests": { "file": "target/catalog.ts", "line": 7 },
-    "inMocks": { "file": "target/catalog.ts", "line": 12 },
+    "inSpec": { "file": "target/catalog.ts", "line": 2, "ref": "ts://@example/target/catalog.ts#inSpec" },
+    "inTests": { "file": "target/catalog.ts", "line": 7, "ref": "ts://@example/target/catalog.ts#inTests" },
+    "inMocks": { "file": "target/catalog.ts", "line": 12, "ref": "ts://@example/target/catalog.ts#inMocks" },
     "production": { "file": "target/catalog.ts", "line": 17 },
     "seed": { "file": "target/scripts/seed.ts", "line": 2 }
   }

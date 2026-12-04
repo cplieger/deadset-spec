@@ -1,11 +1,11 @@
 {
   "symbols": {
     "Counter.Live": { "file": "target/catalog.ts", "line": 39 },
-    "Counter.Old": { "file": "target/catalog.ts", "line": 42 },
+    "Counter.Old": { "file": "target/catalog.ts", "line": 42, "ref": "ts://@example/target/catalog.ts#Counter.old" },
     "Fresh": { "file": "target/catalog.ts", "line": 32 },
     "Kept": { "file": "target/catalog.ts", "line": 19 },
-    "Old": { "file": "target/catalog.ts", "line": 10 },
-    "Stale": { "file": "target/catalog.ts", "line": 28 },
-    "StaleToo": { "file": "target/catalog.ts", "line": 29 }
+    "Old": { "file": "target/catalog.ts", "line": 10, "ref": "ts://@example/target/catalog.ts#old" },
+    "Stale": { "file": "target/catalog.ts", "line": 28, "ref": "ts://@example/target/catalog.ts#stale" },
+    "StaleToo": { "file": "target/catalog.ts", "line": 29, "ref": "ts://@example/target/catalog.ts#staleToo" }
   }
 }

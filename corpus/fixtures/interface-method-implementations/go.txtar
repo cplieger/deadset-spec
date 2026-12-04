@@ -7,9 +7,9 @@ second interface that a call site invokes.
 {
   "symbols": {
     "Store.Get": { "file": "target/store/store.go", "line": 5 },
-    "Store.Reset": { "file": "target/store/store.go", "line": 6 },
+    "Store.Reset": { "file": "target/store/store.go", "line": 6, "ref": "go://example.com/target/store#Store.Reset" },
     "Memory.Get": { "file": "target/store/store.go", "line": 13 },
-    "Memory.Reset": { "file": "target/store/store.go", "line": 16 },
+    "Memory.Reset": { "file": "target/store/store.go", "line": 16, "ref": "go://example.com/target/store#Memory.Reset" },
     "Disk.Get": { "file": "target/store/store.go", "line": 22 },
     "Disk.Reset": { "file": "target/store/store.go", "line": 25 },
     "Clearer.Reset": { "file": "target/store/store.go", "line": 32 },

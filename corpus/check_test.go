@@ -55,7 +55,7 @@ func TestResolveExpectationsBinds(t *testing.T) {
 				{Symbol: "SatisfiesWriter", Report: "none", RetainedBy: []string{"interface-satisfaction"}},
 			}},
 			manifest: Manifest{Symbols: map[string]ManifestPosition{
-				"DeadExport":      {File: "target/dead.go", Line: line(5)},
+				"DeadExport":      {File: "target/dead.go", Line: line(5), Ref: "go://example.com/fixture#DeadExport"},
 				"SatisfiesWriter": {File: "target/writer.go", Line: line(12)},
 			}},
 			want: map[string]Site{
@@ -81,7 +81,7 @@ func TestResolveExpectationsBinds(t *testing.T) {
 					{Symbol: "PlainDead", Report: "DS1002", Confidence: "certain"},
 				},
 			},
-			manifest: Manifest{Symbols: map[string]ManifestPosition{"PlainDead": {File: "target/main.go", Line: line(12)}}},
+			manifest: Manifest{Symbols: map[string]ManifestPosition{"PlainDead": {File: "target/main.go", Line: line(12), Ref: "go://example.com/app#plainDead"}}},
 			want:     map[string]Site{"PlainDead": {File: "target/main.go", Line: 12}},
 		},
 		{
@@ -94,7 +94,7 @@ func TestResolveExpectationsBinds(t *testing.T) {
 					{Symbol: "PlainDead", Report: "DS1002", Confidence: "certain"},
 				},
 			},
-			manifest: Manifest{Symbols: map[string]ManifestPosition{"PlainDead": {File: "target/main.ts", Line: line(12)}}},
+			manifest: Manifest{Symbols: map[string]ManifestPosition{"PlainDead": {File: "target/main.ts", Line: line(12), Ref: "go://example.com/app#plainDead"}}},
 			want:     map[string]Site{"PlainDead": {File: "target/main.ts", Line: 12}},
 		},
 		{
@@ -115,8 +115,8 @@ func TestResolveExpectationsBinds(t *testing.T) {
 				{Symbol: "SpelledToo", Report: "DS1002", Confidence: "possible", Details: &Details{NameLiteral: "SpelledLiteral"}},
 			}},
 			manifest: Manifest{Symbols: map[string]ManifestPosition{
-				"Spelled":        {File: "target/a.go", Line: line(3)},
-				"SpelledToo":     {File: "target/a.go", Line: line(4)},
+				"Spelled":        {File: "target/a.go", Line: line(3), Ref: "go://example.com/app#spelled"},
+				"SpelledToo":     {File: "target/a.go", Line: line(4), Ref: "go://example.com/app#spelledToo"},
 				"SpelledLiteral": {File: "target/b.go", Line: line(7)},
 			}},
 			want: map[string]Site{
@@ -459,7 +459,7 @@ func TestCheckConfigurations(t *testing.T) {
 // fixture lands and keeps being exercised on the same code afterwards.
 func plantedFixture() fstest.MapFS {
 	expect := `{"name":"planted","description":"A planted fixture.","languages":["go","ts"],"target_kind":"library","consumers":["consumer"],"expect":[{"symbol":"DeadExport","report":"DS1001","confidence":"certain"},{"symbol":"UsedByConsumer","report":"none"}]}`
-	goArchive := "-- fixture.json --\n{\"symbols\":{\"DeadExport\":{\"file\":\"target/lib.go\",\"line\":3},\"UsedByConsumer\":{\"file\":\"target/lib.go\",\"line\":5}}}\n" +
+	goArchive := "-- fixture.json --\n{\"symbols\":{\"DeadExport\":{\"file\":\"target/lib.go\",\"line\":3,\"ref\":\"go://example.test/target#DeadExport\"},\"UsedByConsumer\":{\"file\":\"target/lib.go\",\"line\":5}}}\n" +
 		"-- target/go.mod --\nmodule example.test/target\n" +
 		"-- target/lib.go --\npackage target\n\nfunc DeadExport() {}\n\nfunc UsedByConsumer() {}\n" +
 		"-- consumer/go.mod --\nmodule example.test/consumer\n\nrequire example.test/target v0.0.0\n\nreplace example.test/target => ../target\n" +
@@ -467,7 +467,7 @@ func plantedFixture() fstest.MapFS {
 	return fstest.MapFS{
 		"corpus/fixtures/planted/expect.json":              {Data: []byte(expect)},
 		"corpus/fixtures/planted/go.txtar":                 {Data: []byte(goArchive)},
-		"corpus/fixtures/planted/ts/fixture.json":          {Data: []byte(`{"symbols":{"DeadExport":{"file":"target/lib.ts","line":1},"UsedByConsumer":{"file":"target/lib.ts","line":2}}}`)},
+		"corpus/fixtures/planted/ts/fixture.json":          {Data: []byte(`{"symbols":{"DeadExport":{"file":"target/lib.ts","line":1,"ref":"ts://target/lib.ts#DeadExport"},"UsedByConsumer":{"file":"target/lib.ts","line":2}}}`)},
 		"corpus/fixtures/planted/ts/target/package.json":   {Data: []byte(`{"name":"target"}`)},
 		"corpus/fixtures/planted/ts/target/lib.ts":         {Data: []byte("export const DeadExport = 1;\nexport const UsedByConsumer = 2;")},
 		"corpus/fixtures/planted/ts/consumer/package.json": {Data: []byte(`{"name":"consumer"}`)},

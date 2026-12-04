@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "spare": { "file": "target/src/legacy/catalog.ts", "line": 6 },
+    "spare": { "file": "target/src/legacy/catalog.ts", "line": 6, "ref": "ts://@example/target/src/legacy/catalog.ts#spare" },
     "WindowsEntry": { "file": "target/deadset-ignore.json", "line": 4 },
     "kept": { "file": "target/src/legacy/catalog.ts", "line": 11 },
     "SolidusEntry": { "file": "target/deadset-ignore.json", "line": 10 }

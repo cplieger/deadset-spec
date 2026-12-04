@@ -6,7 +6,7 @@ the type the field's method returns.
 {
   "symbols": {
     "cell.Get": { "file": "target/main.go", "line": 13 },
-    "counter.Reset": { "file": "target/main.go", "line": 25 }
+    "counter.Reset": { "file": "target/main.go", "line": 25, "ref": "go://example.com/target#counter.Reset" }
   }
 }
 -- target/go.mod --

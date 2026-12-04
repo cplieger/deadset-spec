@@ -1,7 +1,7 @@
 {
   "symbols": {
-    "FirstLineSignature": { "file": "target/main.ts", "line": 9 },
-    "WrappedSignature": { "file": "target/main.ts", "line": 15 },
+    "FirstLineSignature": { "file": "target/main.ts", "line": 9, "ref": "ts://@example/target/main.ts#firstLine" },
+    "WrappedSignature": { "file": "target/main.ts", "line": 15, "ref": "ts://@example/target/main.ts#wrapped" },
     "WrappedSignature.chunk": { "file": "target/main.ts", "line": 17 }
   }
 }

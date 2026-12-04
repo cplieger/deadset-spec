@@ -22,27 +22,33 @@
     },
     "StrayFile": {
       "file": "target/stray.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/stray.ts#"
     },
     "Stray": {
       "file": "target/stray.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/stray.ts#stray"
     },
     "EntryLocal": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/main.ts#unusedInEntry"
     },
     "NodeWordFile": {
       "file": "target/node.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/node.ts#"
     },
     "NodeWord": {
       "file": "target/node.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/node.ts#launcher"
     },
     "SetUpLocal": {
       "file": "target/setup.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/setup.ts#setUpLocal"
     },
     "CiFile": {
       "file": "target/ci.ts",

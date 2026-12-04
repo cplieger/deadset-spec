@@ -10,11 +10,13 @@
     },
     "Card.shout": {
       "file": "target/main.ts",
-      "line": 15
+      "line": 15,
+      "ref": "ts://@example/target/main.ts#Card.shout"
     },
     "Element.describe": {
       "file": "target/augment.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/augment.ts#'@example/elements'.Element.describe"
     }
   }
 }

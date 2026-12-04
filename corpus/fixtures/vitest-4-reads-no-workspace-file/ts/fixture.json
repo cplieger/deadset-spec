@@ -6,19 +6,23 @@
     },
     "OldSetup": {
       "file": "target/setup/old.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/setup/old.ts#"
     },
     "OldWorkspace": {
       "file": "target/vitest.workspace.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/vitest.workspace.ts#"
     },
     "FakeClock": {
       "file": "target/src/clock.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/src/clock.ts#fakeClock"
     },
     "OldWorkspaceDefault": {
       "file": "target/vitest.workspace.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/vitest.workspace.ts#default:alias"
     }
   }
 }

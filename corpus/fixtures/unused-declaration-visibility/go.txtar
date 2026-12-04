@@ -11,11 +11,11 @@ no network access.
   "symbols": {
     "Counter.Live": { "file": "target/catalog/catalog.go", "line": 26 },
     "Counter.Total": { "file": "target/catalog/catalog.go", "line": 30 },
-    "Counter.stale": { "file": "target/catalog/catalog.go", "line": 27 },
-    "Recurse": { "file": "target/catalog/catalog.go", "line": 17 },
-    "Resolve": { "file": "target/catalog/catalog.go", "line": 7 },
+    "Counter.stale": { "file": "target/catalog/catalog.go", "line": 27, "ref": "go://example.com/target/catalog#Counter.stale" },
+    "Recurse": { "file": "target/catalog/catalog.go", "line": 17, "ref": "go://example.com/target/catalog#Recurse" },
+    "Resolve": { "file": "target/catalog/catalog.go", "line": 7, "ref": "go://example.com/target/catalog#Resolve" },
     "Used": { "file": "target/catalog/catalog.go", "line": 4 },
-    "helper": { "file": "target/catalog/catalog.go", "line": 13 },
+    "helper": { "file": "target/catalog/catalog.go", "line": 13, "ref": "go://example.com/target/catalog#helper" },
     "usedHelper": { "file": "target/catalog/catalog.go", "line": 10 }
   }
 }

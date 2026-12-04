@@ -6,11 +6,13 @@
     },
     "FieldsExtra": {
       "file": "target/main.ts",
-      "line": 15
+      "line": 15,
+      "ref": "ts://@example/target/main.ts#Fields.extra"
     },
     "FieldsTitle": {
       "file": "target/main.ts",
-      "line": 13
+      "line": 13,
+      "ref": "ts://@example/target/main.ts#Fields.title"
     },
     "LoopedLeft": {
       "file": "target/main.ts",
@@ -22,7 +24,8 @@
     },
     "LoopedSpare": {
       "file": "target/main.ts",
-      "line": 26
+      "line": 26,
+      "ref": "ts://@example/target/main.ts#Looped.spare"
     },
     "PayloadClose": {
       "file": "target/main.ts",
@@ -30,7 +33,8 @@
     },
     "PayloadIdle": {
       "file": "target/main.ts",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/target/main.ts#Payload.idle"
     },
     "PayloadOpen": {
       "file": "target/main.ts",

@@ -14,11 +14,13 @@
     },
     "StrayFile": {
       "file": "target/other/stray.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/other/stray.js#"
     },
     "Stray": {
       "file": "target/other/stray.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/other/stray.js#stray"
     }
   }
 }

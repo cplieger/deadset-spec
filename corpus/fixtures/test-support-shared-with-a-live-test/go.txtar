@@ -7,7 +7,7 @@ calls.
 {
   "symbols": {
     "Live": { "file": "target/codec/codec.go", "line": 4 },
-    "Dead": { "file": "target/codec/codec.go", "line": 7 },
+    "Dead": { "file": "target/codec/codec.go", "line": 7, "ref": "go://example.com/target/codec#Dead" },
     "Helper": { "file": "target/testsupport/testsupport.go", "line": 6 },
     "TestLive": { "file": "target/codec/codec_test.go", "line": 10 },
     "TestDead": { "file": "target/codec/codec_test.go", "line": 16 }

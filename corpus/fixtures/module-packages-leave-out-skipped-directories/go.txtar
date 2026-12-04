@@ -8,7 +8,7 @@ second node_modules package at the root, a node_modules directory below lib, a
 {
   "symbols": {
     "Used": { "file": "target/lib/lib.go", "line": 4 },
-    "Unused": { "file": "target/lib/lib.go", "line": 7 },
+    "Unused": { "file": "target/lib/lib.go", "line": 7, "ref": "go://example.com/m/lib#Unused" },
     "Installed": { "file": "target/node_modules/tool/golang/tool.go", "line": 4 },
     "Callback": { "file": "target/lib/lib.go", "line": 10 },
     "Imported": { "file": "target/node_modules/helper/helper.go", "line": 6 },

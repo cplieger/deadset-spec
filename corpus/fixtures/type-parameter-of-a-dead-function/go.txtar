@@ -6,8 +6,8 @@ its own.
 {
   "symbols": {
     "keep": { "file": "target/main.go", "line": 8 },
-    "keep.T": { "file": "target/main.go", "line": 9 },
-    "pick": { "file": "target/main.go", "line": 15 },
+    "keep.T": { "file": "target/main.go", "line": 9, "ref": "go://example.com/app#keep[T]" },
+    "pick": { "file": "target/main.go", "line": 15, "ref": "go://example.com/app#pick" },
     "pick.U": { "file": "target/main.go", "line": 16 }
   }
 }

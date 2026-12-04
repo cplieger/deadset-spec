@@ -5,7 +5,7 @@ naming the first member of each and no other.
 -- fixture.json --
 {
   "symbols": {
-    "ModeWrite": { "file": "target/mode.go", "line": 8 },
+    "ModeWrite": { "file": "target/mode.go", "line": 8, "ref": "go://example.com/target#modeWrite" },
     "TierMid": { "file": "target/tier.go", "line": 9 }
   }
 }

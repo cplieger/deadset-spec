@@ -1,15 +1,15 @@
 {
   "symbols": {
-    "Phase.Idle": { "file": "target/phase.ts", "line": 2 },
+    "Phase.Idle": { "file": "target/phase.ts", "line": 2, "ref": "ts://@example/target/phase.ts#Phase.Idle" },
     "Phase.Running": { "file": "target/phase.ts", "line": 3 },
-    "Phase.Stopped": { "file": "target/phase.ts", "line": 4 },
+    "Phase.Stopped": { "file": "target/phase.ts", "line": 4, "ref": "ts://@example/target/phase.ts#Phase.Stopped" },
     "Phase.Failed": { "file": "target/phase.ts", "line": 5 },
-    "Phase.Paused": { "file": "target/phase.ts", "line": 6 },
-    "Phase.Closed": { "file": "target/phase.ts", "line": 7 },
-    "Spare": { "file": "target/phase.ts", "line": 10 },
-    "Tier.Base": { "file": "target/phase.ts", "line": 16 },
-    "Tier.Next": { "file": "target/phase.ts", "line": 17 },
-    "Tier.Alias": { "file": "target/phase.ts", "line": 18 },
+    "Phase.Paused": { "file": "target/phase.ts", "line": 6, "ref": "ts://@example/target/phase.ts#Phase.Paused" },
+    "Phase.Closed": { "file": "target/phase.ts", "line": 7, "ref": "ts://@example/target/phase.ts#Phase.Closed" },
+    "Spare": { "file": "target/phase.ts", "line": 10, "ref": "ts://@example/target/phase.ts#Spare" },
+    "Tier.Base": { "file": "target/phase.ts", "line": 16, "ref": "ts://@example/target/phase.ts#Tier.Base" },
+    "Tier.Next": { "file": "target/phase.ts", "line": 17, "ref": "ts://@example/target/phase.ts#Tier.Next" },
+    "Tier.Alias": { "file": "target/phase.ts", "line": 18, "ref": "ts://@example/target/phase.ts#Tier.Alias" },
     "Tier.Top": { "file": "target/phase.ts", "line": 19 }
   }
 }

@@ -1,10 +1,10 @@
 {
   "symbols": {
     "Payloads.open": { "file": "target/main.ts", "line": 5 },
-    "Payloads.close": { "file": "target/main.ts", "line": 6 },
+    "Payloads.close": { "file": "target/main.ts", "line": 6, "ref": "ts://@example/target/main.ts#Payloads.close" },
     "Operations.rename": { "file": "target/main.ts", "line": 22 },
-    "Operations.remove": { "file": "target/main.ts", "line": 23 },
+    "Operations.remove": { "file": "target/main.ts", "line": 23, "ref": "ts://@example/target/main.ts#Operations.remove" },
     "StoreMap.page": { "file": "target/main.ts", "line": 32 },
-    "StoreMap.theme": { "file": "target/main.ts", "line": 33 }
+    "StoreMap.theme": { "file": "target/main.ts", "line": 33, "ref": "ts://@example/target/main.ts#StoreMap.theme" }
   }
 }

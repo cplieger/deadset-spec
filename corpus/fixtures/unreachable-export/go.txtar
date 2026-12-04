@@ -8,9 +8,9 @@ module is reached by an import.
 {
   "symbols": {
     "Used": { "file": "target/internal/api/api.go", "line": 4 },
-    "Forgotten": { "file": "target/internal/api/api.go", "line": 7 },
+    "Forgotten": { "file": "target/internal/api/api.go", "line": 7, "ref": "go://example.com/target/internal/api#Forgotten" },
     "Reached": { "file": "target/catalog/catalog.go", "line": 6 },
-    "Published": { "file": "target/catalog/catalog.go", "line": 9 }
+    "Published": { "file": "target/catalog/catalog.go", "line": 9, "ref": "go://example.com/target/catalog#Published" }
   }
 }
 -- target/go.mod --

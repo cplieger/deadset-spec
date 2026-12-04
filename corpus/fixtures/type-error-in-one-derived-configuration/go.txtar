@@ -7,7 +7,7 @@ configuration, and a package whose constant no configuration resolves.
   "configurations": ["linux-amd64", "windows-amd64"],
   "configurations_not_built": [],
   "symbols": {
-    "Reload": { "file": "target/sig/sig.go", "line": 5 },
+    "Reload": { "file": "target/sig/sig.go", "line": 5, "ref": "go://example.com/target/sig#Reload" },
     "Watch": { "file": "target/sig/sig.go", "line": 7 },
     "MissingError": { "file": "target/broken/broken.go", "line": 3 }
   }

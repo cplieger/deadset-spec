@@ -11,7 +11,8 @@ build constraint.
     },
     "FuzzText": {
       "file": "target/fuzzing/fuzz.go",
-      "line": 5
+      "line": 5,
+      "ref": "go://example.com/target/fuzzing#FuzzText"
     }
   }
 }

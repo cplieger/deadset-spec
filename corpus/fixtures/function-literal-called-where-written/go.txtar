@@ -6,10 +6,10 @@ a function of its own, so each finding names a declaration of its own.
 -- fixture.json --
 {
   "symbols": {
-    "InitializerCallee": { "file": "target/main.go", "line": 6 },
-    "GoCallee": { "file": "target/main.go", "line": 11 },
-    "DeferCallee": { "file": "target/main.go", "line": 17 },
-    "InPlaceCallee": { "file": "target/main.go", "line": 22 },
+    "InitializerCallee": { "file": "target/main.go", "line": 6, "ref": "go://example.com/target#(n)" },
+    "GoCallee": { "file": "target/main.go", "line": 11, "ref": "go://example.com/target#spawn(i)" },
+    "DeferCallee": { "file": "target/main.go", "line": 17, "ref": "go://example.com/target#deferred(label)" },
+    "InPlaceCallee": { "file": "target/main.go", "line": 22, "ref": "go://example.com/target#inPlace(n)" },
     "ReadCallee": { "file": "target/main.go", "line": 27 }
   }
 }

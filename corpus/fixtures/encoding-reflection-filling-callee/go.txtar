@@ -8,8 +8,8 @@ access.
 {
   "symbols": {
     "login.Name": { "file": "target/main.go", "line": 12 },
-    "login.Remember": { "file": "target/main.go", "line": 13 },
-    "audit.Note": { "file": "target/main.go", "line": 18 }
+    "login.Remember": { "file": "target/main.go", "line": 13, "ref": "go://example.com/target#login.Remember" },
+    "audit.Note": { "file": "target/main.go", "line": 18, "ref": "go://example.com/target#audit.Note" }
   }
 }
 -- target/go.mod --

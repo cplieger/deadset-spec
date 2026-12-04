@@ -2,15 +2,18 @@
   "symbols": {
     "fixedNow": {
       "file": "target/clock.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/clock.ts#fixedNow"
     },
     "deadOnly": {
       "file": "target/clock.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/clock.ts#deadOnly"
     },
     "stale": {
       "file": "target/clock.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/clock.ts#stale"
     },
     "testClock": {
       "file": "target/clock.test.ts",

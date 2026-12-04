@@ -6,11 +6,13 @@
     },
     "OwnGlobal": {
       "file": "target/env.d.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/env.d.ts#OwnGlobal"
     },
     "ownGlobal": {
       "file": "target/env.d.ts",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/target/env.d.ts#ownGlobal"
     }
   }
 }

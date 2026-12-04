@@ -6,7 +6,8 @@
     },
     "PayloadsIdle": {
       "file": "target/keys.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/keys.ts#Payloads.idle"
     },
     "PayloadsImported": {
       "file": "target/keys.ts",
@@ -14,7 +15,8 @@
     },
     "PayloadsOrdinary": {
       "file": "target/keys.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/keys.ts#Payloads.ordinary"
     },
     "PayloadsSwitched": {
       "file": "target/keys.ts",

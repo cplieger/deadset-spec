@@ -5,7 +5,7 @@ of the type to an interface reaches.
 -- fixture.json --
 {
   "symbols": {
-    "ShapedMethod": { "file": "target/store/store.go", "line": 13 }
+    "ShapedMethod": { "file": "target/store/store.go", "line": 13, "ref": "go://example.com/target/store#Store.Read" }
   }
 }
 -- target/go.mod --

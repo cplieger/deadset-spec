@@ -2,11 +2,13 @@
   "symbols": {
     "IdleTypes": {
       "file": "target/package.json",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/package.json#@types/idle:dev-dependency"
     },
     "ModularTypes": {
       "file": "target/package.json",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/package.json#@types/modular:dev-dependency"
     },
     "RunnerTypes": {
       "file": "target/package.json",

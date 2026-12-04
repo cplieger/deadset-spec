@@ -9,10 +9,10 @@
     "Meta.at": { "file": "target/wire.ts", "line": 15 },
     "Stamp.at": { "file": "target/wire.ts", "line": 25 },
     "Stamp.toJSON": { "file": "target/wire.ts", "line": 27 },
-    "Stamp.describe": { "file": "target/wire.ts", "line": 31 },
+    "Stamp.describe": { "file": "target/wire.ts", "line": 31, "ref": "ts://@example/target/wire.ts#Stamp.describe" },
     "Logged.line": { "file": "target/wire.ts", "line": 39 },
-    "Unsent.title": { "file": "target/wire.ts", "line": 20 },
-    "Lookup.refresh": { "file": "target/wire.ts", "line": 44 },
+    "Unsent.title": { "file": "target/wire.ts", "line": 20, "ref": "ts://@example/target/wire.ts#Unsent.title" },
+    "Lookup.refresh": { "file": "target/wire.ts", "line": 44, "ref": "ts://@example/target/wire.ts#Lookup.refresh" },
     "Lookup.flush": { "file": "target/wire.ts", "line": 48 }
   }
 }

@@ -4,7 +4,7 @@ composite literal and read by nothing, and whose type nothing else names.
 -- fixture.json --
 {
   "symbols": {
-    "Settings.mode": { "file": "target/main.go", "line": 9 },
+    "Settings.mode": { "file": "target/main.go", "line": 9, "ref": "go://example.com/target#settings.Mode" },
     "Mode": { "file": "target/main.go", "line": 5 },
     "Settings.name": { "file": "target/main.go", "line": 10 }
   }

@@ -8,15 +8,18 @@ names.
   "symbols": {
     "E20.levelHigh": {
       "file": "target/main.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/target#levelHigh"
     },
     "E20.levelMid": {
       "file": "target/main.go",
-      "line": 10
+      "line": 10,
+      "ref": "go://example.com/target#levelMid"
     },
     "E80.codeX": {
       "file": "target/main.go",
-      "line": 21
+      "line": 21,
+      "ref": "go://example.com/target#codeX"
     }
   }
 }

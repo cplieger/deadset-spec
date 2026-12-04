@@ -11,8 +11,8 @@ with no network access, and its base package is one the host imports.
     "recorder.Reset": { "file": "target/main.go", "line": 16 },
     "recorder.SetDeadline": { "file": "target/main.go", "line": 19 },
     "recorder.Close": { "file": "target/main.go", "line": 22 },
-    "recorder.Label": { "file": "target/main.go", "line": 25 },
-    "recorder.Spare": { "file": "target/main.go", "line": 28 }
+    "recorder.Label": { "file": "target/main.go", "line": 25, "ref": "go://example.com/target#recorder.Label" },
+    "recorder.Spare": { "file": "target/main.go", "line": 28, "ref": "go://example.com/target#recorder.Spare" }
   }
 }
 -- target/go.mod --

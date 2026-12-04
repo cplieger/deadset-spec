@@ -8,7 +8,7 @@ loads with no network access.
   "symbols": {
     "repo.Name": { "file": "target/main.go", "line": 8 },
     "account.ID": { "file": "target/main.go", "line": 13 },
-    "draft.Title": { "file": "target/main.go", "line": 18 }
+    "draft.Title": { "file": "target/main.go", "line": 18, "ref": "go://example.com/target#draft.Title" }
   }
 }
 -- target/go.mod --

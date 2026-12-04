@@ -6,7 +6,7 @@ names, and the consumer module that opens the plugin.
 {
   "symbols": {
     "Handler": { "file": "target/handlers.go", "line": 7 },
-    "Other": { "file": "target/handlers.go", "line": 10 }
+    "Other": { "file": "target/handlers.go", "line": 10, "ref": "go://example.com/target#Other" }
   }
 }
 -- target/go.mod --

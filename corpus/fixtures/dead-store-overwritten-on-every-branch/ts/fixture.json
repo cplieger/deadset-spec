@@ -2,7 +2,8 @@
   "symbols": {
     "Initial": {
       "file": "target/main.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/main.ts#pick"
     },
     "OneBranch": {
       "file": "target/main.ts",

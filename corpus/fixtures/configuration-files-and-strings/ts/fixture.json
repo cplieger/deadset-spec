@@ -3,6 +3,6 @@
     "prepare": { "file": "target/setup/prepare.ts", "line": 2 },
     "UsedByModule": { "file": "target/package.json", "line": 8 },
     "UsedByJSON": { "file": "target/package.json", "line": 9 },
-    "UnusedTool": { "file": "target/package.json", "line": 10 }
+    "UnusedTool": { "file": "target/package.json", "line": 10, "ref": "ts://@example/target/package.json#example-unused-tool:dev-dependency" }
   }
 }

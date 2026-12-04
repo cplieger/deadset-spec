@@ -17,7 +17,8 @@ directive exposes, each naming its first and third member.
     },
     "Indexed.Tail": {
       "file": "target/main.go",
-      "line": 59
+      "line": 59,
+      "ref": "go://example.com/target#indexedTail"
     },
     "Length.Mid": {
       "file": "target/main.go",
@@ -45,7 +46,8 @@ directive exposes, each naming its first and third member.
     },
     "Printed.Tail": {
       "file": "target/main.go",
-      "line": 30
+      "line": 30,
+      "ref": "go://example.com/target#printedTail"
     }
   }
 }

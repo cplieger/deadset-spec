@@ -1,9 +1,9 @@
 {
   "symbols": {
     "Live": { "file": "target/catalog.ts", "line": 2 },
-    "Seed": { "file": "target/catalog.ts", "line": 7 },
+    "Seed": { "file": "target/catalog.ts", "line": 7, "ref": "ts://@example/target/catalog.ts#seed" },
     "NewService": { "file": "target/support/service.ts", "line": 5 },
     "Open": { "file": "target/support/store.ts", "line": 5 },
-    "Unused": { "file": "target/support/store.ts", "line": 10 }
+    "Unused": { "file": "target/support/store.ts", "line": 10, "ref": "ts://@example/target/support/store.ts#unused" }
   }
 }

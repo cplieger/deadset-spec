@@ -2,19 +2,23 @@
   "symbols": {
     "load": {
       "file": "target/support/loader.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/support/loader.ts#load"
     },
     "inner": {
       "file": "target/support/loader.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/support/loader.ts#inner"
     },
     "spare": {
       "file": "target/support/loader.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/support/loader.ts#spare"
     },
     "testLoad": {
       "file": "target/loader.test.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/loader.test.ts#testLoad"
     },
     "rendered": {
       "file": "target/support/render.ts",

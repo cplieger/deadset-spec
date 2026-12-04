@@ -8,10 +8,10 @@ it, so the rendering loads with no network access.
 {
   "symbols": {
     "Live": { "file": "target/pair/pair.go", "line": 4 },
-    "Left": { "file": "target/pair/pair.go", "line": 7 },
-    "Right": { "file": "target/pair/pair.go", "line": 10 },
-    "shared": { "file": "target/pair/pair.go", "line": 13 },
-    "Alone": { "file": "target/pair/pair.go", "line": 16 }
+    "Left": { "file": "target/pair/pair.go", "line": 7, "ref": "go://example.com/target/pair#Left" },
+    "Right": { "file": "target/pair/pair.go", "line": 10, "ref": "go://example.com/target/pair#Right" },
+    "shared": { "file": "target/pair/pair.go", "line": 13, "ref": "go://example.com/target/pair#shared" },
+    "Alone": { "file": "target/pair/pair.go", "line": 16, "ref": "go://example.com/target/pair#Alone" }
   }
 }
 -- target/go.mod --

@@ -5,7 +5,7 @@ and the consumer module that sets the other field.
 {
   "symbols": {
     "Options.label": { "file": "target/options.go", "line": 6 },
-    "Options.note": { "file": "target/options.go", "line": 7 }
+    "Options.note": { "file": "target/options.go", "line": 7, "ref": "go://example.com/target#Options.Note" }
   }
 }
 -- target/go.mod --

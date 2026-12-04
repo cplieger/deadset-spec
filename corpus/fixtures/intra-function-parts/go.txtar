@@ -7,15 +7,15 @@ report.
 -- fixture.json --
 {
   "symbols": {
-    "UnreadParameter": { "file": "target/parts.go", "line": 4 },
+    "UnreadParameter": { "file": "target/parts.go", "line": 4, "ref": "go://example.com/app#scaled(label)" },
     "ReadParameter": { "file": "target/parts.go", "line": 9 },
-    "DroppedResult": { "file": "target/parts.go", "line": 14 },
+    "DroppedResult": { "file": "target/parts.go", "line": 14, "ref": "go://example.com/app#tally" },
     "ReadResult": { "file": "target/parts.go", "line": 17 },
-    "UnreachableStatement": { "file": "target/parts.go", "line": 23 },
-    "DeadStore": { "file": "target/parts.go", "line": 28 },
+    "UnreachableStatement": { "file": "target/parts.go", "line": 23, "ref": "go://example.com/app#halted" },
+    "DeadStore": { "file": "target/parts.go", "line": 28, "ref": "go://example.com/app#overwritten" },
     "LiveStore": { "file": "target/parts.go", "line": 29 },
     "ReachableCase": { "file": "target/parts.go", "line": 47 },
-    "UnreachableCase": { "file": "target/parts.go", "line": 49 }
+    "UnreachableCase": { "file": "target/parts.go", "line": 49, "ref": "go://example.com/app#classify" }
   }
 }
 -- target/go.mod --

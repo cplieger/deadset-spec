@@ -6,7 +6,8 @@
     },
     "Source.extra": {
       "file": "target/main.ts",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/target/main.ts#Source.extra"
     }
   }
 }

@@ -18,7 +18,8 @@
     },
     "Inner": {
       "file": "target/src/index.ts",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/target/src/index.ts#Inner"
     },
     "Me": {
       "file": "target/src/index.ts",
@@ -42,7 +43,8 @@
     },
     "Local": {
       "file": "target/src/index.ts",
-      "line": 41
+      "line": 41,
+      "ref": "ts://@example/target/src/index.ts#Local"
     },
     "Tag": {
       "file": "target/src/index.ts",

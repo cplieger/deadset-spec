@@ -6,8 +6,8 @@ and a module nothing provides.
 {
   "symbols": {
     "Used": { "file": "target/lib/lib.go", "line": 4 },
-    "Spare": { "file": "target/lib/lib.go", "line": 7 },
-    "spare": { "file": "target/lib/lib.go", "line": 10 }
+    "Spare": { "file": "target/lib/lib.go", "line": 7, "ref": "go://example.com/lib#Spare" },
+    "spare": { "file": "target/lib/lib.go", "line": 10, "ref": "go://example.com/lib#spare" }
   }
 }
 -- target/app/go.mod --

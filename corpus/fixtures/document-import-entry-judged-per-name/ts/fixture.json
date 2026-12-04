@@ -6,7 +6,8 @@
     },
     "DemoProps": {
       "file": "target/src/demo.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/demo.ts#DemoProps"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "symbols": {
-    "BrandedNamed": { "file": "target/model.ts", "line": 2 },
-    "AliasAlias": { "file": "target/model.ts", "line": 5 },
-    "FlagFlag": { "file": "target/model.ts", "line": 9 },
-    "TagLabel": { "file": "target/model.ts", "line": 12 }
+    "BrandedNamed": { "file": "target/model.ts", "line": 2, "ref": "ts://@example/target/model.ts#Branded.named" },
+    "AliasAlias": { "file": "target/model.ts", "line": 5, "ref": "ts://@example/target/model.ts#Alias.alias" },
+    "FlagFlag": { "file": "target/model.ts", "line": 9, "ref": "ts://@example/target/model.ts#Flag.flag" },
+    "TagLabel": { "file": "target/model.ts", "line": 12, "ref": "ts://@example/target/model.ts#Tag.label" }
   }
 }

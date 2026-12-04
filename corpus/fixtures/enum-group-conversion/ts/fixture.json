@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "ModeWrite": { "file": "target/levels.ts", "line": 17 },
+    "ModeWrite": { "file": "target/levels.ts", "line": 17, "ref": "ts://@example/target/levels.ts#Mode.Write" },
     "TierMid": { "file": "target/levels.ts", "line": 5 }
   }
 }

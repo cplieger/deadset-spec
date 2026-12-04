@@ -10,8 +10,8 @@ calls a method.
 {
   "symbols": {
     "All": { "file": "target/repo/repo.go", "line": 8 },
-    "Helper": { "file": "target/repo/repo.go", "line": 11 },
-    "Legacy": { "file": "target/repo/repo.go", "line": 14 },
+    "Helper": { "file": "target/repo/repo.go", "line": 11, "ref": "go://example.com/target/repo#Repo.Helper" },
+    "Legacy": { "file": "target/repo/repo.go", "line": 14, "ref": "go://example.com/target/repo#Repo.Legacy" },
     "Wired": { "file": "target/repo/repo.go", "line": 17 },
     "Gen": { "file": "target/gen/gen.go", "line": 9 },
     "Asset": { "file": "target/web/assets/asset.go", "line": 4 }

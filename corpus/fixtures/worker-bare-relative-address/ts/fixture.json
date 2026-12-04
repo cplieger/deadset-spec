@@ -6,7 +6,8 @@
     },
     "RemoteFile": {
       "file": "target/src/remote.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/remote.ts#"
     }
   }
 }

@@ -2,19 +2,23 @@
   "symbols": {
     "Window.fromEntry": {
       "file": "target/index.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/index.ts#global.Window.fromEntry"
     },
     "Window.fromImport": {
       "file": "target/shape.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/shape.ts#global.Window.fromImport"
     },
     "Window.unpublished": {
       "file": "target/internal.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/internal.ts#global.Window.unpublished"
     },
     "area": {
       "file": "target/index.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/index.ts#area"
     }
   }
 }

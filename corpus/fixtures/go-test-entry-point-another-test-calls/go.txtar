@@ -4,7 +4,7 @@ other entry points as its own steps, and calls the command's exported function.
 -- fixture.json --
 {
   "symbols": {
-    "Run": { "file": "target/main.go", "line": 6 },
+    "Run": { "file": "target/main.go", "line": 6, "ref": "go://example.com/app#Run" },
     "TestA": { "file": "target/main_test.go", "line": 6 },
     "TestB": { "file": "target/main_test.go", "line": 15 },
     "BenchmarkC": { "file": "target/main_test.go", "line": 18 },

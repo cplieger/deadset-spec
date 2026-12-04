@@ -4,8 +4,8 @@ literal of the target and the other only by a literal of the one loaded consumer
 -- fixture.json --
 {
   "symbols": {
-    "SpelledInTarget": { "file": "target/lib.go", "line": 5 },
-    "SpelledInConsumer": { "file": "target/lib.go", "line": 7 },
+    "SpelledInTarget": { "file": "target/lib.go", "line": 5, "ref": "go://example.com/lib#Spelled" },
+    "SpelledInConsumer": { "file": "target/lib.go", "line": 7, "ref": "go://example.com/lib#ConsumerSpelled" },
     "TargetLiteral": { "file": "target/lib.go", "line": 9 }
   }
 }

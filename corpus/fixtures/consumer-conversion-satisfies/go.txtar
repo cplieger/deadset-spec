@@ -5,7 +5,7 @@ consumer module that converts one implementing type to it.
 {
   "symbols": {
     "Counter.registerInto": { "file": "target/lib.go", "line": 26 },
-    "Gauge.registerInto": { "file": "target/lib.go", "line": 34 }
+    "Gauge.registerInto": { "file": "target/lib.go", "line": 34, "ref": "go://example.com/target#Gauge.registerInto" }
   }
 }
 -- target/go.mod --

@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "spareImport": { "file": "target/lib/run.ts", "line": 1 },
-    "spare": { "file": "target/lib/values.ts", "line": 2 }
+    "spareImport": { "file": "target/lib/run.ts", "line": 1, "ref": "ts://@example/target/lib/run.ts#spare:import" },
+    "spare": { "file": "target/lib/values.ts", "line": 2, "ref": "ts://@example/target/lib/values.ts#spare" }
   }
 }

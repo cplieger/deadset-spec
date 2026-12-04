@@ -22,11 +22,13 @@
     },
     "Unacted": {
       "file": "target/unacted.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/unacted.js#unacted"
     },
     "UnactedFile": {
       "file": "target/unacted.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/unacted.js#"
     }
   }
 }

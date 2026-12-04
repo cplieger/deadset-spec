@@ -6,9 +6,9 @@ so the fixture pins the assertion and the interface's own method alone.
 -- fixture.json --
 {
   "symbols": {
-    "AssertedInterfaceMethod": { "file": "target/encoder.go", "line": 5 },
-    "Assertion": { "file": "target/payload.go", "line": 8 },
-    "AssertedMethod": { "file": "target/payload.go", "line": 6 }
+    "AssertedInterfaceMethod": { "file": "target/encoder.go", "line": 5, "ref": "go://example.com/app#encoder.Encode" },
+    "Assertion": { "file": "target/payload.go", "line": 8, "ref": "go://example.com/app#encoder" },
+    "AssertedMethod": { "file": "target/payload.go", "line": 6, "ref": "go://example.com/app#payload.Encode" }
   }
 }
 -- target/go.mod --

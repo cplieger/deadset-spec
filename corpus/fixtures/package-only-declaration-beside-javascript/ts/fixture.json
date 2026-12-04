@@ -2,19 +2,23 @@
   "symbols": {
     "LegacyFile": {
       "file": "target/lib/legacy.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/lib/legacy.js#"
     },
     "legacyDead": {
       "file": "target/lib/legacy.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/lib/legacy.js#legacyDead"
     },
     "MainFile": {
       "file": "target/src/main.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/src/main.ts#"
     },
     "main": {
       "file": "target/src/main.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/src/main.ts#main"
     }
   }
 }

@@ -6,7 +6,7 @@ report, and no read, which the write-only kind reports instead.
 -- fixture.json --
 {
   "symbols": {
-    "Hits": { "file": "target/counter.go", "line": 5 },
+    "Hits": { "file": "target/counter.go", "line": 5, "ref": "go://example.com/target#Hits" },
     "Bump": { "file": "target/counter.go", "line": 8 }
   }
 }

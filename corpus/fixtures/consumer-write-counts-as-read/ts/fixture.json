@@ -1,6 +1,6 @@
 {
   "symbols": {
     "Options.label": { "file": "target/options.ts", "line": 3 },
-    "Options.note": { "file": "target/options.ts", "line": 4 }
+    "Options.note": { "file": "target/options.ts", "line": 4, "ref": "ts://@example/target/options.ts#Options.note" }
   }
 }

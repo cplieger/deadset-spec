@@ -6,11 +6,13 @@
     },
     "TestDead": {
       "file": "target/assets.test.ts",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/target/assets.test.ts#testDead"
     },
     "Unused": {
       "file": "target/catalog.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/catalog.ts#unused"
     },
     "ImportMetaScript": {
       "file": "target/import-meta.d.ts",
@@ -22,11 +24,13 @@
     },
     "TestBoth": {
       "file": "target/assets.test.ts",
-      "line": 19
+      "line": 19,
+      "ref": "ts://@example/target/assets.test.ts#testBoth"
     },
     "UnusedToo": {
       "file": "target/catalog.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/catalog.ts#unusedToo"
     }
   }
 }

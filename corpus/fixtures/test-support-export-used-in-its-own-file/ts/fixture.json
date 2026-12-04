@@ -2,7 +2,8 @@
   "symbols": {
     "FakeRequest": {
       "file": "target/support/setup.ts",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/target/support/setup.ts#fakeRequest"
     },
     "FakeNow": {
       "file": "target/support/setup.ts",
@@ -10,7 +11,8 @@
     },
     "FakeNever": {
       "file": "target/support/setup.ts",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/target/support/setup.ts#fakeNever"
     }
   }
 }

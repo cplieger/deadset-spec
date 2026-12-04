@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "DeadExport": { "file": "target/lib.ts", "line": 2 },
+    "DeadExport": { "file": "target/lib.ts", "line": 2, "ref": "ts://@example/target/lib.ts#deadExport" },
     "UsedByConsumer": { "file": "target/lib.ts", "line": 7 }
   }
 }

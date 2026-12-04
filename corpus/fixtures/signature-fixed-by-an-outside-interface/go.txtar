@@ -8,13 +8,13 @@ the standard library, so the rendering loads with no network access.
 {
   "symbols": {
     "WriteTo.count": { "file": "target/internal/state/state.go", "line": 19 },
-    "Save.count": { "file": "target/internal/state/state.go", "line": 25 },
+    "Save.count": { "file": "target/internal/state/state.go", "line": 25, "ref": "go://example.com/target/internal/state#Snapshot.Save" },
     "ReadFrom.r": { "file": "target/internal/state/state.go", "line": 31 },
-    "Load.r": { "file": "target/internal/state/state.go", "line": 36 },
+    "Load.r": { "file": "target/internal/state/state.go", "line": 36, "ref": "go://example.com/target/internal/state#Snapshot.Load(r)" },
     "fault.String": { "file": "target/internal/state/state.go", "line": 48 },
-    "fault.Detail": { "file": "target/internal/state/state.go", "line": 51 },
-    "Archiver": { "file": "target/internal/state/state.go", "line": 63 },
-    "Archive.count": { "file": "target/internal/state/state.go", "line": 68 }
+    "fault.Detail": { "file": "target/internal/state/state.go", "line": 51, "ref": "go://example.com/target/internal/state#fault.Detail" },
+    "Archiver": { "file": "target/internal/state/state.go", "line": 63, "ref": "go://example.com/target/internal/state#Archiver" },
+    "Archive.count": { "file": "target/internal/state/state.go", "line": 68, "ref": "go://example.com/target/internal/state#Snapshot.Archive" }
   }
 }
 -- target/go.mod --

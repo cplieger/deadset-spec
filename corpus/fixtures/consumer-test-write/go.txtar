@@ -4,7 +4,7 @@ touches, and a consumer whose test file alone writes that field.
 -- fixture.json --
 {
   "symbols": {
-    "Options.label": { "file": "target/options.go", "line": 6 },
+    "Options.label": { "file": "target/options.go", "line": 6, "ref": "go://example.com/target#Options.Label" },
     "Defaults": { "file": "target/options.go", "line": 10 }
   }
 }

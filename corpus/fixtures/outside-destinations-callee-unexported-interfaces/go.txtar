@@ -10,7 +10,7 @@ target requires and replaces, so the rendering loads with no network access.
     "config.JSONSchema": { "file": "target/main.go", "line": 10 },
     "config.JSONSchemaExtend": { "file": "target/main.go", "line": 13 },
     "config.Describe": { "file": "target/main.go", "line": 16 },
-    "config.String": { "file": "target/main.go", "line": 19 }
+    "config.String": { "file": "target/main.go", "line": 19, "ref": "go://example.com/target#config.String" }
   }
 }
 -- target/go.mod --

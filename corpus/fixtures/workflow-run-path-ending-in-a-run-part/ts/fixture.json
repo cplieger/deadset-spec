@@ -22,11 +22,13 @@
     },
     "DeepFile": {
       "file": "target/lib/deep.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/lib/deep.js#"
     },
     "Deep": {
       "file": "target/lib/deep.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/lib/deep.js#deep"
     },
     "WebFile": {
       "file": "target/scripts/build/web.js",

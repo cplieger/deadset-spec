@@ -6,7 +6,8 @@
     },
     "DecodedSpare": {
       "file": "target/main.ts",
-      "line": 24
+      "line": 24,
+      "ref": "ts://@example/target/main.ts#Decoded.spare"
     },
     "ScopeOnconnect": {
       "file": "target/main.ts",

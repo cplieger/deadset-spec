@@ -10,10 +10,10 @@ network access, and its base package is one the host imports.
     "recorder.Write": { "file": "target/main.go", "line": 16 },
     "recorder.Flush": { "file": "target/main.go", "line": 19 },
     "recorder.WriteString": { "file": "target/main.go", "line": 22 },
-    "recorder.Close": { "file": "target/main.go", "line": 25 },
-    "recorder.Size": { "file": "target/main.go", "line": 28 },
-    "recorder.Reset": { "file": "target/main.go", "line": 31 },
-    "recorder.Read": { "file": "target/main.go", "line": 34 }
+    "recorder.Close": { "file": "target/main.go", "line": 25, "ref": "go://example.com/target#recorder.Close" },
+    "recorder.Size": { "file": "target/main.go", "line": 28, "ref": "go://example.com/target#recorder.Size" },
+    "recorder.Reset": { "file": "target/main.go", "line": 31, "ref": "go://example.com/target#recorder.Reset" },
+    "recorder.Read": { "file": "target/main.go", "line": 34, "ref": "go://example.com/target#recorder.Read" }
   }
 }
 -- target/go.mod --

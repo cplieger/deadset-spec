@@ -1,9 +1,9 @@
 {
   "symbols": {
-    "StrykerDependency": { "file": "target/web/package.json", "line": 11 },
+    "StrykerDependency": { "file": "target/web/package.json", "line": 11, "ref": "ts://@example/web/package.json#@stryker-mutator/core:dev-dependency" },
     "VitestDependency": { "file": "target/web/package.json", "line": 12 },
     "Live": { "file": "target/web/src/hooks.ts", "line": 1 },
-    "ResetForTest": { "file": "target/web/src/hooks.ts", "line": 5 },
+    "ResetForTest": { "file": "target/web/src/hooks.ts", "line": 5, "ref": "ts://@example/web/src/hooks.ts#resetForTest" },
     "Register": { "file": "target/web/src/registry.ts", "line": 3 },
     "LintToolDependency": { "file": "target/tools/package.json", "line": 8 }
   }

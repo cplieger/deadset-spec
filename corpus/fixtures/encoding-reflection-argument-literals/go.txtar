@@ -5,9 +5,9 @@ and a slice literal of another, beside a map literal it never encodes.
 {
   "symbols": {
     "repo.Name": { "file": "target/main.go", "line": 12 },
-    "repo.Stars": { "file": "target/main.go", "line": 13 },
+    "repo.Stars": { "file": "target/main.go", "line": 13, "ref": "go://example.com/target#repo.Stars" },
     "item.ID": { "file": "target/main.go", "line": 18 },
-    "draft.Text": { "file": "target/main.go", "line": 23 }
+    "draft.Text": { "file": "target/main.go", "line": 23, "ref": "go://example.com/target#draft.Text" }
   }
 }
 -- target/go.mod --

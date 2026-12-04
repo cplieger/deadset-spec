@@ -5,11 +5,13 @@ The Go rendering: a benchmark that decodes a document and encodes it again.
   "symbols": {
     "BenchmarkRoundTrip": {
       "file": "target/main_test.go",
-      "line": 8
+      "line": 8,
+      "ref": "go://example.com/target#BenchmarkRoundTrip"
     },
     "doc": {
       "file": "target/main.go",
-      "line": 4
+      "line": 4,
+      "ref": "go://example.com/target#doc"
     },
     "doc.Body": {
       "file": "target/main.go",
@@ -21,7 +23,8 @@ The Go rendering: a benchmark that decodes a document and encodes it again.
     },
     "other.Spare": {
       "file": "target/main.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/target#other.Spare"
     }
   }
 }

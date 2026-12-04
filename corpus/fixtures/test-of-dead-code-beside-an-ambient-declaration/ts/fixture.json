@@ -6,11 +6,13 @@
     },
     "Unused": {
       "file": "target/catalog.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/catalog.ts#unused"
     },
     "TestUnused": {
       "file": "target/catalog.test.ts",
-      "line": 6
+      "line": 6,
+      "ref": "ts://@example/target/catalog.test.ts#testUnused"
     }
   }
 }

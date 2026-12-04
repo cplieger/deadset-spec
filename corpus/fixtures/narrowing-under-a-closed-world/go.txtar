@@ -8,9 +8,9 @@ declaring package, the module.
 {
   "symbols": {
     "Published": { "file": "target/catalog/catalog.go", "line": 7 },
-    "InFile": { "file": "target/catalog/catalog.go", "line": 12 },
-    "InModule": { "file": "target/catalog/catalog.go", "line": 15 },
-    "InPackage": { "file": "target/catalog/grouped.go", "line": 4 },
+    "InFile": { "file": "target/catalog/catalog.go", "line": 12, "ref": "go://example.com/target/catalog#InFile" },
+    "InModule": { "file": "target/catalog/catalog.go", "line": 15, "ref": "go://example.com/target/catalog#InModule" },
+    "InPackage": { "file": "target/catalog/grouped.go", "line": 4, "ref": "go://example.com/target/catalog#InPackage" },
     "Reached": { "file": "target/svc/svc.go", "line": 6 }
   }
 }

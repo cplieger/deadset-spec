@@ -11,31 +11,38 @@ nothing calls.
     },
     "Items.Unrelated": {
       "file": "target/main.go",
-      "line": 10
+      "line": 10,
+      "ref": "go://example.com/app#Items.Unrelated"
     },
     "Beats.Less": {
       "file": "target/main.go",
-      "line": 15
+      "line": 15,
+      "ref": "go://example.com/app#Beats.Less"
     },
     "Beats.Swap": {
       "file": "target/main.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/app#Beats.Swap"
     },
     "Beats.Len": {
       "file": "target/main.go",
-      "line": 14
+      "line": 14,
+      "ref": "go://example.com/app#Beats.Len"
     },
     "Beats.Sorted": {
       "file": "target/main.go",
-      "line": 18
+      "line": 18,
+      "ref": "go://example.com/app#Beats.Sorted"
     },
     "Items": {
       "file": "target/main.go",
-      "line": 5
+      "line": 5,
+      "ref": "go://example.com/app#Items"
     },
     "Beats": {
       "file": "target/main.go",
-      "line": 12
+      "line": 12,
+      "ref": "go://example.com/app#Beats"
     }
   }
 }

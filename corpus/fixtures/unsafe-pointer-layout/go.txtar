@@ -12,11 +12,11 @@ with no network access.
     "status.items": { "file": "target/layout.go", "line": 24 },
     "inner.depth": { "file": "target/layout.go", "line": 9 },
     "item.flag": { "file": "target/layout.go", "line": 13 },
-    "other.hidden": { "file": "target/layout.go", "line": 17 },
+    "other.hidden": { "file": "target/layout.go", "line": 17, "ref": "go://example.com/target#other.hidden" },
     "header.magic": { "file": "target/layout.go", "line": 30 },
     "hosted.width": { "file": "target/layout.go", "line": 36 },
     "hosted.height": { "file": "target/layout.go", "line": 37 },
-    "plain.unread": { "file": "target/layout.go", "line": 42 },
+    "plain.unread": { "file": "target/layout.go", "line": 42, "ref": "go://example.com/target#plain.unread" },
     "plain.shown": { "file": "target/layout.go", "line": 43 }
   }
 }

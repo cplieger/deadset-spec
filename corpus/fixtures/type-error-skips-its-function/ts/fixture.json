@@ -5,6 +5,6 @@
     "count": { "file": "target/main.ts", "line": 10 },
     "broken": { "file": "target/main.ts", "line": 16 },
     "BrokenErrors": { "file": "target/main.ts", "line": 18 },
-    "dead": { "file": "target/main.ts", "line": 22 }
+    "dead": { "file": "target/main.ts", "line": 22, "ref": "ts://@example/target/main.ts#dead" }
   }
 }

@@ -58,11 +58,13 @@
     },
     "OwnFile": {
       "file": "target/src/loaded/own.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/loaded/own.ts#"
     },
     "ownValue": {
       "file": "target/src/loaded/own.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/loaded/own.ts#ownValue"
     }
   }
 }

@@ -6,10 +6,10 @@ declaration begins.
 {
   "symbols": {
     "CallTrailingDirective": { "file": "target/main.go", "line": 8 },
-    "UnusedAfterFunction": { "file": "target/main.go", "line": 13 },
+    "UnusedAfterFunction": { "file": "target/main.go", "line": 13, "ref": "go://example.com/app#unusedAfter" },
     "OneLine": { "file": "target/main.go", "line": 15 },
     "TrailingFirst": { "file": "target/main.go", "line": 17 },
-    "NextLine": { "file": "target/main.go", "line": 18 },
+    "NextLine": { "file": "target/main.go", "line": 18, "ref": "go://example.com/app#second" },
     "BesideMarker": { "file": "target/main.go", "line": 21 }
   }
 }

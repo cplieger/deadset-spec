@@ -1,7 +1,7 @@
 {
   "symbols": {
     "PrettierConfig": { "file": "target/package.json", "line": 8 },
-    "UnreadConfig": { "file": "target/package.json", "line": 9 },
+    "UnreadConfig": { "file": "target/package.json", "line": 9, "ref": "ts://@example/target/package.json#@example/unread-config:dev-dependency" },
     "Prettier": { "file": "target/package.json", "line": 10 }
   }
 }

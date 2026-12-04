@@ -10,7 +10,8 @@ value after its first character, a template of another file that names one field
     },
     "page.Secret": {
       "file": "target/main.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/target#page.Secret"
     }
   }
 }

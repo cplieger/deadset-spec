@@ -8,47 +8,58 @@ makes from a constant; and a type only a test steps through with ++.
   "symbols": {
     "End": {
       "file": "target/lib.go",
-      "line": 17
+      "line": 17,
+      "ref": "go://example.com/lib#kindEnd"
     },
     "LogEnd": {
       "file": "target/lib.go",
-      "line": 55
+      "line": 55,
+      "ref": "go://example.com/lib#logEnd"
     },
     "LogSpare": {
       "file": "target/lib.go",
-      "line": 54
+      "line": 54,
+      "ref": "go://example.com/lib#logSpare"
     },
     "Rank.Mid": {
       "file": "target/lib.go",
-      "line": 85
+      "line": 85,
+      "ref": "go://example.com/lib#rankMid"
     },
     "Spare": {
       "file": "target/lib.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/lib#kindSpare"
     },
     "Tone.Mid": {
       "file": "target/lib.go",
-      "line": 69
+      "line": 69,
+      "ref": "go://example.com/lib#toneMid"
     },
     "Tone.Tail": {
       "file": "target/lib.go",
-      "line": 71
+      "line": 71,
+      "ref": "go://example.com/lib#toneTail"
     },
     "Check": {
       "file": "target/lib.go",
-      "line": 41
+      "line": 41,
+      "ref": "go://example.com/lib#Check"
     },
     "Report": {
       "file": "target/lib.go",
-      "line": 59
+      "line": 59,
+      "ref": "go://example.com/lib#Report"
     },
     "Toned": {
       "file": "target/lib.go",
-      "line": 78
+      "line": 78,
+      "ref": "go://example.com/lib#Toned"
     },
     "Ranked": {
       "file": "target/lib.go",
-      "line": 93
+      "line": 93,
+      "ref": "go://example.com/lib#Ranked"
     }
   }
 }

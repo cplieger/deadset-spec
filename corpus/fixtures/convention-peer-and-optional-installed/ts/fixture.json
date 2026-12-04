@@ -1,7 +1,7 @@
 {
   "symbols": {
     "Page": { "file": "target/app/page.ts", "line": 1 },
-    "Orphan": { "file": "target/lib/orphan.ts", "line": 1 },
+    "Orphan": { "file": "target/lib/orphan.ts", "line": 1, "ref": "ts://@example/target/lib/orphan.ts#" },
     "Story": { "file": "target/button.stories.ts", "line": 1 }
   }
 }

@@ -22,7 +22,8 @@
     },
     "Spare": {
       "file": "target/env.d.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/env.d.ts#ImportMeta.spare"
     }
   }
 }

@@ -11,15 +11,18 @@ inside the library.
   "symbols": {
     "Hush.Mid": {
       "file": "target/lib.go",
-      "line": 118
+      "line": 118,
+      "ref": "go://example.com/lib#hushMid"
     },
     "Hush.Tail": {
       "file": "target/lib.go",
-      "line": 120
+      "line": 120,
+      "ref": "go://example.com/lib#hushTail"
     },
     "Inner.Loud": {
       "file": "target/internal/impl/impl.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/lib/internal/impl#Inner.Loud"
     },
     "Kind.Mid": {
       "file": "target/internal/kinds/kinds.go",
@@ -63,7 +66,8 @@ inside the library.
     },
     "Shade.Tail": {
       "file": "target/lib.go",
-      "line": 56
+      "line": 56,
+      "ref": "go://example.com/lib#shadeTail"
     },
     "Volume.Mid": {
       "file": "target/internal/kinds/kinds.go",
@@ -71,83 +75,103 @@ inside the library.
     },
     "Meter.Read": {
       "file": "target/lib.go",
-      "line": 12
+      "line": 12,
+      "ref": "go://example.com/lib#Meter.Read"
     },
     "Default": {
       "file": "target/lib.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/lib#Default"
     },
     "Mixer": {
       "file": "target/lib.go",
-      "line": 19
+      "line": 19,
+      "ref": "go://example.com/lib#Mixer"
     },
     "Loudest": {
       "file": "target/lib.go",
-      "line": 27
+      "line": 27,
+      "ref": "go://example.com/lib#Loudest"
     },
     "MoodSad": {
       "file": "target/lib.go",
-      "line": 33
+      "line": 33,
+      "ref": "go://example.com/lib#MoodSad"
     },
     "MoodHappy": {
       "file": "target/lib.go",
-      "line": 35
+      "line": 35,
+      "ref": "go://example.com/lib#MoodHappy"
     },
     "moodTail": {
       "file": "target/lib.go",
-      "line": 36
+      "line": 36,
+      "ref": "go://example.com/lib#moodTail"
     },
     "KindA": {
       "file": "target/lib.go",
-      "line": 43
+      "line": 43,
+      "ref": "go://example.com/lib#KindA"
     },
     "KindB": {
       "file": "target/lib.go",
-      "line": 45
+      "line": 45,
+      "ref": "go://example.com/lib#KindB"
     },
     "kindTail": {
       "file": "target/lib.go",
-      "line": 46
+      "line": 46,
+      "ref": "go://example.com/lib#kindTail"
     },
     "Dark": {
       "file": "target/lib.go",
-      "line": 63
+      "line": 63,
+      "ref": "go://example.com/lib#Dark"
     },
     "Levels.Highest": {
       "file": "target/lib.go",
-      "line": 78
+      "line": 78,
+      "ref": "go://example.com/lib#Levels.Highest"
     },
     "Table.Top": {
       "file": "target/lib.go",
-      "line": 93
+      "line": 93,
+      "ref": "go://example.com/lib#Table.Top"
     },
     "volumeA": {
       "file": "target/lib.go",
-      "line": 99
+      "line": 99,
+      "ref": "go://example.com/lib#volumeA"
     },
     "volumeZ": {
       "file": "target/lib.go",
-      "line": 101
+      "line": 101,
+      "ref": "go://example.com/lib#volumeZ"
     },
     "player.Loud": {
       "file": "target/lib.go",
-      "line": 108
+      "line": 108,
+      "ref": "go://example.com/lib#player.Loud"
     },
     "New": {
       "file": "target/lib.go",
-      "line": 111
+      "line": 111,
+      "ref": "go://example.com/lib#New"
     },
     "Quiet": {
       "file": "target/lib.go",
-      "line": 127
+      "line": 127,
+      "ref": "go://example.com/lib#Quiet"
     },
     "High": {
       "file": "target/lib.go",
-      "line": 142
+      "line": 142,
+      "ref": "go://example.com/lib#High"
     },
     "Set": {
       "file": "target/lib.go",
-      "line": 157
+      "line": 157,
+      "ref": "go://example.com/lib#Set"
     }
   }
 }

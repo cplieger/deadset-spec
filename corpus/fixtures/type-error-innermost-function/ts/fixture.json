@@ -2,7 +2,8 @@
   "symbols": {
     "Unread": {
       "file": "target/main.ts",
-      "line": 12
+      "line": 12,
+      "ref": "ts://@example/target/main.ts#"
     },
     "Hidden": {
       "file": "target/main.ts",

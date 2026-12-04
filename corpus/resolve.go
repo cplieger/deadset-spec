@@ -19,15 +19,16 @@ var (
 	ErrNoFile          = errors.New("manifest entry has no file")
 	ErrNoLine          = errors.New("manifest entry has no line")
 	ErrSharedPosition  = errors.New("manifest binds two names to one file and line")
-	ErrNoRef           = errors.New("manifest entry a facts entry names has no ref")
-	ErrStrayRef        = errors.New("manifest entry neither a facts entry nor a row reporting a finding names has a ref")
+	ErrNoRef           = errors.New("manifest entry a facts entry or a row reporting a finding about a subject names has no ref")
+	ErrStrayRef        = errors.New("manifest entry neither a facts entry nor a row reporting a finding about a subject names has a ref")
 )
 
 // Resolve binds every logical name the expectation file uses to its site in the
 // manifest of language's rendering: each row's symbol, type_error_skips name,
 // name_literal and edge evaluation's symbol, and the names of each facts entry
-// that applies to language, which also need the manifest's ref. A ref is
-// allowed besides only on the name of a row that reports a finding. A configured
+// that applies to language, which also need the manifest's ref, and so does the
+// name of a row reporting a finding about a subject that is no record; a ref is
+// allowed on no other name. A configured
 // root or declaration resolves to no site: its finding sits in the configuration
 // document the runner writes. It fails on a name used twice or bound by neither
 // or both documents, an entry without a file or a line, a manifest name or
@@ -206,6 +207,9 @@ func (r *resolver) manifestNames() {
 		entry := r.manifest.Symbols[name]
 		if entry.Ref != "" && !r.facts[name] && !r.reported[name] {
 			r.fail(ErrStrayRef, name)
+		}
+		if entry.Ref == "" && r.reported[name] && !r.facts[name] {
+			r.fail(ErrNoRef, name)
 		}
 		if entry.File == "" || entry.Line == nil {
 			continue

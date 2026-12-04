@@ -1,6 +1,6 @@
 # Conformance corpus
 
-Each directory under `fixtures/` is one fixture: an `expect.json` file and one rendering per language it lists. A Go rendering is one `go.txtar` archive, a Protocol Buffers rendering is one `proto.txtar` archive, and a TypeScript rendering is a `ts/` directory. The expectation file names, in language-neutral terms, what an analyzer must and must not report for each logical name, and each rendering's `fixture.json` binds those names to a file and a line.
+Each directory under `fixtures/` is one fixture: an `expect.json` file and one rendering per language it lists. A Go rendering is one `go.txtar` archive, a Protocol Buffers rendering is one `proto.txtar` archive, and a TypeScript rendering is a `ts/` directory. The expectation file names, in language-neutral terms, what an analyzer must and must not report for each logical name, and each rendering's `fixture.json` binds those names to a file and a line. A row reporting a finding about a subject also carries that subject's `ref`, so the runner matches the finding by identity at its site: `go run ./cmd/deadset-gen -refs` writes every ref `contract/grammar/symbol-ref.md` derives from the site, `deadset-corpus check` refuses a row with no ref or one that differs from the derived one, and a row whose line declares several names, or whose subject the derivation does not read (a parameter, an import binding, an ambient module), carries a ref written by hand from the grammar.
 
 ## Where the rules are
 

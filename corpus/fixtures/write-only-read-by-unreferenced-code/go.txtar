@@ -4,7 +4,7 @@ function nothing calls and one read by a function the command calls.
 -- fixture.json --
 {
   "symbols": {
-    "pattern": { "file": "target/main.go", "line": 5 },
+    "pattern": { "file": "target/main.go", "line": 5, "ref": "go://example.com/target#pattern" },
     "greeting": { "file": "target/main.go", "line": 6 }
   }
 }

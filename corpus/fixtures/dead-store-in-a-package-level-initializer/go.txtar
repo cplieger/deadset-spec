@@ -5,8 +5,8 @@ each overwriting a local before anything reads it.
 -- fixture.json --
 {
   "symbols": {
-    "BlankInitializerStore": { "file": "target/main.go", "line": 10 },
-    "NamedInitializerStore": { "file": "target/main.go", "line": 17 }
+    "BlankInitializerStore": { "file": "target/main.go", "line": 10, "ref": "go://example.com/target#" },
+    "NamedInitializerStore": { "file": "target/main.go", "line": 17, "ref": "go://example.com/target#handler" }
   }
 }
 -- target/go.mod --

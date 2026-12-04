@@ -10,9 +10,9 @@ function of another signature, and a file the tag excludes.
     "Parse": { "file": "target/parse/parse.go", "line": 3 },
     "Fuzz": { "file": "target/parse/fuzz.go", "line": 5 },
     "FuzzParse": { "file": "target/parse/fuzz.go", "line": 7 },
-    "FuzzText": { "file": "target/parse/fuzz.go", "line": 9 },
+    "FuzzText": { "file": "target/parse/fuzz.go", "line": 9, "ref": "go://example.com/target/parse#FuzzText" },
     "FuzzUnread": { "file": "target/parse/fuzz.go", "line": 11 },
-    "FuzzNegated": { "file": "target/parse/plain.go", "line": 5 }
+    "FuzzNegated": { "file": "target/parse/plain.go", "line": 5, "ref": "go://example.com/target/parse#FuzzNegated" }
   }
 }
 -- target/go.mod --

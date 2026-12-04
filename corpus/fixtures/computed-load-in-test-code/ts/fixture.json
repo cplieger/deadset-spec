@@ -2,7 +2,8 @@
   "symbols": {
     "OnlyTested": {
       "file": "target/src/catalog.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/src/catalog.ts#onlyTested"
     },
     "Production": {
       "file": "target/src/catalog.ts",

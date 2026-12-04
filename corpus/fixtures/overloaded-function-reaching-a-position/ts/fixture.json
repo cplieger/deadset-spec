@@ -2,7 +2,8 @@
   "symbols": {
     "Key.order": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/main.ts#Key.order"
     },
     "Tab.order": {
       "file": "target/main.ts",
@@ -10,7 +11,8 @@
     },
     "Tab.title": {
       "file": "target/main.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/main.ts#Tab.title"
     }
   }
 }

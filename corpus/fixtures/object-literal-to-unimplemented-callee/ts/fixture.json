@@ -17,20 +17,20 @@
     "IntersectionName": { "file": "target/main.ts", "line": 61 },
     "IntersectionSize": { "file": "target/main.ts", "line": 64 },
     "OverloadLabel": { "file": "target/main.ts", "line": 70 },
-    "OverloadExtra": { "file": "target/main.ts", "line": 71 },
+    "OverloadExtra": { "file": "target/main.ts", "line": 71, "ref": "ts://@example/target/main.ts#Labelled.extra" },
     "AbstractKind": { "file": "target/main.ts", "line": 81 },
-    "AbstractDetail": { "file": "target/main.ts", "line": 82 },
+    "AbstractDetail": { "file": "target/main.ts", "line": 82, "ref": "ts://@example/target/main.ts#Evt.detail" },
     "SinkName": { "file": "target/main.ts", "line": 96 },
-    "SinkToken": { "file": "target/main.ts", "line": 97 },
+    "SinkToken": { "file": "target/main.ts", "line": 97, "ref": "ts://@example/target/main.ts#LocalInit.token" },
     "MixedTopic": { "file": "target/main.ts", "line": 111 },
-    "MixedBody": { "file": "target/main.ts", "line": 112 },
+    "MixedBody": { "file": "target/main.ts", "line": 112, "ref": "ts://@example/target/main.ts#Message.body" },
     "PlainId": { "file": "target/main.ts", "line": 127 },
-    "PlainPassword": { "file": "target/main.ts", "line": 128 },
+    "PlainPassword": { "file": "target/main.ts", "line": 128, "ref": "ts://@example/target/main.ts#Login.password" },
     "ShareTitle": { "file": "target/globals.d.ts", "line": 2 },
     "ShareUrl": { "file": "target/globals.d.ts", "line": 3 },
     "NotifySubject": { "file": "target/globals.d.ts", "line": 9 },
     "NotifyBody": { "file": "target/globals.d.ts", "line": 10 },
     "RelayTopic": { "file": "target/globals.d.ts", "line": 13 },
-    "RelayBody": { "file": "target/globals.d.ts", "line": 14 }
+    "RelayBody": { "file": "target/globals.d.ts", "line": 14, "ref": "ts://@example/target/globals.d.ts#RelayMessage.body" }
   }
 }

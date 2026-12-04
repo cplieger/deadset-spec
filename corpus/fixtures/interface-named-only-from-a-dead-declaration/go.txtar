@@ -5,12 +5,12 @@ the signature of an uncalled method of a live interface names.
 -- fixture.json --
 {
   "symbols": {
-    "DialerInterface": { "file": "target/pop/pop.go", "line": 7 },
-    "OptionsType": { "file": "target/pop/pop.go", "line": 12 },
-    "ConnectFunction": { "file": "target/pop/pop.go", "line": 18 },
-    "ReturnInterface": { "file": "target/pop/pop.go", "line": 21 },
-    "UncalledMethod": { "file": "target/pop/pop.go", "line": 26 },
-    "UncalledImplementation": { "file": "target/pop/pop.go", "line": 33 }
+    "DialerInterface": { "file": "target/pop/pop.go", "line": 7, "ref": "go://example.com/target/pop#Dialer" },
+    "OptionsType": { "file": "target/pop/pop.go", "line": 12, "ref": "go://example.com/target/pop#Options" },
+    "ConnectFunction": { "file": "target/pop/pop.go", "line": 18, "ref": "go://example.com/target/pop#Connect" },
+    "ReturnInterface": { "file": "target/pop/pop.go", "line": 21, "ref": "go://example.com/target/pop#Value" },
+    "UncalledMethod": { "file": "target/pop/pop.go", "line": 26, "ref": "go://example.com/target/pop#Source.Read" },
+    "UncalledImplementation": { "file": "target/pop/pop.go", "line": 33, "ref": "go://example.com/target/pop#source.Read" }
   }
 }
 -- target/go.mod --

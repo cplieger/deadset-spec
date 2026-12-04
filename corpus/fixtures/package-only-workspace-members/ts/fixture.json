@@ -6,7 +6,8 @@
     },
     "unused": {
       "file": "target/packages/a/util.js",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/a/util.js#unused"
     }
   }
 }

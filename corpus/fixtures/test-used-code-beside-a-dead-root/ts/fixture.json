@@ -6,23 +6,28 @@
     },
     "Legacy": {
       "file": "target/core.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/core.ts#Legacy"
     },
     "Shared": {
       "file": "target/core.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/core.ts#Shared"
     },
     "shared": {
       "file": "target/core.ts",
-      "line": 13
+      "line": 13,
+      "ref": "ts://@example/target/core.ts#shared"
     },
     "Make": {
       "file": "target/helpers.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/helpers.ts#Make"
     },
     "TestMake": {
       "file": "target/make.test.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/make.test.ts#TestMake"
     }
   }
 }

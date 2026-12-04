@@ -10,63 +10,78 @@ function nothing calls.
   "symbols": {
     "Box.Mid": {
       "file": "target/main.go",
-      "line": 135
+      "line": 135,
+      "ref": "go://example.com/target#boxMid"
     },
     "Described.Mid": {
       "file": "target/main.go",
-      "line": 81
+      "line": 81,
+      "ref": "go://example.com/target#describedMid"
     },
     "Described.Tail": {
       "file": "target/main.go",
-      "line": 83
+      "line": 83,
+      "ref": "go://example.com/target#describedTail"
     },
     "Held.Mid": {
       "file": "target/main.go",
-      "line": 176
+      "line": 176,
+      "ref": "go://example.com/target#heldMid"
     },
     "Holder": {
       "file": "target/main.go",
-      "line": 181
+      "line": 181,
+      "ref": "go://example.com/target#Holder"
     },
     "Named": {
       "file": "target/main.go",
-      "line": 186
+      "line": 186,
+      "ref": "go://example.com/target#named"
     },
     "Named.A": {
       "file": "target/main.go",
-      "line": 189
+      "line": 189,
+      "ref": "go://example.com/target#namedA"
     },
     "Named.Mid": {
       "file": "target/main.go",
-      "line": 190
+      "line": 190,
+      "ref": "go://example.com/target#namedMid"
     },
     "Named.Z": {
       "file": "target/main.go",
-      "line": 191
+      "line": 191,
+      "ref": "go://example.com/target#namedZ"
     },
     "Piped.Mid": {
       "file": "target/main.go",
-      "line": 156
+      "line": 156,
+      "ref": "go://example.com/target#pipedMid"
     },
     "Plain.Mid": {
       "file": "target/main.go",
-      "line": 61
+      "line": 61,
+      "ref": "go://example.com/target#plainMid"
     },
     "Pointed.Mid": {
       "file": "target/main.go",
-      "line": 42
+      "line": 42,
+      "ref": "go://example.com/target#pointedMid"
     },
     "Spread.Mid": {
       "file": "target/main.go",
-      "line": 22
+      "line": 22,
+      "ref": "go://example.com/target#spreadMid"
     },
     "UnusedCheck": {
       "file": "target/main.go",
-      "line": 195
+      "line": 195,
+      "ref": "go://example.com/target#unusedCheck"
     },
     "Valued.Mid": {
       "file": "target/main.go",
-      "line": 110
+      "line": 110,
+      "ref": "go://example.com/target#valuedMid"
     }
   }
 }

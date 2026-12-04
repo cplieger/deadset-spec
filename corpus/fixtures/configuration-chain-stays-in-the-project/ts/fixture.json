@@ -1,8 +1,8 @@
 {
   "symbols": {
-    "ModulePlugin": { "file": "target/package.json", "line": 8 },
+    "ModulePlugin": { "file": "target/package.json", "line": 8, "ref": "ts://@example/target/package.json#@example/module-plugin:dev-dependency" },
     "Preset": { "file": "target/package.json", "line": 9 },
     "ProjectPlugin": { "file": "target/package.json", "line": 10 },
-    "SharedPlugin": { "file": "target/package.json", "line": 11 }
+    "SharedPlugin": { "file": "target/package.json", "line": 11, "ref": "ts://@example/target/package.json#@example/shared-plugin:dev-dependency" }
   }
 }

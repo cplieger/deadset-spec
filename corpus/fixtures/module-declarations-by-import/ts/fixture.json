@@ -1,11 +1,11 @@
 {
   "symbols": {
     "SvgModule": { "file": "target/shims.d.ts", "line": 3 },
-    "WasmModule": { "file": "target/shims.d.ts", "line": 8 },
+    "WasmModule": { "file": "target/shims.d.ts", "line": 8, "ref": "ts://@example/target/shims.d.ts#'*.wasm'" },
     "RoutesModule": { "file": "target/shims.d.ts", "line": 13 },
-    "LegacyModule": { "file": "target/shims.d.ts", "line": 17 },
+    "LegacyModule": { "file": "target/shims.d.ts", "line": 17, "ref": "ts://@example/target/shims.d.ts#'legacy-widget'" },
     "RegistryAugmentation": { "file": "target/main.ts", "line": 6 },
     "Registry.extra": { "file": "target/main.ts", "line": 8 },
-    "Registry.unused": { "file": "target/main.ts", "line": 9 }
+    "Registry.unused": { "file": "target/main.ts", "line": 9, "ref": "ts://@example/target/main.ts#'./registry.js'.Registry.unused" }
   }
 }

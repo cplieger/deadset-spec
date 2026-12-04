@@ -10,7 +10,8 @@ like an event handler.
     },
     "page.Unused": {
       "file": "target/main.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/target#page.Unused"
     }
   }
 }

@@ -8,9 +8,9 @@ everywhere but ios, calling the first library.
   "configurations_not_built": [],
   "symbols": {
     "Used": { "file": "target/lib/lib.go", "line": 6 },
-    "Spare": { "file": "target/lib/lib.go", "line": 9 },
+    "Spare": { "file": "target/lib/lib.go", "line": 9, "ref": "go://example.com/lib#Spare" },
     "Name": { "file": "target/tool/tool.go", "line": 4 },
-    "Extra": { "file": "target/tool/tool.go", "line": 7 }
+    "Extra": { "file": "target/tool/tool.go", "line": 7, "ref": "go://example.com/tool#Extra" }
   }
 }
 -- target/app/go.mod --

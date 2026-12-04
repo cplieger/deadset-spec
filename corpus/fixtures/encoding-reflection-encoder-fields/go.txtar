@@ -6,9 +6,9 @@ source reads any field.
 -- fixture.json --
 {
   "symbols": {
-    "Draft.Name": { "file": "target/draft.go", "line": 5 },
+    "Draft.Name": { "file": "target/draft.go", "line": 5, "ref": "go://example.com/target#Draft.Name" },
     "Record.Name": { "file": "target/record.go", "line": 9 },
-    "Record.Spare": { "file": "target/record.go", "line": 10 }
+    "Record.Spare": { "file": "target/record.go", "line": 10, "ref": "go://example.com/target#Record.Spare" }
   }
 }
 -- target/go.mod --

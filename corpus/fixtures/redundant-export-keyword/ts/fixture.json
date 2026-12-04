@@ -1,7 +1,7 @@
 {
   "symbols": {
     "Published": { "file": "target/lib.ts", "line": 3 },
-    "LocalOnly": { "file": "target/lib.ts", "line": 9 },
+    "LocalOnly": { "file": "target/lib.ts", "line": 9, "ref": "ts://@example/target/lib.ts#local" },
     "Caller": { "file": "target/lib.ts", "line": 15 }
   }
 }

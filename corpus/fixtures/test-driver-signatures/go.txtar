@@ -12,8 +12,8 @@ a blank declaration nothing references.
     "FuzzParameter": { "file": "target/catalog/catalog_test.go", "line": 15 },
     "MainParameter": { "file": "target/catalog/catalog_test.go", "line": 5 },
     "ExampleLive": { "file": "target/catalog/catalog_test.go", "line": 17 },
-    "HelperUnread": { "file": "target/catalog/catalog_test.go", "line": 20 },
-    "DeadHelper": { "file": "target/catalog/catalog_test.go", "line": 23 },
+    "HelperUnread": { "file": "target/catalog/catalog_test.go", "line": 20, "ref": "go://example.com/target/catalog#helper(unread)" },
+    "DeadHelper": { "file": "target/catalog/catalog_test.go", "line": 23, "ref": "go://example.com/target/catalog#deadHelper" },
     "DeadHelperUnread": { "file": "target/catalog/catalog_test.go", "line": 24 },
     "TestFileInit": { "file": "target/catalog/catalog_test.go", "line": 30 },
     "TestFileBlank": { "file": "target/catalog/catalog_test.go", "line": 33 }

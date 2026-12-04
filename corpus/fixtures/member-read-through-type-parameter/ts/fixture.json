@@ -6,7 +6,8 @@
     },
     "Spare": {
       "file": "target/main.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/main.ts#Action.spare"
     }
   }
 }

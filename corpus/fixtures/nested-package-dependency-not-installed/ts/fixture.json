@@ -6,7 +6,8 @@
     },
     "Unused": {
       "file": "target/tool/pad.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/tool/pad.ts#unused"
     }
   }
 }

@@ -6,7 +6,8 @@
     },
     "handle": {
       "file": "target/src/worker.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/src/worker.ts#handle"
     }
   }
 }

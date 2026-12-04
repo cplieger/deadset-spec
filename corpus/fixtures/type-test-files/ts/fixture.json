@@ -1,11 +1,11 @@
 {
   "symbols": {
     "add": { "file": "target/math.ts", "line": 2 },
-    "subtract": { "file": "target/math.ts", "line": 7 },
-    "multiply": { "file": "target/math.ts", "line": 12 },
-    "divide": { "file": "target/math.ts", "line": 17 },
-    "difference": { "file": "target/math.test-d.ts", "line": 4 },
-    "product": { "file": "target/test-d/math.ts", "line": 4 },
-    "quotient": { "file": "target/math.spec-d.ts", "line": 4 }
+    "subtract": { "file": "target/math.ts", "line": 7, "ref": "ts://@example/target/math.ts#subtract" },
+    "multiply": { "file": "target/math.ts", "line": 12, "ref": "ts://@example/target/math.ts#multiply" },
+    "divide": { "file": "target/math.ts", "line": 17, "ref": "ts://@example/target/math.ts#divide" },
+    "difference": { "file": "target/math.test-d.ts", "line": 4, "ref": "ts://@example/target/math.test-d.ts#difference" },
+    "product": { "file": "target/test-d/math.ts", "line": 4, "ref": "ts://@example/target/test-d/math.ts#product" },
+    "quotient": { "file": "target/math.spec-d.ts", "line": 4, "ref": "ts://@example/target/math.spec-d.ts#quotient" }
   }
 }

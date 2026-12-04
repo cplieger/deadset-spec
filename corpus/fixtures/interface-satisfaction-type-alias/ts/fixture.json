@@ -10,7 +10,8 @@
     },
     "Spare": {
       "file": "target/main.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/main.ts#Square.spare"
     }
   }
 }

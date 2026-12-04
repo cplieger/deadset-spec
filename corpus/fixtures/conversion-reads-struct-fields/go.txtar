@@ -6,7 +6,7 @@ shapes that convert nothing.
 {
   "symbols": {
     "SharedSeen": { "file": "target/main.go", "line": 6 },
-    "SharedHidden": { "file": "target/main.go", "line": 7 },
+    "SharedHidden": { "file": "target/main.go", "line": 7, "ref": "go://example.com/app#shared.Hidden" },
     "BoxV": { "file": "target/main.go", "line": 11 },
     "AS": { "file": "target/main.go", "line": 15 },
     "AItems": { "file": "target/main.go", "line": 16 },
@@ -37,10 +37,10 @@ shapes that convert nothing.
     "FromTitle": { "file": "target/main.go", "line": 67 },
     "PairLeft": { "file": "target/main.go", "line": 73 },
     "PairRight": { "file": "target/main.go", "line": 74 },
-    "KeptLost": { "file": "target/main.go", "line": 80 },
-    "BoxedHidden": { "file": "target/main.go", "line": 84 },
+    "KeptLost": { "file": "target/main.go", "line": 80, "ref": "go://example.com/app#kept.Lost" },
+    "BoxedHidden": { "file": "target/main.go", "line": 84, "ref": "go://example.com/app#boxed.Hidden" },
     "RecordX": { "file": "target/main.go", "line": 88 },
-    "RecordY": { "file": "target/main.go", "line": 89 }
+    "RecordY": { "file": "target/main.go", "line": 89, "ref": "go://example.com/app#record.Y" }
   }
 }
 -- target/go.mod --

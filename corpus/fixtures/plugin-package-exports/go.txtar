@@ -5,8 +5,8 @@ with no main function, and a command beside it whose main package declares one.
 {
   "symbols": {
     "Greet": { "file": "target/plugin.go", "line": 6 },
-    "Unused": { "file": "target/cmd/app/main.go", "line": 7 },
-    "greeting": { "file": "target/plugin.go", "line": 8 }
+    "Unused": { "file": "target/cmd/app/main.go", "line": 7, "ref": "go://example.com/target/cmd/app#Unused" },
+    "greeting": { "file": "target/plugin.go", "line": 8, "ref": "go://example.com/target#greeting" }
   }
 }
 -- target/go.mod --

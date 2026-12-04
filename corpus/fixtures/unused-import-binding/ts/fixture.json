@@ -2,7 +2,8 @@
   "symbols": {
     "ImportedUnread": {
       "file": "target/lib.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/lib.ts#b"
     },
     "Read": {
       "file": "target/main.ts",
@@ -10,7 +11,8 @@
     },
     "Unread": {
       "file": "target/main.ts",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/target/main.ts#b:import"
     },
     "TypeRead": {
       "file": "target/main.ts",
@@ -18,7 +20,8 @@
     },
     "Whole": {
       "file": "target/main.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/main.ts#whole:import"
     }
   }
 }

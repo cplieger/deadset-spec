@@ -6,11 +6,13 @@
     },
     "Id": {
       "file": "target/main.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/main.ts#Keyed.id"
     },
     "Note": {
       "file": "target/main.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/main.ts#Keyed.note"
     }
   }
 }

@@ -7,11 +7,11 @@ else calls.
 {
   "symbols": {
     "Live": { "file": "target/catalog/catalog.go", "line": 4 },
-    "Spare": { "file": "target/catalog/catalog.go", "line": 7 },
+    "Spare": { "file": "target/catalog/catalog.go", "line": 7, "ref": "go://example.com/target/catalog#Spare" },
     "TestLive": { "file": "target/catalog/catalog_test.go", "line": 5 },
-    "unusedHelper": { "file": "target/catalog/catalog_test.go", "line": 12 },
-    "checkedLive": { "file": "target/catalog/catalog_test.go", "line": 17 },
-    "fixtureCase": { "file": "target/catalog/catalog_test.go", "line": 22 }
+    "unusedHelper": { "file": "target/catalog/catalog_test.go", "line": 12, "ref": "go://example.com/target/catalog#unusedHelper" },
+    "checkedLive": { "file": "target/catalog/catalog_test.go", "line": 17, "ref": "go://example.com/target/catalog#checkedLive" },
+    "fixtureCase": { "file": "target/catalog/catalog_test.go", "line": 22, "ref": "go://example.com/target/catalog#fixtureCase" }
   }
 }
 -- target/go.mod --

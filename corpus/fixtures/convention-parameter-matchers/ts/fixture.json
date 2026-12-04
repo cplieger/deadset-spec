@@ -1,6 +1,6 @@
 {
   "symbols": {
     "Matcher": { "file": "target/src/params/slug.ts", "line": 1 },
-    "Beside": { "file": "target/src/params.ts", "line": 1 }
+    "Beside": { "file": "target/src/params.ts", "line": 1, "ref": "ts://@example/target/src/params.ts#" }
   }
 }

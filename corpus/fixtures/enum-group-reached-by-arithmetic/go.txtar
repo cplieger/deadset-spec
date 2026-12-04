@@ -22,27 +22,33 @@ steps through.
     },
     "rankMid": {
       "file": "target/main.go",
-      "line": 54
+      "line": 54,
+      "ref": "go://example.com/target#rankMid"
     },
     "shadeDark": {
       "file": "target/main.go",
-      "line": 39
+      "line": 39,
+      "ref": "go://example.com/target#shadeDark"
     },
     "shadeMid": {
       "file": "target/main.go",
-      "line": 38
+      "line": 38,
+      "ref": "go://example.com/target#shadeMid"
     },
     "spareC": {
       "file": "target/main.go",
-      "line": 47
+      "line": 47,
+      "ref": "go://example.com/target#spareC"
     },
     "stepThree": {
       "file": "target/main.go",
-      "line": 31
+      "line": 31,
+      "ref": "go://example.com/target#stepThree"
     },
     "stepTwo": {
       "file": "target/main.go",
-      "line": 30
+      "line": 30,
+      "ref": "go://example.com/target#stepTwo"
     }
   }
 }

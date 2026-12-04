@@ -14,7 +14,8 @@ spells.
     },
     "spelled": {
       "file": "target/main.go",
-      "line": 8
+      "line": 8,
+      "ref": "go://example.com/target#spelled"
     }
   }
 }

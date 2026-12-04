@@ -20,7 +20,8 @@ fetched, so the rendering loads with no network access.
     },
     "Spare": {
       "file": "target/main_test.go",
-      "line": 22
+      "line": 22,
+      "ref": "go://example.com/target#Checks.Spare"
     }
   }
 }

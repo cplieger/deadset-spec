@@ -2,7 +2,8 @@
   "symbols": {
     "BranchesOverwrite": {
       "file": "target/main.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/flow/main.ts#branched"
     },
     "BranchMayKeep": {
       "file": "target/main.ts",
@@ -10,19 +11,23 @@
     },
     "LoopInitial": {
       "file": "target/main.ts",
-      "line": 23
+      "line": 23,
+      "ref": "ts://@example/flow/main.ts#last"
     },
     "LoopWrite": {
       "file": "target/main.ts",
-      "line": 25
+      "line": 25,
+      "ref": "ts://@example/flow/main.ts#last"
     },
     "SwitchInitial": {
       "file": "target/main.ts",
-      "line": 33
+      "line": 33,
+      "ref": "ts://@example/flow/main.ts#named"
     },
     "FallThroughWrite": {
       "file": "target/main.ts",
-      "line": 36
+      "line": 36,
+      "ref": "ts://@example/flow/main.ts#named"
     },
     "SwitchBreakWrite": {
       "file": "target/main.ts",
@@ -30,7 +35,8 @@
     },
     "AfterTryFinally": {
       "file": "target/main.ts",
-      "line": 53
+      "line": 53,
+      "ref": "ts://@example/flow/main.ts#finished"
     },
     "AfterCatch": {
       "file": "target/main.ts",
@@ -38,27 +44,33 @@
     },
     "branched": {
       "file": "target/main.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/flow/main.ts#branched"
     },
     "partial": {
       "file": "target/main.ts",
-      "line": 13
+      "line": 13,
+      "ref": "ts://@example/flow/main.ts#partial"
     },
     "last": {
       "file": "target/main.ts",
-      "line": 22
+      "line": 22,
+      "ref": "ts://@example/flow/main.ts#last"
     },
     "named": {
       "file": "target/main.ts",
-      "line": 32
+      "line": 32,
+      "ref": "ts://@example/flow/main.ts#named"
     },
     "finished": {
       "file": "target/main.ts",
-      "line": 47
+      "line": 47,
+      "ref": "ts://@example/flow/main.ts#finished"
     },
     "caught": {
       "file": "target/main.ts",
-      "line": 57
+      "line": 57,
+      "ref": "ts://@example/flow/main.ts#caught"
     }
   }
 }

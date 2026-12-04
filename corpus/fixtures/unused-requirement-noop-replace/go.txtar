@@ -10,8 +10,8 @@ network access and the required module is never fetched.
 -- fixture.json --
 {
   "symbols": {
-    "UnusedRequirement": { "file": "target/go.mod", "line": 5 },
-    "NoopReplace": { "file": "target/go.mod", "line": 7 }
+    "UnusedRequirement": { "file": "target/go.mod", "line": 5, "ref": "go://example.com/target#golang.org/x/sync:require" },
+    "NoopReplace": { "file": "target/go.mod", "line": 7, "ref": "go://example.com/target#golang.org/x/sync@v0.16.0:replace" }
   }
 }
 -- target/go.mod --

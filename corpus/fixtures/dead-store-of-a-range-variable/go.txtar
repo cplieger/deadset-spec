@@ -5,9 +5,9 @@ after the loop reaches.
 -- fixture.json --
 {
   "symbols": {
-    "MaskedValue": { "file": "target/main.go", "line": 10 },
+    "MaskedValue": { "file": "target/main.go", "line": 10, "ref": "go://example.com/target#masked" },
     "ReadKeyInitial": { "file": "target/main.go", "line": 18 },
-    "UnreadKeyInitial": { "file": "target/main.go", "line": 27 }
+    "UnreadKeyInitial": { "file": "target/main.go", "line": 27, "ref": "go://example.com/target#counted" }
   }
 }
 -- target/go.mod --

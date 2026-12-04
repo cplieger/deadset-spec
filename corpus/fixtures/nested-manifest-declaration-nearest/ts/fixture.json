@@ -6,7 +6,8 @@
     },
     "RootCharts": {
       "file": "target/package.json",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/package.json#charts:dependency"
     }
   }
 }

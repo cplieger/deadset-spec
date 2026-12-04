@@ -14,19 +14,23 @@
     },
     "IgnoredFile": {
       "file": "target/test/fixtures/data.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/test/fixtures/data.js#"
     },
     "HiddenFile": {
       "file": "target/test/.hidden.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/test/.hidden.js#"
     },
     "UnrunFile": {
       "file": "target/flows/unrun.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/flows/unrun.js#"
     },
     "onlyTested": {
       "file": "target/lib/tested.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/lib/tested.js#onlyTested"
     }
   }
 }

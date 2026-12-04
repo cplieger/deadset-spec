@@ -10,7 +10,7 @@ directive's other code, an ignore entry and a baseline row.
     "TestOnlyDirective": { "file": "target/app.go", "line": 3 },
     "TestOnly": { "file": "target/app.go", "line": 4 },
     "UnreachedDirective": { "file": "target/app.go", "line": 6 },
-    "Unreached": { "file": "target/app.go", "line": 7 },
+    "Unreached": { "file": "target/app.go", "line": 7, "ref": "go://example.com/app#unreached" },
     "RetiredDirective": { "file": "target/app.go", "line": 13 },
     "Retired": { "file": "target/app.go", "line": 14 },
     "TypeError": { "file": "target/app.go", "line": 23 },
@@ -22,7 +22,7 @@ directive's other code, an ignore entry and a baseline row.
     "Entered": { "file": "target/app.go", "line": 32 },
     "RecordedDirective": { "file": "target/app.go", "line": 34 },
     "Recorded": { "file": "target/app.go", "line": 35 },
-    "Use": { "file": "target/app.go", "line": 17 }
+    "Use": { "file": "target/app.go", "line": 17, "ref": "go://example.com/app#Use" }
   }
 }
 -- target/go.mod --

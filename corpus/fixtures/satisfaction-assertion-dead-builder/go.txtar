@@ -5,8 +5,8 @@ and one built by the command, and the implementation the command converts.
 -- fixture.json --
 {
   "symbols": {
-    "NewSealed": { "file": "target/store/store.go", "line": 23 },
-    "Sealed": { "file": "target/store/store.go", "line": 15 },
+    "NewSealed": { "file": "target/store/store.go", "line": 23, "ref": "go://example.com/target/store#NewSealed" },
+    "Sealed": { "file": "target/store/store.go", "line": 15, "ref": "go://example.com/target/store#Sealed" },
     "Sealed.Find": { "file": "target/store/store.go", "line": 18 },
     "SealedAssertion": { "file": "target/store/store.go", "line": 20 },
     "Cached": { "file": "target/store/store.go", "line": 27 },

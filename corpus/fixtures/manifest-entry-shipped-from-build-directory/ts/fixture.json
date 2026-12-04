@@ -6,11 +6,13 @@
     },
     "spare": {
       "file": "target/src/add.ts",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/target/src/add.ts#spare"
     },
     "IndexFile": {
       "file": "target/src/index.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/index.ts#add:alias"
     }
   }
 }

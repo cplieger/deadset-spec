@@ -6,7 +6,8 @@
     },
     "FakeClock": {
       "file": "target/src/clock.ts",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/target/src/clock.ts#fakeClock"
     }
   }
 }

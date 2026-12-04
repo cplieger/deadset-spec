@@ -5,7 +5,7 @@ package of the module that nothing provides.
 {
   "configurations_not_built": ["linux-amd64-legacy"],
   "symbols": {
-    "orphan": { "file": "target/main.go", "line": 7 }
+    "orphan": { "file": "target/main.go", "line": 7, "ref": "go://example.com/target#orphan" }
   }
 }
 -- target/go.mod --

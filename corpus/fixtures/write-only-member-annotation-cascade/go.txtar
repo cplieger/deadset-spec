@@ -6,7 +6,8 @@ its write name.
   "symbols": {
     "clock.last": {
       "file": "target/main.go",
-      "line": 9
+      "line": 9,
+      "ref": "go://example.com/target#clock.last"
     },
     "stamp": {
       "file": "target/main.go",
@@ -14,7 +15,8 @@ its write name.
     },
     "stamp.at": {
       "file": "target/main.go",
-      "line": 5
+      "line": 5,
+      "ref": "go://example.com/target#stamp.at"
     }
   }
 }

@@ -2,11 +2,13 @@
   "symbols": {
     "calledOnlyByDead": {
       "file": "target/main.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/main.ts#calledOnlyByDead"
     },
     "deadCaller": {
       "file": "target/main.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/main.ts#deadCaller"
     },
     "require": {
       "file": "target/main.ts",

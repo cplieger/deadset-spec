@@ -9,7 +9,7 @@ uses and whose exported function nothing calls.
     "New": { "file": "target/testkit/testkit.go", "line": 6 },
     "Fake": { "file": "target/testkit/testkit.go", "line": 12 },
     "Store": { "file": "target/testkit/testkit.go", "line": 18 },
-    "Orphan": { "file": "target/testkit/testkit.go", "line": 21 },
+    "Orphan": { "file": "target/testkit/testkit.go", "line": 21, "ref": "go://example.com/target/testkit#Orphan" },
     "stranded": { "file": "target/testkit/testkit.go", "line": 24 }
   }
 }

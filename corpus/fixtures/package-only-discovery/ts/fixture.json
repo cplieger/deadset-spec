@@ -6,11 +6,13 @@
     },
     "unusedExport": {
       "file": "target/lib.js",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/app/lib.js#unusedExport"
     },
     "OrphanFile": {
       "file": "target/orphan.js",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/orphan.js#"
     },
     "helper": {
       "file": "target/tools/helper.js",
@@ -18,11 +20,13 @@
     },
     "unusedTool": {
       "file": "target/tools/helper.js",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/tools/helper.js#unusedTool"
     },
     "orphan": {
       "file": "target/orphan.js",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/orphan.js#orphan"
     }
   }
 }

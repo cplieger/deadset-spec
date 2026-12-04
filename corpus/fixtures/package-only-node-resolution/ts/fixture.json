@@ -6,15 +6,18 @@
     },
     "unusedNode": {
       "file": "target/node.mjs",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/app/node.mjs#unusedNode"
     },
     "BrowserFile": {
       "file": "target/browser.mjs",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/app/browser.mjs#"
     },
     "browserImpl": {
       "file": "target/browser.mjs",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/app/browser.mjs#impl"
     }
   }
 }

@@ -12,7 +12,7 @@ one and a custom tag in the other.
     "Golden": { "file": "target/internal/table/table.go", "line": 5 },
     "Dump": { "file": "target/internal/table/dump_linux.go", "line": 5 },
     "banner": { "file": "target/gen.go", "line": 10 },
-    "orphan": { "file": "target/main.go", "line": 7 },
+    "orphan": { "file": "target/main.go", "line": 7, "ref": "go://example.com/target#orphan" },
     "Tolerance": { "file": "target/internal/table/golden.go", "line": 5 }
   }
 }

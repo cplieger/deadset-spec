@@ -7,7 +7,7 @@ gives the matrix its second configuration.
   "configurations": ["linux-amd64", "windows-amd64"],
   "symbols": {
     "platform": { "file": "target/platform_other.go", "line": 5 },
-    "spare": { "file": "target/platform_other.go", "line": 7 }
+    "spare": { "file": "target/platform_other.go", "line": 7, "ref": "go://example.com/compiled#spare" }
   }
 }
 -- target/go.mod --

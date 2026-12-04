@@ -9,9 +9,9 @@ sibling package that does.
     "FunctionThroughProgramGeneric": { "file": "target/internal/model/model.go", "line": 10 },
     "GenericMethod": { "file": "target/internal/model/model.go", "line": 18 },
     "GenericTypeMethod": { "file": "target/internal/model/model.go", "line": 26 },
-    "NoCodecGeneric": { "file": "target/internal/model/model.go", "line": 34 },
+    "NoCodecGeneric": { "file": "target/internal/model/model.go", "line": 34, "ref": "go://example.com/app/internal/model#FlexD.UnmarshalJSON" },
     "InferredTypeArgument": { "file": "target/internal/model/model.go", "line": 42 },
-    "CodecInASiblingPackage": { "file": "target/internal/model/model.go", "line": 50 }
+    "CodecInASiblingPackage": { "file": "target/internal/model/model.go", "line": 50, "ref": "go://example.com/app/internal/model#FlexF.UnmarshalJSON" }
   }
 }
 -- target/go.mod --

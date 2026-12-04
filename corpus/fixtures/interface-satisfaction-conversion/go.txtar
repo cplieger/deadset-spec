@@ -6,7 +6,7 @@ module that references the target's entry point.
 {
   "symbols": {
     "SatisfiesWriter": { "file": "target/sink.go", "line": 14 },
-    "DeadExport": { "file": "target/sink.go", "line": 29 }
+    "DeadExport": { "file": "target/sink.go", "line": 29, "ref": "go://example.com/target#DeadExport" }
   }
 }
 -- target/go.mod --

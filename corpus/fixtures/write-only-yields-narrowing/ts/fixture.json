@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "Hits": { "file": "target/lib.ts", "line": 2 },
+    "Hits": { "file": "target/lib.ts", "line": 2, "ref": "ts://@example/target/lib.ts#hits" },
     "Bump": { "file": "target/lib.ts", "line": 5 }
   }
 }

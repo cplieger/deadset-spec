@@ -265,6 +265,7 @@ func checkRendering(expect *Expectation, rendering *Rendering) error {
 		return fmt.Errorf("rendering %q: %w", language, err)
 	}
 	errs := checkManifestRefs(language, manifest)
+	errs = append(errs, checkDerivedRefs(expect, rendering, sites)...)
 	errs = append(errs, checkConfigurations(expect, language, manifest.Configurations)...)
 	errs = append(errs, checkConfigurationsNotBuilt(expect, language, manifest.Configurations, manifest.ConfigurationsNotBuilt)...)
 	errs = append(errs, checkEdgeEvaluations(expect, language, files)...)
@@ -295,6 +296,41 @@ func checkManifestRefs(language string, manifest *Manifest) []error {
 		}
 	}
 	return errs
+}
+
+// checkDerivedRefs holds the ref of every row reporting a finding about a
+// subject to the one contract/grammar/symbol-ref.md establishes from the
+// declaration or the enclosing subject at the row's site, where the grammar
+// establishes exactly one, so a ref copied from a report or spelled for another
+// subject fails here; a row whose site derives none or several keeps the
+// explicit ref its manifest spells.
+func checkDerivedRefs(expect *Expectation, rendering *Rendering, sites map[string]Site) []error {
+	var errs []error
+	for i := range expect.Expect {
+		row := &expect.Expect[i]
+		if _, _, configured := configuredEntry(expect, row.Symbol); configured || !row.pinsRef() {
+			continue
+		}
+		spelled := rendering.Manifest.Symbols[row.Symbol].Ref
+		derived := DerivedRefs(rendering, sites[row.Symbol], row.Report)
+		if spelled != "" && len(derived) == 1 && derived[0] != spelled {
+			errs = append(errs, fmt.Errorf("rendering %q symbol %q spells the ref %q, where the grammar derives %s from its site", rendering.Language, row.Symbol, spelled, derived[0]))
+		}
+	}
+	return errs
+}
+
+// DerivedRefs is every reference contract/grammar/symbol-ref.md establishes for
+// a finding under code at site in the rendering, none where the grammar gives
+// the site none this reading can tell.
+func DerivedRefs(rendering *Rendering, site Site, code string) []string {
+	switch rendering.Language {
+	case string(vocab.Go):
+		return goRefs(rendering.Files, site, code)
+	case string(vocab.TS):
+		return tsRefs(rendering.Files, site, code)
+	}
+	return nil
 }
 
 // checkDirectories holds the rendering to a directory for the target and every

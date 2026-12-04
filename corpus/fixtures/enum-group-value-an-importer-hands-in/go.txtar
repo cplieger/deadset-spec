@@ -8,7 +8,8 @@ parameter is a sixth kind.
   "symbols": {
     "hushMid": {
       "file": "target/grade.go",
-      "line": 85
+      "line": 85,
+      "ref": "go://example.com/target#hushMid"
     },
     "levelMid": {
       "file": "target/grade.go",
@@ -32,39 +33,48 @@ parameter is a sixth kind.
     },
     "Shade": {
       "file": "target/grade.go",
-      "line": 7
+      "line": 7,
+      "ref": "go://example.com/target#Shade"
     },
     "shade.Dark": {
       "file": "target/grade.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/target#shade.Dark"
     },
     "Levels.High": {
       "file": "target/grade.go",
-      "line": 30
+      "line": 30,
+      "ref": "go://example.com/target#Levels.High"
     },
     "Table.Top": {
       "file": "target/grade.go",
-      "line": 44
+      "line": 44,
+      "ref": "go://example.com/target#Table.Top"
     },
     "New": {
       "file": "target/grade.go",
-      "line": 57
+      "line": 57,
+      "ref": "go://example.com/target#New"
     },
     "mixer.Loud": {
       "file": "target/grade.go",
-      "line": 60
+      "line": 60,
+      "ref": "go://example.com/target#mixer.Loud"
     },
     "Meter.Read": {
       "file": "target/grade.go",
-      "line": 71
+      "line": 71,
+      "ref": "go://example.com/target#Meter.Read"
     },
     "Default": {
       "file": "target/grade.go",
-      "line": 79
+      "line": 79,
+      "ref": "go://example.com/target#Default"
     },
     "Ends": {
       "file": "target/grade.go",
-      "line": 92
+      "line": 92,
+      "ref": "go://example.com/target#Ends"
     }
   }
 }

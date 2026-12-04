@@ -10,10 +10,10 @@ ignore-tag files are not; a third package is reached by no import of the module.
   "symbols": {
     "Live": { "file": "target/internal/live/live.go", "line": 4 },
     "Generated": { "file": "target/generate.go", "line": 1 },
-    "Handwritten": { "file": "target/tool.go", "line": 1 },
-    "Orphan": { "file": "target/internal/orphan/orphan.go", "line": 1 },
-    "width": { "file": "target/internal/orphan/orphan.go", "line": 4 },
-    "HandwrittenTest": { "file": "target/handwritten_test.go", "line": 1 },
+    "Handwritten": { "file": "target/tool.go", "line": 1, "ref": "go://example.com/target#tool.go:file" },
+    "Orphan": { "file": "target/internal/orphan/orphan.go", "line": 1, "ref": "go://example.com/target/internal/orphan#orphan.go:file" },
+    "width": { "file": "target/internal/orphan/orphan.go", "line": 4, "ref": "go://example.com/target/internal/orphan#width" },
+    "HandwrittenTest": { "file": "target/handwritten_test.go", "line": 1, "ref": "go://example.com/target#handwritten_test.go:file" },
     "GeneratedOnLinux": { "file": "target/generate_linux.go", "line": 1 }
   }
 }

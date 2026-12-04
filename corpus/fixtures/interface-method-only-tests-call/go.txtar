@@ -5,7 +5,7 @@ it.
 -- fixture.json --
 {
   "symbols": {
-    "TestCalledMethod": { "file": "target/store/store.go", "line": 7 },
+    "TestCalledMethod": { "file": "target/store/store.go", "line": 7, "ref": "go://example.com/target/store#Store.Count" },
     "TestCalledImplementation": { "file": "target/store/store.go", "line": 17 },
     "ProductionCalledMethod": { "file": "target/store/store.go", "line": 6 }
   }

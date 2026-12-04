@@ -14,11 +14,13 @@
     },
     "later": {
       "file": "target/src/main.ts",
-      "line": 8
+      "line": 8,
+      "ref": "ts://@example/target/src/main.ts#later"
     },
     "LazyFile": {
       "file": "target/src/lazy.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/lazy.ts#"
     },
     "ScriptFile": {
       "file": "target/lib/script.js",
@@ -34,7 +36,8 @@
     },
     "deferred": {
       "file": "target/src/lazy.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/lazy.ts#deferred"
     },
     "LoaderFile": {
       "file": "target/lib/loader.js",

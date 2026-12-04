@@ -6,7 +6,7 @@ slices.Equal, beside a struct type whose one field is written and never read.
   "symbols": {
     "Point.X": { "file": "target/main.go", "line": 8 },
     "Point.Y": { "file": "target/main.go", "line": 9 },
-    "Tag.Name": { "file": "target/main.go", "line": 14 }
+    "Tag.Name": { "file": "target/main.go", "line": 14, "ref": "go://example.com/target#tag.Name" }
   }
 }
 -- target/go.mod --

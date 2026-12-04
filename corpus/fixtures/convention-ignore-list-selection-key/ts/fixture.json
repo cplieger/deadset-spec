@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "Ignored": { "file": "target/src/ignored.ts", "line": 1 },
+    "Ignored": { "file": "target/src/ignored.ts", "line": 1, "ref": "ts://@example/target/src/ignored.ts#" },
     "Imported": { "file": "target/src/imported.ts", "line": 1 }
   }
 }

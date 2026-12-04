@@ -8,15 +8,15 @@ each finding names a declaration of its own.
 -- fixture.json --
 {
   "symbols": {
-    "InitializerConstant": { "file": "target/main.go", "line": 7 },
+    "InitializerConstant": { "file": "target/main.go", "line": 7, "ref": "go://example.com/target#" },
     "InitializerUsedConstant": { "file": "target/main.go", "line": 8 },
-    "UnusedConstant": { "file": "target/main.go", "line": 14 },
+    "UnusedConstant": { "file": "target/main.go", "line": 14, "ref": "go://example.com/target#constants" },
     "UsedConstant": { "file": "target/main.go", "line": 15 },
-    "UnusedType": { "file": "target/main.go", "line": 21 },
+    "UnusedType": { "file": "target/main.go", "line": 21, "ref": "go://example.com/target#types" },
     "UsedType": { "file": "target/main.go", "line": 22 },
-    "SelfReferencedType": { "file": "target/main.go", "line": 28 },
+    "SelfReferencedType": { "file": "target/main.go", "line": 28, "ref": "go://example.com/target#linked" },
     "BaseConstant": { "file": "target/main.go", "line": 34 },
-    "DerivedConstant": { "file": "target/main.go", "line": 35 }
+    "DerivedConstant": { "file": "target/main.go", "line": 35, "ref": "go://example.com/target#derived" }
   }
 }
 -- target/go.mod --

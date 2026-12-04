@@ -15,7 +15,7 @@ assigned to.
     "viaEitherFunction.F": { "file": "target/main.go", "line": 38 },
     "viaParameter.G": { "file": "target/main.go", "line": 39 },
     "viaLiteralVar.H": { "file": "target/main.go", "line": 40 },
-    "viaStoringVar.I": { "file": "target/main.go", "line": 41 }
+    "viaStoringVar.I": { "file": "target/main.go", "line": 41, "ref": "go://example.com/target#viaStoringVar.I" }
   }
 }
 -- target/go.mod --

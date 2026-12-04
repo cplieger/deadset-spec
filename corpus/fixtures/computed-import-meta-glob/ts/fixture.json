@@ -6,11 +6,13 @@
     },
     "HelperFile": {
       "file": "target/src/pages/helper.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/pages/helper.ts#"
     },
     "helper": {
       "file": "target/src/pages/helper.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/src/pages/helper.ts#helper"
     }
   }
 }

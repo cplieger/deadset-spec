@@ -10,7 +10,8 @@
     },
     "unused": {
       "file": "target/src/cli.ts",
-      "line": 7
+      "line": 7,
+      "ref": "ts://@example/target/src/cli.ts#unused"
     }
   }
 }

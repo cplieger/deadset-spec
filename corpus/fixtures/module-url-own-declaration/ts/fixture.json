@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "Worker": { "file": "target/worker.ts", "line": 1 },
+    "Worker": { "file": "target/worker.ts", "line": 1, "ref": "ts://@example/target/worker.ts#" },
     "Task": { "file": "target/task.ts", "line": 1 }
   }
 }

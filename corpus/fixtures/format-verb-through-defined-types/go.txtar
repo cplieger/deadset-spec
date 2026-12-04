@@ -8,7 +8,7 @@ one through a struct type with no name, beside an unexported field.
     "level.Error": { "file": "target/main.go", "line": 10 },
     "code.Error": { "file": "target/main.go", "line": 16 },
     "tag.Error": { "file": "target/main.go", "line": 22 },
-    "hidden.Error": { "file": "target/main.go", "line": 28 }
+    "hidden.Error": { "file": "target/main.go", "line": 28, "ref": "go://example.com/target#hidden.Error" }
   }
 }
 -- target/go.mod --

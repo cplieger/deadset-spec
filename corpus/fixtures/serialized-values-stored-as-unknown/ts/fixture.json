@@ -5,6 +5,6 @@
     "WrappedInner": { "file": "target/main.ts", "line": 7 },
     "ListedValue": { "file": "target/main.ts", "line": 16 },
     "BoxedSize": { "file": "target/main.ts", "line": 20 },
-    "KeptNote": { "file": "target/main.ts", "line": 24 }
+    "KeptNote": { "file": "target/main.ts", "line": 24, "ref": "ts://@example/target/main.ts#Kept.note" }
   }
 }

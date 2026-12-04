@@ -1,9 +1,9 @@
 {
   "symbols": {
-    "DeadOne": { "file": "target/catalog.ts", "line": 6 },
-    "DeadTwo": { "file": "target/catalog.ts", "line": 11 },
+    "DeadOne": { "file": "target/catalog.ts", "line": 6, "ref": "ts://@example/target/catalog.ts#deadOne" },
+    "DeadTwo": { "file": "target/catalog.ts", "line": 11, "ref": "ts://@example/target/catalog.ts#deadTwo" },
     "Live": { "file": "target/catalog.ts", "line": 16 },
-    "TestDeadOnly": { "file": "target/catalog.test.ts", "line": 6 },
+    "TestDeadOnly": { "file": "target/catalog.test.ts", "line": 6, "ref": "ts://@example/target/catalog.test.ts#testDeadOnly" },
     "TestMixed": { "file": "target/catalog.test.ts", "line": 10 },
     "assertSum": { "file": "target/catalog.test.ts", "line": 16 }
   }

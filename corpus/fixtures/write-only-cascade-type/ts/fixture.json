@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "Settings.mode": { "file": "target/main.ts", "line": 6 },
+    "Settings.mode": { "file": "target/main.ts", "line": 6, "ref": "ts://@example/target/main.ts#Settings.mode" },
     "Mode": { "file": "target/main.ts", "line": 2 },
     "Settings.name": { "file": "target/main.ts", "line": 7 }
   }

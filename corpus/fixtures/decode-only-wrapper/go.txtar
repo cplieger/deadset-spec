@@ -7,10 +7,10 @@ the target requires and replaces, so the rendering loads with no network access.
 {
   "symbols": {
     "settings.Name": { "file": "target/main.go", "line": 12 },
-    "settings.Theme": { "file": "target/main.go", "line": 13 },
-    "settings.String": { "file": "target/main.go", "line": 17 },
+    "settings.Theme": { "file": "target/main.go", "line": 13, "ref": "go://example.com/target#settings.Theme" },
+    "settings.String": { "file": "target/main.go", "line": 17, "ref": "go://example.com/target#settings.String" },
     "profile.Name": { "file": "target/main.go", "line": 21 },
-    "profile.Email": { "file": "target/main.go", "line": 22 },
+    "profile.Email": { "file": "target/main.go", "line": 22, "ref": "go://example.com/target#profile.Email" },
     "profile.String": { "file": "target/main.go", "line": 26 }
   }
 }

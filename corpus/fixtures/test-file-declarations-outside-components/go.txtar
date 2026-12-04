@@ -8,15 +8,15 @@ library, so the rendering loads with no network access.
 {
   "symbols": {
     "Live": { "file": "target/codec/codec.go", "line": 4 },
-    "Encode": { "file": "target/codec/codec.go", "line": 7 },
-    "Decode": { "file": "target/codec/codec.go", "line": 10 },
-    "Parse": { "file": "target/codec/codec.go", "line": 13 },
-    "Format": { "file": "target/codec/codec.go", "line": 16 },
-    "encodeAll": { "file": "target/codec/codec_test.go", "line": 6 },
-    "TestDecode": { "file": "target/codec/codec_test.go", "line": 10 },
-    "mustParse": { "file": "target/codec/codec_test.go", "line": 17 },
+    "Encode": { "file": "target/codec/codec.go", "line": 7, "ref": "go://example.com/target/codec#Encode" },
+    "Decode": { "file": "target/codec/codec.go", "line": 10, "ref": "go://example.com/target/codec#Decode" },
+    "Parse": { "file": "target/codec/codec.go", "line": 13, "ref": "go://example.com/target/codec#Parse" },
+    "Format": { "file": "target/codec/codec.go", "line": 16, "ref": "go://example.com/target/codec#Format" },
+    "encodeAll": { "file": "target/codec/codec_test.go", "line": 6, "ref": "go://example.com/target/codec#encodeAll" },
+    "TestDecode": { "file": "target/codec/codec_test.go", "line": 10, "ref": "go://example.com/target/codec#TestDecode" },
+    "mustParse": { "file": "target/codec/codec_test.go", "line": 17, "ref": "go://example.com/target/codec#mustParse" },
     "TestRoundTrip": { "file": "target/codec/codec_test.go", "line": 22 },
-    "formatBoth": { "file": "target/codec/codec_test.go", "line": 29 }
+    "formatBoth": { "file": "target/codec/codec_test.go", "line": 29, "ref": "go://example.com/target/codec#formatBoth" }
   }
 }
 -- target/go.mod --

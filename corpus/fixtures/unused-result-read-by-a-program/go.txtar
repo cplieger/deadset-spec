@@ -11,7 +11,8 @@ result.
     },
     "Spare": {
       "file": "target/tally/tally.go",
-      "line": 5
+      "line": 5,
+      "ref": "go://example.com/target/tally#Spare"
     }
   }
 }

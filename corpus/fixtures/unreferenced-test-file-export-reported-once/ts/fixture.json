@@ -1,6 +1,6 @@
 {
   "symbols": {
-    "api": { "file": "target/src/index.ts", "line": 2 },
-    "notCalled": { "file": "target/src/index.test.ts", "line": 4 }
+    "api": { "file": "target/src/index.ts", "line": 2, "ref": "ts://@example/target/src/index.ts#api" },
+    "notCalled": { "file": "target/src/index.test.ts", "line": 4, "ref": "ts://@example/target/src/index.test.ts#notCalled" }
   }
 }

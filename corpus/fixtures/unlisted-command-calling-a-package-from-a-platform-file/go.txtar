@@ -9,9 +9,9 @@ file every configuration builds.
   "configurations": ["android-amd64", "linux-amd64"],
   "symbols": {
     "Used": { "file": "target/lib/lib.go", "line": 4 },
-    "Mobile": { "file": "target/lib/lib.go", "line": 7 },
+    "Mobile": { "file": "target/lib/lib.go", "line": 7, "ref": "go://example.com/target/lib#Mobile" },
     "Name": { "file": "target/other/other.go", "line": 4 },
-    "Extra": { "file": "target/other/other.go", "line": 7 }
+    "Extra": { "file": "target/other/other.go", "line": 7, "ref": "go://example.com/target/other#Extra" }
   }
 }
 -- target/go.mod --

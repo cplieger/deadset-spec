@@ -8,7 +8,7 @@ rendering loads with no network access.
 {
   "symbols": {
     "Live": { "file": "target/catalog/catalog.go", "line": 4 },
-    "Unused": { "file": "target/catalog/catalog.go", "line": 7 },
+    "Unused": { "file": "target/catalog/catalog.go", "line": 7, "ref": "go://example.com/target/catalog#Unused" },
     "Detached": { "file": "target/testsupport/testsupport.go", "line": 6 },
     "Sink": { "file": "target/testsupport/testsupport.go", "line": 9 },
     "Drain": { "file": "target/testsupport/testsupport.go", "line": 14 },

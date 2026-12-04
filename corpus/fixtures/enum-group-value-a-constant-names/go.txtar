@@ -12,11 +12,13 @@ named for an architecture).
   "symbols": {
     "Above.Mid": {
       "file": "target/values.go",
-      "line": 26
+      "line": 26,
+      "ref": "go://example.com/target#aboveMid"
     },
     "Above.Tail": {
       "file": "target/values.go",
-      "line": 28
+      "line": 28,
+      "ref": "go://example.com/target#aboveTail"
     },
     "Aliased.Mid": {
       "file": "target/crossed.go",
@@ -24,7 +26,8 @@ named for an architecture).
     },
     "Crossed.A": {
       "file": "target/crossed.go",
-      "line": 7
+      "line": 7,
+      "ref": "go://example.com/target#crossedA"
     },
     "Crossed.Mid": {
       "file": "target/crossed.go",
@@ -40,11 +43,13 @@ named for an architecture).
     },
     "Halved.B": {
       "file": "target/blocks.go",
-      "line": 156
+      "line": 156,
+      "ref": "go://example.com/target#halvedB"
     },
     "Halved.C": {
       "file": "target/blocks.go",
-      "line": 157
+      "line": 157,
+      "ref": "go://example.com/target#halvedC"
     },
     "Kind.Mid": {
       "file": "target/blocks.go",
@@ -100,7 +105,8 @@ named for an architecture).
     },
     "Spelled.Tail": {
       "file": "target/values.go",
-      "line": 46
+      "line": 46,
+      "ref": "go://example.com/target#spelledTail"
     },
     "Split.Mid": {
       "file": "target/blocks.go",

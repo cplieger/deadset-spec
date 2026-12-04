@@ -16,7 +16,8 @@ holding a middle constant nothing names.
     },
     "LocalTail": {
       "file": "target/main.go",
-      "line": 42
+      "line": 42,
+      "ref": "go://example.com/target#main"
     },
     "Q": {
       "file": "target/main.go",

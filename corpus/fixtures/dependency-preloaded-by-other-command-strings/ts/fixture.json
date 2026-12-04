@@ -2,7 +2,8 @@
   "symbols": {
     "NeverLoaded": {
       "file": "target/package.json",
-      "line": 11
+      "line": 11,
+      "ref": "ts://@example/target/package.json#never-loaded:dev-dependency"
     },
     "TsNode": {
       "file": "target/package.json",

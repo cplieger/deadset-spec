@@ -1,6 +1,6 @@
 {
   "symbols": {
     "SettingsPage": { "file": "target/main.ts", "line": 5 },
-    "SettingsTheme": { "file": "target/main.ts", "line": 6 }
+    "SettingsTheme": { "file": "target/main.ts", "line": 6, "ref": "ts://@example/target/main.ts#Settings.theme" }
   }
 }

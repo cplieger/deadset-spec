@@ -6,15 +6,18 @@ a payload, and logging one value as an attribute.
   "symbols": {
     "Payload": {
       "file": "target/main.go",
-      "line": 8
+      "line": 8,
+      "ref": "go://example.com/logctx#Payload"
     },
     "Payload.Hidden": {
       "file": "target/main.go",
-      "line": 9
+      "line": 9,
+      "ref": "go://example.com/logctx#Payload.Hidden"
     },
     "Logged": {
       "file": "target/main.go",
-      "line": 12
+      "line": 12,
+      "ref": "go://example.com/logctx#Logged"
     },
     "Logged.Shown": {
       "file": "target/main.go",
@@ -22,7 +25,8 @@ a payload, and logging one value as an attribute.
     },
     "Context": {
       "file": "target/main.go",
-      "line": 16
+      "line": 16,
+      "ref": "go://example.com/logctx#Context"
     }
   }
 }

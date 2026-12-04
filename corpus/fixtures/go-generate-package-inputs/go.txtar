@@ -24,7 +24,8 @@ an unexported helper.
     },
     "helper": {
       "file": "target/store/schema/user.go",
-      "line": 12
+      "line": 12,
+      "ref": "go://example.com/target/store/schema#helper"
     }
   }
 }

@@ -3,11 +3,11 @@
     "Counter.count": { "file": "target/counter.ts", "line": 2 },
     "Counter.label": { "file": "target/counter.ts", "line": 3 },
     "Counter.doubled": { "file": "target/counter.ts", "line": 4 },
-    "Counter.stale": { "file": "target/counter.ts", "line": 7 },
+    "Counter.stale": { "file": "target/counter.ts", "line": 7, "ref": "ts://@example/target/counter.ts#Counter.stale" },
     "Gauge.level": { "file": "target/counter.ts", "line": 13 },
-    "Gauge.spent": { "file": "target/counter.ts", "line": 14 },
+    "Gauge.spent": { "file": "target/counter.ts", "line": 14, "ref": "ts://@example/target/counter.ts#Gauge.spent" },
     "Shape.side": { "file": "target/counter.ts", "line": 20 },
-    "Shape.area": { "file": "target/counter.ts", "line": 21 },
+    "Shape.area": { "file": "target/counter.ts", "line": 21, "ref": "ts://@example/target/counter.ts#Shape.area" },
     "Sized.size": { "file": "target/counter.ts", "line": 25 }
   }
 }

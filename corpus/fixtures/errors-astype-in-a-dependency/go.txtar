@@ -13,11 +13,11 @@ holds nothing. The retry module is a local module the target requires and replac
     "upstream.IsTransient": { "file": "target/main.go", "line": 22 },
     "upstream.Delay": { "file": "target/main.go", "line": 25 },
     "DelayDirective": { "file": "target/main.go", "line": 24 },
-    "upstream.Hint": { "file": "target/main.go", "line": 27 },
-    "note.Error": { "file": "target/main.go", "line": 37 },
-    "note.IsTransient": { "file": "target/main.go", "line": 39 },
+    "upstream.Hint": { "file": "target/main.go", "line": 27, "ref": "go://example.com/target#upstream.Hint" },
+    "note.Error": { "file": "target/main.go", "line": 37, "ref": "go://example.com/target#note.Error" },
+    "note.IsTransient": { "file": "target/main.go", "line": 39, "ref": "go://example.com/target#note.IsTransient" },
     "flaky.Error": { "file": "target/main.go", "line": 45 },
-    "flaky.IsTransient": { "file": "target/main.go", "line": 47 }
+    "flaky.IsTransient": { "file": "target/main.go", "line": 47, "ref": "go://example.com/target#flaky.IsTransient" }
   }
 }
 -- target/go.mod --

@@ -11,19 +11,23 @@ unexported shade has a member nothing names.
     },
     "kindLast": {
       "file": "target/kind.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/target#kindLast"
     },
     "shadeMid": {
       "file": "target/kind.go",
-      "line": 29
+      "line": 29,
+      "ref": "go://example.com/target#shadeMid"
     },
     "Kind.String": {
       "file": "target/kind.go",
-      "line": 15
+      "line": 15,
+      "ref": "go://example.com/target#Kind.String"
     },
     "Dark": {
       "file": "target/kind.go",
-      "line": 34
+      "line": 34,
+      "ref": "go://example.com/target#Dark"
     }
   }
 }

@@ -8,8 +8,8 @@ rendering loads with no network access.
   "symbols": {
     "Extra": { "file": "target/extra/extra.go", "line": 1 },
     "Greet": { "file": "target/extra/extra.go", "line": 5 },
-    "Orphan": { "file": "target/orphan/orphan.go", "line": 1 },
-    "width": { "file": "target/orphan/orphan.go", "line": 5 }
+    "Orphan": { "file": "target/orphan/orphan.go", "line": 1, "ref": "go://example.com/target/orphan#orphan.go:file" },
+    "width": { "file": "target/orphan/orphan.go", "line": 5, "ref": "go://example.com/target/orphan#width" }
   }
 }
 -- target/go.mod --

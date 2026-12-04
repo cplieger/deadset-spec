@@ -7,13 +7,13 @@ in a goroutine.
 -- fixture.json --
 {
   "symbols": {
-    "OverwrittenBeforeClosure": { "file": "target/main.go", "line": 13 },
+    "OverwrittenBeforeClosure": { "file": "target/main.go", "line": 13, "ref": "go://example.com/target#handle" },
     "ReadByClosure": { "file": "target/main.go", "line": 26 },
     "StoredAfterClosure": { "file": "target/main.go", "line": 28 },
-    "BeforeLoop": { "file": "target/main.go", "line": 34 },
+    "BeforeLoop": { "file": "target/main.go", "line": 34, "ref": "go://example.com/target#looped" },
     "LoopBeforeClosure": { "file": "target/main.go", "line": 37 },
     "LoopAfterClosure": { "file": "target/main.go", "line": 39 },
-    "StoredAfterACall": { "file": "target/main.go", "line": 48 },
+    "StoredAfterACall": { "file": "target/main.go", "line": 48, "ref": "go://example.com/target#called" },
     "StoredAfterAGoroutine": { "file": "target/main.go", "line": 56 }
   }
 }

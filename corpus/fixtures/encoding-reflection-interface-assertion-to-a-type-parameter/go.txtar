@@ -6,7 +6,7 @@ field's type implements.
 {
   "symbols": {
     "seq.Range": { "file": "target/main.go", "line": 13 },
-    "counter.Reset": { "file": "target/main.go", "line": 25 }
+    "counter.Reset": { "file": "target/main.go", "line": 25, "ref": "go://example.com/target#counter.Reset" }
   }
 }
 -- target/go.mod --

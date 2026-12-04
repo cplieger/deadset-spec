@@ -10,8 +10,8 @@ network access.
     "Live": { "file": "target/ledger/ledger.go", "line": 4 },
     "Withheld": { "file": "target/ledger/ledger.go", "line": 9 },
     "balance": { "file": "target/ledger/ledger.go", "line": 12 },
-    "Reported": { "file": "target/ledger/ledger.go", "line": 15 },
-    "audit": { "file": "target/ledger/ledger.go", "line": 18 }
+    "Reported": { "file": "target/ledger/ledger.go", "line": 15, "ref": "go://example.com/target/ledger#Reported" },
+    "audit": { "file": "target/ledger/ledger.go", "line": 18, "ref": "go://example.com/target/ledger#audit" }
   }
 }
 -- target/go.mod --

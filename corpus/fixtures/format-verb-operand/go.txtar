@@ -6,7 +6,7 @@ never formats, and the consumer module that calls both.
 {
   "symbols": {
     "Label.String": { "file": "target/label.go", "line": 11 },
-    "Tag.String": { "file": "target/tag.go", "line": 7 }
+    "Tag.String": { "file": "target/tag.go", "line": 7, "ref": "go://example.com/target#Tag.String" }
   }
 }
 -- target/go.mod --

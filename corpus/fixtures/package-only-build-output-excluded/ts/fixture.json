@@ -6,11 +6,13 @@
     },
     "dead": {
       "file": "target/lib.js",
-      "line": 3
+      "line": 3,
+      "ref": "ts://@example/app/lib.js#dead"
     },
     "deadLong": {
       "file": "target/lib.js",
-      "line": 5
+      "line": 5,
+      "ref": "ts://@example/app/lib.js#deadLong"
     }
   }
 }

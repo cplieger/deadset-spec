@@ -2,7 +2,8 @@
   "symbols": {
     "AwaitedNumber": {
       "file": "target/main.ts",
-      "line": 9
+      "line": 9,
+      "ref": "ts://@example/target/main.ts#count"
     },
     "AwaitedPromise": {
       "file": "target/main.ts",
@@ -10,7 +11,8 @@
     },
     "DroppedPromise": {
       "file": "target/main.ts",
-      "line": 13
+      "line": 13,
+      "ref": "ts://@example/target/main.ts#fire"
     }
   }
 }

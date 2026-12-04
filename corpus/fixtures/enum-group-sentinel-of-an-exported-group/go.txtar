@@ -8,15 +8,18 @@ exported type whose first exported member only a test names.
   "symbols": {
     "Classify": {
       "file": "target/marker.go",
-      "line": 13
+      "line": 13,
+      "ref": "go://example.com/lib#Classify"
     },
     "LibKind.A": {
       "file": "target/lib.go",
-      "line": 19
+      "line": 19,
+      "ref": "go://example.com/lib#KindA"
     },
     "LibKind.B": {
       "file": "target/lib.go",
-      "line": 21
+      "line": 21,
+      "ref": "go://example.com/lib#KindB"
     },
     "LibKind.Hidden": {
       "file": "target/lib.go",
@@ -24,11 +27,13 @@ exported type whose first exported member only a test names.
     },
     "LibKind.Tail": {
       "file": "target/lib.go",
-      "line": 22
+      "line": 22,
+      "ref": "go://example.com/lib#kindTail"
     },
     "LibMood.Happy": {
       "file": "target/lib.go",
-      "line": 11
+      "line": 11,
+      "ref": "go://example.com/lib#MoodHappy"
     },
     "LibMood.Mid": {
       "file": "target/lib.go",
@@ -36,15 +41,18 @@ exported type whose first exported member only a test names.
     },
     "LibMood.Sad": {
       "file": "target/lib.go",
-      "line": 9
+      "line": 9,
+      "ref": "go://example.com/lib#MoodSad"
     },
     "LibMood.Tail": {
       "file": "target/lib.go",
-      "line": 12
+      "line": 12,
+      "ref": "go://example.com/lib#moodTail"
     },
     "Marker.Unknown": {
       "file": "target/marker.go",
-      "line": 7
+      "line": 7,
+      "ref": "go://example.com/lib#MarkerUnknown"
     }
   }
 }

@@ -6,7 +6,8 @@
     },
     "Box.close": {
       "file": "target/box.js",
-      "line": 4
+      "line": 4,
+      "ref": "ts://@example/app/box.js#Box.close"
     }
   }
 }

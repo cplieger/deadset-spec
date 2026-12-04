@@ -10,11 +10,13 @@
     },
     "BesideFile": {
       "file": "target/src/beside.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/beside.ts#"
     },
     "EvaluatedFile": {
       "file": "target/src/pool/evaluated.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/pool/evaluated.ts#"
     },
     "WebFile": {
       "file": "target/src/pool/web.ts",
@@ -30,7 +32,8 @@
     },
     "IdleFile": {
       "file": "target/src/pool/idle.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/pool/idle.ts#"
     },
     "RequiredFile": {
       "file": "target/src/pool/required.js",
@@ -38,11 +41,13 @@
     },
     "OwnedFile": {
       "file": "target/src/pool/owned.ts",
-      "line": 1
+      "line": 1,
+      "ref": "ts://@example/target/src/pool/owned.ts#"
     },
     "idle": {
       "file": "target/src/main.ts",
-      "line": 19
+      "line": 19,
+      "ref": "ts://@example/target/src/main.ts#idle"
     },
     "LocatedFile": {
       "file": "target/src/pool/located.ts",

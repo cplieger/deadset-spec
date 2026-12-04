@@ -8,12 +8,12 @@ rendering loads with no network access.
 {
   "symbols": {
     "Live": { "file": "target/catalog/catalog.go", "line": 4 },
-    "Unused": { "file": "target/catalog/catalog.go", "line": 7 },
+    "Unused": { "file": "target/catalog/catalog.go", "line": 7, "ref": "go://example.com/target/catalog#Unused" },
     "Detached": { "file": "target/testsupport/testsupport.go", "line": 6 },
     "Sink": { "file": "target/testsupport/testsupport.go", "line": 9 },
     "Sink.Put": { "file": "target/testsupport/testsupport.go", "line": 10 },
     "Drain": { "file": "target/testsupport/testsupport.go", "line": 14 },
-    "Spare": { "file": "target/testsupport/testsupport.go", "line": 20 },
+    "Spare": { "file": "target/testsupport/testsupport.go", "line": 20, "ref": "go://example.com/target/testsupport#Spare" },
     "TestDetached": { "file": "target/testsupport/testsupport_test.go", "line": 5 },
     "fixture": { "file": "target/catalog/catalog_test.go", "line": 15 },
     "TestDrain": { "file": "target/catalog/catalog_test.go", "line": 17 }

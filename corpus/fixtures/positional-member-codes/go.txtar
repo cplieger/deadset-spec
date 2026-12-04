@@ -7,20 +7,20 @@ nothing else names, and a constant naming an interface nothing else names.
 -- fixture.json --
 {
   "symbols": {
-    "Low": { "file": "target/level/level.go", "line": 4 },
+    "Low": { "file": "target/level/level.go", "line": 4, "ref": "go://example.com/app/level#Low" },
     "High": { "file": "target/level/level.go", "line": 5 },
-    "Quiet": { "file": "target/main.go", "line": 6 },
+    "Quiet": { "file": "target/main.go", "line": 6, "ref": "go://example.com/app#Quiet" },
     "loud": { "file": "target/main.go", "line": 7 },
-    "probeA": { "file": "target/main.go", "line": 11 },
+    "probeA": { "file": "target/main.go", "line": 11, "ref": "go://example.com/app#probeA" },
     "probeB": { "file": "target/main.go", "line": 12 },
-    "retired": { "file": "target/main.go", "line": 15 },
-    "colorOld": { "file": "target/main.go", "line": 19 },
+    "retired": { "file": "target/main.go", "line": 15, "ref": "go://example.com/app#retired" },
+    "colorOld": { "file": "target/main.go", "line": 19, "ref": "go://example.com/app#colorOld" },
     "colorRed": { "file": "target/main.go", "line": 20 },
     "sizer": { "file": "target/main.go", "line": 23 },
-    "sizer.size": { "file": "target/main.go", "line": 24 },
+    "sizer.size": { "file": "target/main.go", "line": 24, "ref": "go://example.com/app#sizer.size" },
     "sizerSlots": { "file": "target/main.go", "line": 28 },
     "slotIndex": { "file": "target/main.go", "line": 29 },
-    "fixtureA": { "file": "target/main_test.go", "line": 6 },
+    "fixtureA": { "file": "target/main_test.go", "line": 6, "ref": "go://example.com/app#fixtureA" },
     "fixtureB": { "file": "target/main_test.go", "line": 7 }
   }
 }

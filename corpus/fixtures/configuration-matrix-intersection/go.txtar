@@ -10,8 +10,8 @@ where it is dead under every configuration it is declared in.
   "symbols": {
     "shared": { "file": "target/main.go", "line": 8 },
     "wide": { "file": "target/main.go", "line": 12 },
-    "unusedEverywhere": { "file": "target/main.go", "line": 15 },
-    "unusedOnArm64": { "file": "target/boot_arm64.go", "line": 8 }
+    "unusedEverywhere": { "file": "target/main.go", "line": 15, "ref": "go://example.com/target#unusedEverywhere" },
+    "unusedOnArm64": { "file": "target/boot_arm64.go", "line": 8, "ref": "go://example.com/target#unusedOnArm64" }
   }
 }
 -- target/go.mod --

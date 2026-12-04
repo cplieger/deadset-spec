@@ -10,7 +10,8 @@ route annotation and nothing calls, and one documented by a summary alone.
     },
     "summarized": {
       "file": "target/main.go",
-      "line": 14
+      "line": 14,
+      "ref": "go://example.com/target#handler.summarized"
     }
   }
 }

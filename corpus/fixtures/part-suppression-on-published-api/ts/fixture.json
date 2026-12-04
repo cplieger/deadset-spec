@@ -1,13 +1,13 @@
 {
   "symbols": {
-    "HeldAbove": { "file": "target/lib.ts", "line": 2 },
-    "TrailingMethod": { "file": "target/lib.ts", "line": 6 },
-    "HeldByEntry": { "file": "target/lib.ts", "line": 13 },
-    "BothOnFirstLine": { "file": "target/lib.ts", "line": 18 },
+    "HeldAbove": { "file": "target/lib.ts", "line": 2, "ref": "ts://@example/lib/lib.ts#held" },
+    "TrailingMethod": { "file": "target/lib.ts", "line": 6, "ref": "ts://@example/lib/lib.ts#Store" },
+    "HeldByEntry": { "file": "target/lib.ts", "line": 13, "ref": "ts://@example/lib/lib.ts#entry" },
+    "BothOnFirstLine": { "file": "target/lib.ts", "line": 18, "ref": "ts://@example/lib/lib.ts#both" },
     "WrappedFirst": { "file": "target/lib.ts", "line": 23 },
     "WrappedSecond": { "file": "target/lib.ts", "line": 24 },
     "StaleDirective": { "file": "target/lib.ts", "line": 29 },
-    "ReadsEverything": { "file": "target/lib.ts", "line": 30 },
-    "Wrapped": { "file": "target/lib.ts", "line": 22 }
+    "ReadsEverything": { "file": "target/lib.ts", "line": 30, "ref": "ts://@example/lib/lib.ts#reads" },
+    "Wrapped": { "file": "target/lib.ts", "line": 22, "ref": "ts://@example/lib/lib.ts#wrapped" }
   }
 }

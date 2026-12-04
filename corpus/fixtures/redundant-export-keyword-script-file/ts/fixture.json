@@ -2,7 +2,8 @@
   "symbols": {
     "Step": {
       "file": "target/run.ts",
-      "line": 2
+      "line": 2,
+      "ref": "ts://@example/target/run.ts#step"
     },
     "Label": {
       "file": "target/entry.ts",

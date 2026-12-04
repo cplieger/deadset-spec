@@ -9,7 +9,7 @@ package declares a function nothing calls.
   "symbols": {
     "Back": { "file": "target/app/lib/lib.go", "line": 4 },
     "Shown": { "file": "target/app/lib/lib.go", "line": 7 },
-    "Named": { "file": "target/app/lib/lib.go", "line": 10 },
+    "Named": { "file": "target/app/lib/lib.go", "line": 10, "ref": "go://example.com/app/lib#Named" },
     "Spare": { "file": "target/app/node_modules/helper/helper.go", "line": 9 }
   }
 }
