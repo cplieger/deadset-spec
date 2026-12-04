@@ -111,6 +111,7 @@
     "declaration-file-beside-a-commonjs-module",
     "declaration-file-beside-a-javascript-module",
     "declaration-file-beside-an-edge-side",
+    "declaration-file-beside-an-edge-side-member",
     "declaration-file-beside-an-esm-module",
     "declaration-file-renaming-the-exports-it-types",
     "declaration-file-types-named-only-by-dead-code",
