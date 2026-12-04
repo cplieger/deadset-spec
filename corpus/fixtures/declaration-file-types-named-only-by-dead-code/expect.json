@@ -1,6 +1,6 @@
 {
   "name": "declaration-file-types-named-only-by-dead-code",
-  "description": "A reference a declaration file's declaration makes is made by the source declaration it types, so a type the declaration file names is live only while that source declaration is. The options interface typed only on a source export nothing imports, and the shape interface typed only on a source module nothing imports, are reported with their files, as they are when the same program is written in TypeScript; the dead source export and the unreached source module are reported too, and the declaration files themselves are not.",
+  "description": "A declaration file beside a source module is judged as any other file while every finding on the source module is withheld, so what the declaration file's declarations name stays as the analysis finds it. The options interface named only by the declaration file's unused function, and the shape interface named only by the declaration file of a source module nothing imports, are reported with their files and with those declarations; the source modules themselves get no finding.",
   "languages": [
     "ts"
   ],
@@ -18,10 +18,7 @@
     },
     {
       "symbol": "spare",
-      "report": "DS1001",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "function"
+      "report": "none"
     },
     {
       "symbol": "optionsFile",
@@ -53,25 +50,32 @@
     },
     {
       "symbol": "lonely",
-      "report": "DS1602",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "file"
+      "report": "none"
     },
     {
       "symbol": "area",
+      "report": "none"
+    },
+    {
+      "symbol": "declaredSpare",
       "report": "DS1001",
       "confidence": "certain",
       "reachability_class": "certain",
       "symbol_kind": "function"
     },
     {
-      "symbol": "declaredSpare",
-      "report": "none"
+      "symbol": "lonelyDeclarations",
+      "report": "DS1602",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "file"
     },
     {
       "symbol": "declaredArea",
-      "report": "none"
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
     }
   ]
 }

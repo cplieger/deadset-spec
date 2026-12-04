@@ -1,6 +1,6 @@
 {
   "name": "declaration-file-renaming-the-exports-it-types",
-  "description": "A declaration file beside a source module may export a declaration under another name than it declares: `export default` of a local function, `export { draw as render }`, and `export =` of a class whose name differs from the class the CommonJS module assigns to module.exports. An import the compiler resolves to the declaration file reaches the source module's export of the same export name, so the source's default export, its render export and the methods the importer calls on the assigned class are live, and only the source's unused export and unused method are reported. The declaration file's own declarations are the source module's type surface and are not reported.",
+  "description": "A declaration file beside a source module may export a declaration under another name than it declares: export default of a local function, export { draw as render }, and export = of a class whose name differs from the class the CommonJS module assigns to module.exports. The compiler resolves an import of the source module to the declaration file, while the runtime loads the source module, so the analysis sees the source module's uses only through the declaration file and withholds every finding on the source module and its declarations, as it withholds a finding at allow. So the source's default export, its render export, its unused export, the assigned class and both its methods get no finding, whatever names each side declares. The declaration file is judged as any other file: its function nothing imports and the method of its class nothing calls are reported.",
   "languages": [
     "ts"
   ],
@@ -22,10 +22,7 @@
     },
     {
       "symbol": "spare",
-      "report": "DS1001",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "function"
+      "report": "none"
     },
     {
       "symbol": "Panels",
@@ -37,10 +34,7 @@
     },
     {
       "symbol": "hide",
-      "report": "DS1003",
-      "confidence": "certain",
-      "reachability_class": "certain",
-      "symbol_kind": "method"
+      "report": "none"
     },
     {
       "symbol": "shown",
@@ -53,6 +47,20 @@
     {
       "symbol": "Typed",
       "report": "none"
+    },
+    {
+      "symbol": "declaredHide",
+      "report": "DS1003",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "method"
+    },
+    {
+      "symbol": "declaredSpare",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
     }
   ]
 }
