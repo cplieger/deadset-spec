@@ -76,13 +76,13 @@ Rules `confidence.1` to `confidence.36` of [the analysis](../analysis.md). A rul
 
 ### The component cap
 
-**confidence.28** A finding about a member of a dead component, a root member included, is capped as well by the lowest confidence among the findings about the component's root members, a root's name-literal cap included and the `possible` of production code only tests use excluded, so every finding of one component carries one confidence but those that `possible` lowers, and the minimum withholds or reports the component whole but for them. A test of dead code whose component holds a published declaration therefore carries no higher confidence than that declaration, whatever reachability class the test itself has.
+**confidence.28** A finding about a member of a dead component, a root member included, is capped as well by the lowest confidence among the findings about the component's root members, a root's name-literal cap and the published-API ceiling of `confidence.36` included and the `possible` of production code only tests use excluded, so every finding of one component carries one confidence but those that `possible` lowers, and the minimum withholds or reports the component whole but for them. A test of dead code whose component holds a published declaration therefore carries no higher confidence than that declaration, whatever reachability class the test itself has.
 
 **confidence.29** A component the merge joins across reports takes the component cap over the joined component, once, so every finding of the joined component carries the one confidence the cap gives, but those the `possible` of production code only tests use lowers.
 
 ## How the steps combine
 
-**confidence.30** A finding's confidence is computed in one order, each step only lowering it: its reachability class with every evidence row that holds for it, the cap of its kind's `max_class`, the cap for roots the analysis cannot see, and last the component cap, then the published-API ceiling of `confidence.36`.
+**confidence.30** A finding's confidence is computed in one order, each step only lowering it: its reachability class with every evidence row that holds for it, the cap of its kind's `max_class`, the cap for roots the analysis cannot see, the published-API ceiling of `confidence.36`, and last the component cap.
 
 **confidence.31** A type error's skip removes the findings it withholds before the minimum and the severities are read, so a finding a type error skips is neither reported nor counted in `totals.withheld`.
 
@@ -100,4 +100,4 @@ Rules `confidence.1` to `confidence.36` of [the analysis](../analysis.md). A rul
 
 ## The published-API ceiling
 
-**confidence.36** The confidence of a `DS1001` finding about a library's published API is capped, after every other step of `confidence.30`, at the published-API ceiling: where `consumers.complete` is true and the run declares at least one consumer, `certain` when every distinct declared consumer loads, `probable` when exactly one distinct declared consumer did not load and every other loads, and `possible` otherwise; and `possible` where `consumers.complete` is false or the run declares no consumer, because a consumer the run does not declare may name the subject, and a run that declares no consumer holds no evidence that the set is complete. The cap is the finding's own: it changes no reachability class and no other finding's confidence.
+**confidence.36** The confidence of a `DS1001` finding about a library's published API is capped, after the steps `confidence.30` orders before it and before the component cap, at the published-API ceiling: where `consumers.complete` is true and the run declares at least one consumer, `certain` when every distinct declared consumer loads, `probable` when exactly one distinct declared consumer did not load and every other loads, and `possible` otherwise; and `possible` where `consumers.complete` is false or the run declares no consumer, because a consumer the run does not declare may name the subject, and a run that declares no consumer holds no evidence that the set is complete. The cap changes no reachability class. The component cap carries it, as `confidence.28` states: every finding of the capped finding's dead component carries no higher confidence, and the minimum withholds or reports that component whole.

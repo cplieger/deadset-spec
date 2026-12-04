@@ -1,0 +1,31 @@
+{
+  "name": "published-api-withheld-root-withholds-its-component",
+  "description": "A library whose exported Build, which nothing calls, returns an unexported type whose method Kept alone reads the field kept, under a consumer set the run does not declare complete, analyzed under the default minimum confidence. The published-API ceiling lowers the unused export Kept to possible, so the minimum withholds it and with it its component: the field kept, which falls with Kept, is withheld too. The field unread is a root of its own component and is reported.",
+  "languages": ["go"],
+  "target_kind": "library",
+  "consumers": ["consumer"],
+  "expect": [
+    {
+      "symbol": "Ping",
+      "report": "none"
+    },
+    {
+      "symbol": "Build",
+      "report": "none"
+    },
+    {
+      "symbol": "Kept",
+      "report": "none"
+    },
+    {
+      "symbol": "conf.kept",
+      "report": "none"
+    },
+    {
+      "symbol": "conf.unread",
+      "report": "DS1003",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}

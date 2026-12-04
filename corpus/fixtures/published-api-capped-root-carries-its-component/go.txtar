@@ -1,0 +1,55 @@
+The Go rendering: a library whose exported Build, which nothing calls, returns
+the unexported conf, whose method Kept alone reads the field kept; the one
+declared consumer calls Ping.
+
+-- fixture.json --
+{
+  "symbols": {
+    "Build": { "file": "target/lib.go", "line": 5 },
+    "conf.unread": { "file": "target/lib.go", "line": 9 },
+    "conf.kept": { "file": "target/lib.go", "line": 10 },
+    "Kept": { "file": "target/lib.go", "line": 14 },
+    "Ping": { "file": "target/lib.go", "line": 17 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/lib.go --
+// Package target is a library with one function its consumer calls.
+package target
+
+// Build is exported and nothing calls it.
+func Build() *conf { return &conf{} }
+
+// conf is what Build returns.
+type conf struct {
+	unread int
+	kept   int
+}
+
+// Kept is the one reader of kept, and nothing calls it.
+func (c *conf) Kept() int { return c.kept }
+
+// Ping is exported and the declared consumer calls it.
+func Ping() string { return "pong" }
+-- consumer/go.mod --
+module example.com/consumer
+
+go 1.27.0
+
+require example.com/target v0.0.0
+
+replace example.com/target => ../target
+-- consumer/main.go --
+// Command consumer calls the target's Ping.
+package main
+
+import "example.com/target"
+
+func main() {
+	if target.Ping() == "" {
+		panic("the target returned an empty string")
+	}
+}

@@ -1,0 +1,40 @@
+{
+  "name": "published-api-capped-root-carries-its-component",
+  "description": "The tree of published-api-withheld-root-withholds-its-component analyzed at the lowest minimum confidence. The published-API ceiling lowers the unused exports Build and Kept to possible, and the component cap carries it to the field kept, which falls with Kept, so the component carries one confidence. The field unread is a root of its own component and stays certain.",
+  "languages": ["go"],
+  "target_kind": "library",
+  "consumers": ["consumer"],
+  "min_confidence": "possible",
+  "expect": [
+    {
+      "symbol": "Ping",
+      "report": "none"
+    },
+    {
+      "symbol": "Build",
+      "report": "DS1001",
+      "confidence": "possible",
+      "reachability_class": "certain",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "Kept",
+      "report": "DS1001",
+      "confidence": "possible",
+      "reachability_class": "certain",
+      "liveness_relation": "reference-counting"
+    },
+    {
+      "symbol": "conf.kept",
+      "report": "DS1003",
+      "confidence": "possible",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "conf.unread",
+      "report": "DS1003",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    }
+  ]
+}
