@@ -51,7 +51,7 @@ var (
 
 	// vocabularyFields are the expectation-file fields corpus.json must name
 	// a closed vocabulary for.
-	vocabularyFields = []string{"confidence", "details", "fixability", "languages", "notes", "reachability_class", "report", "retained_by", "setup_failure", "symbol_kind"}
+	vocabularyFields = []string{"confidence", "details", "failure", "fixability", "languages", "notes", "reachability_class", "report", "retained_by", "symbol_kind"}
 )
 
 // loadCorpus decodes corpus/corpus.json, failing the test on any setup error.
@@ -331,7 +331,7 @@ func TestCorpusDocument(t *testing.T) {
 	})
 
 	t.Run("runner", func(t *testing.T) {
-		for _, step := range []string{"select", "load", "resolve", "report_phase", "closed_world", "setup_failure", "suppression_phase", "capabilities", "results"} {
+		for _, step := range []string{"select", "load", "resolve", "report_phase", "closed_world", "failure", "suppression_phase", "capabilities", "results"} {
 			if doc.Runner[step] == "" {
 				t.Errorf("runner[%q] = %q, want the step stated", step, doc.Runner[step])
 			}

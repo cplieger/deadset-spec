@@ -1,0 +1,24 @@
+The Go rendering: a command whose only call of used is in caller.go, which the
+runner renames to caller<U+007F>.go before the run.
+
+-- fixture.json --
+{
+  "symbols": {}
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+-- target/main.go --
+// Command target calls used through caller.go.
+package main
+
+func main() { call() }
+
+// used is called by caller.go alone.
+func used() {}
+-- target/caller.go --
+package main
+
+// call is the only caller of used.
+func call() { used() }

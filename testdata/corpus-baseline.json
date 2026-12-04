@@ -647,6 +647,8 @@
     "unmatched-configured-declaration",
     "unmatched-configured-root",
     "unmatched-lifecycle-declaration",
+    "unnameable-only-caller-go",
+    "unnameable-only-caller-ts",
     "unnecessary-code-diagnostic",
     "unnecessary-export-external-test",
     "unreachable-export",
@@ -713,6 +715,7 @@
     "entry_files",
     "expect",
     "facts",
+    "failure",
     "generated",
     "import_paths",
     "languages",
@@ -720,11 +723,11 @@
     "notes",
     "reported_at",
     "rules",
-    "setup_failure",
     "severity",
     "suppressions_in_effect",
     "target_kind",
-    "type_error_skips"
+    "type_error_skips",
+    "unnameable"
   ],
   "expectation_members": [
     "beside",

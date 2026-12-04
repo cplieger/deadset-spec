@@ -5,7 +5,7 @@
     "ts"
   ],
   "target_kind": "application",
-  "setup_failure": {
+  "failure": {
     "class": "missing-module",
     "names": [
       "index.js",

@@ -694,14 +694,14 @@ func TestCheckFixtureRefuses(t *testing.T) {
 			wantMsg: `holds disabled_conventions and lists the languages [go ts], want ts alone`,
 		},
 		{
-			name: "setup_failure_beside_runner_keys",
+			name: "failure_beside_runner_keys",
 			mutate: func(m fstest.MapFS) {
 				m["corpus/fixtures/planted/expect.json"].Data = []byte(`{"name":"planted","description":"A planted fixture.","languages":["ts"],"target_kind":"application",` +
-					`"setup_failure":{"class":"missing-module","names":["lib"]},"entry_files":["lib.ts"],"disabled_conventions":["next"],"expect":[]}`)
+					`"failure":{"class":"missing-module","names":["lib"]},"entry_files":["lib.ts"],"disabled_conventions":["next"],"expect":[]}`)
 				delete(m, "corpus/fixtures/planted/go.txtar")
 			},
-			wantMsg: `holds setup_failure and disabled_conventions, want no member that configures or answers a report` +
-				"\n" + ExpectFile + ` holds setup_failure and entry_files, want no member that configures or answers a report`,
+			wantMsg: `holds failure and disabled_conventions, want no member that configures or answers a report` +
+				"\n" + ExpectFile + ` holds failure and entry_files, want no member that configures or answers a report`,
 		},
 		{
 			name: "expectation_carries_an_undeclared_field",
@@ -805,7 +805,7 @@ func TestCheckDisabledExemptionsRefusesAClassItCannotSwitchOff(t *testing.T) {
 	}
 }
 
-func TestCheckSetupFailureRefusesTheMembersThatConfigureARun(t *testing.T) {
+func TestCheckFailureRefusesTheMembersThatConfigureARun(t *testing.T) {
 	count := 0
 	cases := []struct {
 		plant  func(*Expectation)
@@ -816,14 +816,14 @@ func TestCheckSetupFailureRefusesTheMembersThatConfigureARun(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.member, func(t *testing.T) {
-			doc := Expectation{SetupFailure: &SetupFailure{Class: "missing-module", Names: []string{"example.com/dep"}}}
-			if got := checkSetupFailure(&doc); len(got) != 0 {
-				t.Fatalf("checkSetupFailure(setup failure alone) = %v, want nil so the plant below is the one cause", got)
+			doc := Expectation{Failure: &Failure{Class: "missing-module", Names: []string{"example.com/dep"}}}
+			if got := checkFailure(&doc); len(got) != 0 {
+				t.Fatalf("checkFailure(setup failure alone) = %v, want nil so the plant below is the one cause", got)
 			}
 			tc.plant(&doc)
-			got := checkSetupFailure(&doc)
+			got := checkFailure(&doc)
 			if len(got) != 1 || !strings.Contains(got[0].Error(), tc.member) {
-				t.Errorf("checkSetupFailure(setup failure beside %s) = %v, want one error naming %s", tc.member, got, tc.member)
+				t.Errorf("checkFailure(setup failure beside %s) = %v, want one error naming %s", tc.member, got, tc.member)
 			}
 		})
 	}

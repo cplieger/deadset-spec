@@ -18,6 +18,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/cplieger/deadset-spec/v8/facts"
 	"github.com/cplieger/deadset-spec/v8/suppress"
@@ -316,8 +318,8 @@ func (r *runner) answer(ctx context.Context, fixture *Fixture) (FixtureResult, e
 	if err != nil {
 		return FixtureResult{}, err
 	}
-	if expect.SetupFailure != nil {
-		return r.setupFixture(ctx, at, fixture.Name, expect.SetupFailure)
+	if expect.Failure != nil {
+		return r.failureFixture(ctx, at, fixture.Name, expect.Failure)
 	}
 	at.facts = len(expect.Facts) > 0 || len(expect.Generated) > 0
 	raw, err := r.analyze(ctx, at, "first", slices.ContainsFunc(expect.Expect, func(row Row) bool { return row.Report == ReportNone }))
@@ -386,7 +388,15 @@ func (r *runner) viewPhase(ctx context.Context, at *scratch, expect *Expectation
 // prepare writes the rendering, the configuration document and the scope
 // document of one fixture, and returns the digests of the rendering's files.
 func (at *scratch) prepare(expect *Expectation, rendering *Rendering, language string) (map[string]string, error) {
-	before, err := writeRendering(at.rendering, rendering)
+	if _, err := writeRendering(at.rendering, rendering); err != nil {
+		return nil, err
+	}
+	for _, file := range expect.Unnameable {
+		if err := os.Rename(filepath.Join(at.rendering, filepath.FromSlash(file)), filepath.Join(at.rendering, filepath.FromSlash(unnameableName(file)))); err != nil {
+			return nil, fixtureError("rename %s for the run: %v", file, err)
+		}
+	}
+	before, err := digests(at.rendering)
 	if err != nil {
 		return nil, err
 	}
@@ -796,53 +806,144 @@ func positionSite(position string) (Site, error) {
 	return Site{File: path.Join(TargetDir, file), Line: n}, nil
 }
 
-// setupFixture answers a fixture whose run must end with a setup failure.
-func (r *runner) setupFixture(ctx context.Context, at *scratch, name string, want *SetupFailure) (FixtureResult, error) {
+// failureFixture answers a fixture whose run must end with a failure: it names
+// fresh --report and --facts destinations, which the run must leave absent.
+func (r *runner) failureFixture(ctx context.Context, at *scratch, name string, want *Failure) (FixtureResult, error) {
 	report := filepath.Join(at.dir, "first.report.json")
-	_, stderr, code, err := invoke(ctx, r.analyzer, at.dir, "", append([]string{verbAnalyze}, append(at.options(), "--report="+report)...)...)
+	factsDocument := filepath.Join(at.dir, "first.facts.json")
+	args := append([]string{verbAnalyze}, append(at.options(), "--report="+report, "--facts="+factsDocument)...)
+	stdout, stderr, code, err := invoke(ctx, r.analyzer, at.dir, "", args...)
 	if err != nil {
 		return FixtureResult{}, err
 	}
-	findings := 0
-	if data, err := os.ReadFile(report); err == nil {
-		var written wireReport
-		if json.Unmarshal(data, &written) == nil {
-			findings = len(written.Findings)
+	end := failureEnd{code: code, stdout: stdout, stderr: stderr, escaped: want.Class == vocab.RunUnreportablePath}
+	for option, destination := range map[string]string{"--report": report, "--facts": factsDocument} {
+		if _, err := os.Lstat(destination); !errors.Is(err, fs.ErrNotExist) {
+			end.written = append(end.written, option)
 		}
 	}
+	slices.Sort(end.written)
 	row := FixtureResult{Fixture: name, Result: Pass, Expectations: []ExpectationResult{}, Unexpected: []Unexpected{}}
-	if message := setupFailureDifference(want, code, stderr, findings); message != "" {
+	if message := failureDifference(want, &end); message != "" {
 		row.Result, row.Message = Fail, message
 	}
 	return row, nil
 }
 
-// setupFailureDifference is why one run's end does not answer the fixture's
-// setup failure, or "".
-func setupFailureDifference(want *SetupFailure, code int, stderr string, findings int) string {
-	prefix := vocab.SetupFailurePrefix + want.Class + ": "
+// failureEnd is how one run that must fail ended: its exit code, its standard
+// output and error, the destinations it wrote, and whether its standard error
+// must hold no C0 or DEL character, as it must where the failure names a path no
+// report can spell.
+type failureEnd struct {
+	stdout  []byte
+	stderr  string
+	written []string
+	code    int
+	escaped bool
+}
+
+// failurePrefix is the group prefix of the class's line: setup failure: for a
+// setup class and run failure: for a run class.
+func failurePrefix(class string) string {
+	if slices.ContainsFunc(vocab.RunClasses(), func(c vocab.RunClass) bool { return c.Name == class }) {
+		return vocab.RunFailurePrefix
+	}
+	return vocab.SetupFailurePrefix
+}
+
+// failureDifference is why one run's end does not answer the fixture's failure,
+// or "": the run exits with the failure code, prints nothing on standard output,
+// leaves both destinations absent, and prints exactly one class line, opened by
+// the class's group prefix, that contains every name.
+func failureDifference(want *Failure, end *failureEnd) string {
+	prefix := failurePrefix(want.Class) + want.Class + ": "
 	named := false
-	for line := range strings.SplitSeq(stderr, "\n") {
-		if strings.HasPrefix(line, prefix) && !slices.ContainsFunc(want.Names, func(name string) bool { return !strings.Contains(line, name) }) {
+	for line := range strings.SplitSeq(end.stderr, "\n") {
+		if strings.HasPrefix(line, prefix) && !slices.ContainsFunc(want.Names, func(name string) bool { return !names(line, name, end.escaped) }) {
 			named = true
 		}
 	}
 	var held []string
-	if code != vocab.ExitFailure {
-		held = append(held, fmt.Sprintf("want exit %d, got %d", vocab.ExitFailure, code))
+	if end.code != vocab.ExitFailure {
+		held = append(held, fmt.Sprintf("want exit %d, got %d", vocab.ExitFailure, end.code))
 	}
-	if findings > 0 {
-		held = append(held, fmt.Sprintf("want no finding, got %d", findings))
+	if len(end.stdout) > 0 {
+		held = append(held, fmt.Sprintf("want nothing on standard output, got %d bytes", len(end.stdout)))
 	}
-	if n := classLines(stderr); n != 1 {
+	for _, option := range end.written {
+		held = append(held, fmt.Sprintf("want %s left absent, got a file there", option))
+	}
+	if n := classLines(end.stderr); n != 1 {
 		held = append(held, fmt.Sprintf("want exactly one class line, got %d", n))
 	}
+	if end.escaped && strings.ContainsFunc(end.stderr, func(c rune) bool { return c != '\n' && unreportable(c) }) {
+		held = append(held, "want every C0 and DEL character escaped on standard error")
+	}
 	if !named {
-		quoted, _ := json.Marshal(strings.TrimSpace(stderr)) //nolint:errchkjson // a string
-		prefixed, _ := json.Marshal(prefix)                  //nolint:errchkjson // a string
+		quoted, _ := json.Marshal(strings.TrimSpace(end.stderr)) //nolint:errchkjson // a string
+		prefixed, _ := json.Marshal(prefix)                      //nolint:errchkjson // a string
 		held = append(held, fmt.Sprintf("want a line starting %s naming %s, got %s", prefixed, strings.Join(want.Names, ", "), quoted))
 	}
 	return strings.Join(held, "; ")
+}
+
+// names reports whether a class line names the string. Where the failure names
+// a path no report can spell, the line must name exactly that path: no path
+// character stands on either side of it, so a longer or a shorter path that
+// holds the name does not answer it.
+func names(line, name string, exact bool) bool {
+	if !exact {
+		return strings.Contains(line, name)
+	}
+	for at := 0; ; {
+		i := strings.Index(line[at:], name)
+		if i < 0 {
+			return false
+		}
+		start, end := at+i, at+i+len(name)
+		before, _ := utf8.DecodeLastRuneInString(line[:start])
+		after, _ := utf8.DecodeRuneInString(line[end:])
+		if (start == 0 || !pathCharacter(before)) && (end == len(line) || !pathCharacter(after) || after == '.' && end+1 == len(line)) {
+			return true
+		}
+		at = start + 1
+	}
+}
+
+// pathCharacter reports whether the character can continue a path a class line
+// names: a letter, a digit, a separator, or one of . _ - \ { }.
+func pathCharacter(c rune) bool {
+	return unicode.IsLetter(c) || unicode.IsDigit(c) || strings.ContainsRune(`/\._-{}`, c)
+}
+
+// unreportable reports whether a report path refuses the character: U+0000 to
+// U+001F and U+007F, the set contract/finding.schema.json refuses.
+func unreportable(c rune) bool { return c <= 0x1f || c == 0x7f }
+
+// escapeUnreportable spells each character a report path refuses as \u{H}, with
+// uppercase hexadecimal digits and no leading zero, and leaves every other
+// character as it is.
+func escapeUnreportable(name string) string {
+	var b strings.Builder
+	for _, c := range name {
+		if unreportable(c) {
+			fmt.Fprintf(&b, `\u{%X}`, c)
+			continue
+		}
+		b.WriteRune(c)
+	}
+	return b.String()
+}
+
+// unnameableName is the scratch name the runner gives a file an expectation
+// lists under unnameable: U+007F before its extension, or at its end where it
+// has none, a character Windows file names admit and no report can spell.
+func unnameableName(file string) string {
+	dir, base := path.Split(file)
+	if dot := strings.LastIndex(base, "."); dot > 0 {
+		return dir + base[:dot] + "\x7f" + base[dot:]
+	}
+	return dir + base + "\x7f"
 }
 
 // decide sets one row's outcome: a pass when the answer matches and the

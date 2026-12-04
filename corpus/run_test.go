@@ -549,14 +549,71 @@ func TestRunCasesHoldsARunEndingWithTheFailureCodeToOneClassLine(t *testing.T) {
 	}
 }
 
-func TestSetupFailureDifferenceHoldsTheRunToOneClassLine(t *testing.T) {
-	want := &SetupFailure{Class: "missing-module", Names: []string{"gen"}}
-	if got := setupFailureDifference(want, 3, "setup failure: missing-module: gen\nmissing-module: other\n", 0); got != "" {
-		t.Errorf("setupFailureDifference(one class line and a further failure) = %q, want \"\"", got)
+func TestFailureDifferenceHoldsTheRunToItsEnd(t *testing.T) {
+	setup := &Failure{Class: "missing-module", Names: []string{"gen"}}
+	if got := failureDifference(setup, &failureEnd{code: 3, stderr: "setup failure: missing-module: gen\nmissing-module: other\n"}); got != "" {
+		t.Errorf("failureDifference(one class line and a further failure) = %q, want \"\"", got)
 	}
-	got := setupFailureDifference(want, 3, "setup failure: missing-module: gen\nsetup failure: missing-module: other\n", 0)
-	if !strings.Contains(got, "want exactly one class line, got 2") {
-		t.Errorf("setupFailureDifference(two class lines) = %q, want the second class line refused", got)
+	unnameable := &Failure{Class: "unreportable-path", Names: []string{`caller\u{7F}.go`}}
+	clean := failureEnd{code: 3, stderr: "run failure: unreportable-path: the path caller\\u{7F}.go holds a character no report can spell: rename it\n", escaped: true}
+	if got := failureDifference(unnameable, &clean); got != "" {
+		t.Errorf("failureDifference(the escaped name on a run class line) = %q, want \"\"", got)
+	}
+	cases := []struct {
+		name string
+		want *Failure
+		edit func(*failureEnd)
+		says string
+	}{
+		{name: "two_class_lines", want: setup, edit: func(e *failureEnd) {
+			e.stderr = "setup failure: missing-module: gen\nsetup failure: missing-module: other\n"
+			e.escaped = false
+		}, says: "want exactly one class line, got 2"},
+		{name: "another_exit", want: unnameable, edit: func(e *failureEnd) { e.code = 1 }, says: "want exit 3, got 1"},
+		{name: "a_finding_list_on_stdout", want: unnameable, edit: func(e *failureEnd) { e.stdout = []byte(`{"findings":[]}`) }, says: "want nothing on standard output"},
+		{name: "a_report_written", want: unnameable, edit: func(e *failureEnd) { e.written = []string{"--report"} }, says: "want --report left absent"},
+		{name: "a_facts_document_written", want: unnameable, edit: func(e *failureEnd) { e.written = []string{"--facts"} }, says: "want --facts left absent"},
+		{name: "the_run_class_under_the_setup_prefix", want: unnameable, edit: func(e *failureEnd) { e.stderr = strings.Replace(e.stderr, "run failure:", "setup failure:", 1) }, says: "want a line starting"},
+		{name: "the_raw_character_on_stderr", want: unnameable, edit: func(e *failureEnd) { e.stderr += "caller\x7f.go\n" }, says: "want every C0 and DEL character escaped"},
+		{name: "the_name_unescaped", want: unnameable, edit: func(e *failureEnd) { e.stderr = strings.ReplaceAll(e.stderr, `\u{7F}`, "\x7f") }, says: "want a line starting"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			end := clean
+			end.written = nil
+			tc.edit(&end)
+			if got := failureDifference(tc.want, &end); !strings.Contains(got, tc.says) {
+				t.Errorf("failureDifference(%s) = %q, want it to say %q", tc.name, got, tc.says)
+			}
+		})
+	}
+}
+
+func TestEscapeUnreportableSpellsEachC0AndDELCharacter(t *testing.T) {
+	for in, want := range map[string]string{
+		"caller\x7f.go": `caller\u{7F}.go`,
+		"\x01/main.go":  `\u{1}/main.go`,
+		"a\x00b":        `a\u{0}b`,
+		"tab\there":     `tab\u{9}here`,
+		"c1\u0085.ts":   "c1\u0085.ts",
+		"bidi\u202e.ts": "bidi\u202e.ts",
+		"plain/main.go": "plain/main.go",
+	} {
+		if got := escapeUnreportable(in); got != want {
+			t.Errorf("escapeUnreportable(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestUnnameableNamePutsDELBeforeTheExtension(t *testing.T) {
+	for in, want := range map[string]string{
+		"target/caller.go":     "target/caller\x7f.go",
+		"target/src/caller.ts": "target/src/caller\x7f.ts",
+		"target/Makefile":      "target/Makefile\x7f",
+	} {
+		if got := unnameableName(in); got != want {
+			t.Errorf("unnameableName(%q) = %q, want %q", in, got, want)
+		}
 	}
 }
 

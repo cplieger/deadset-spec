@@ -1,0 +1,9 @@
+{
+  "name": "unnameable-only-caller-go",
+  "description": "A file of the program whose name holds U+007F, which no report can spell, is the only caller of a function. The run ends with the run failure unreportable-path naming that path with the character escaped, before any finding list, rather than dropping the file and reporting the function it calls.",
+  "languages": ["go"],
+  "target_kind": "application",
+  "failure": { "class": "unreportable-path", "names": ["caller\\u{7F}.go"] },
+  "unnameable": ["target/caller.go"],
+  "expect": []
+}

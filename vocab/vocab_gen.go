@@ -880,7 +880,7 @@ var setupClasses = []SetupClass{
 
 var runClasses = []RunClass{
 	{Name: RunUnwrittenOutput, Products: []string{"deadset", "deadset-go", "deadset-ts"}},
-	{Name: RunUnreportablePath, Products: []string{"deadset-go", "deadset-ts"}},
+	{Name: RunUnreportablePath, Products: []string{"deadset", "deadset-go", "deadset-ts"}},
 	{Name: RunMemoryExhausted, Products: []string{"deadset-go"}},
 	{Name: RunMissingToolchain, Products: []string{"deadset-go"}},
 	{Name: RunMissingAnalyzer, Products: []string{"deadset"}},

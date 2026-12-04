@@ -5,7 +5,7 @@
   "languages": ["proto"],
   "target_kind": "application",
   "import_paths": ["protos"],
-  "setup_failure": {
+  "failure": {
     "class": "missing-import-path",
     "names": ["protos"]
   },

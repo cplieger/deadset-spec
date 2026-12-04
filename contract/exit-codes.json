@@ -112,9 +112,9 @@
         },
         {
           "class": "unreportable-path",
-          "products": ["deadset-go", "deadset-ts"],
-          "meaning": "A path the report must name has no spelling the report admits: the target lies outside the directory the run was invoked from, or a configuration the run opens lies outside the target.",
-          "fix": "Name the path and the directory it must lie below, and tell the user to run from a directory that holds the target, or to analyze a target that holds the configuration."
+          "products": ["deadset", "deadset-go", "deadset-ts"],
+          "meaning": "A path the report must name has no spelling the report admits: the target lies outside the directory the run was invoked from, a configuration the run opens lies outside the target, or a file of the program that a report could name has a path that holds a character in U+0000 to U+001F or U+007F.",
+          "fix": "Name the path and the directory it must lie below, and tell the user to run from a directory that holds the target, or to analyze a target that holds the configuration. Name the path with each of those characters written as \\u{H}, and tell the user to rename it."
         },
         {
           "class": "memory-exhausted",

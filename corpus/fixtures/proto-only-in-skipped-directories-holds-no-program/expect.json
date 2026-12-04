@@ -4,7 +4,7 @@
   "rules": ["schemas.1"],
   "languages": ["proto"],
   "target_kind": "application",
-  "setup_failure": {
+  "failure": {
     "class": "no-program",
     "names": [
       ".proto"

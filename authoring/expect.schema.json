@@ -4,9 +4,12 @@
   "description": "The language-neutral expectation file of one conformance fixture, expect.json. It names what an analyzer must report and what it must not report, per issue kind and per exemption class, and it binds to each language rendering through one thing only: the fixture-local logical name in each expectation's symbol field, which the rendering's manifest, fixture.json, maps to a file and a line. No field of an expectation names a language; the fixture-level languages array is the one place a language appears, and it names which renderings exist rather than what any of them contains. The expectation list is exhaustive for the target: a finding on a position no expectation resolves to fails the analyzer.",
   "type": "object",
   "additionalProperties": false,
-  "if": { "required": ["setup_failure"] },
+  "if": { "required": ["failure"] },
   "then": { "properties": { "expect": { "maxItems": 0 } } },
   "else": { "anyOf": [{ "properties": { "expect": { "minItems": 1 } } }, { "required": ["facts"] }, { "required": ["generated"] }] },
+  "dependentSchemas": {
+    "unnameable": { "required": ["failure"], "properties": { "failure": { "properties": { "class": { "const": "unreportable-path" } } } } }
+  },
   "required": ["name", "description", "languages", "target_kind", "expect"],
   "properties": {
     "name": {
@@ -493,14 +496,14 @@
       "type": "integer",
       "minimum": 0
     },
-    "setup_failure": {
-      "description": "The setup failure the run must end with, in place of a report: the analyzer must exit with the failure code contract/exit-codes.json names, write no finding, and print on standard error exactly one class line, which starts with \"setup failure: \", the class and \": \", and contains every string names lists. A fixture that carries the member carries an empty expect array, because a run that ends this way answers no expectation, and no other member that configures or answers a report. Under the class missing-consumer, every name that is also an entry of consumers is a consumer the renderings hold no directory for, and at least one name is. The member is optional.",
+    "failure": {
+      "description": "The failure the run must end with, in place of a report: the analyzer must exit with the failure code contract/exit-codes.json names, print nothing on standard output, leave absent both the report and the facts document the runner names at fresh paths, and print on standard error exactly one class line, which starts with its class group's prefix, \"setup failure: \" or \"run failure: \", the class and \": \", and contains every string names lists. A fixture that carries the member carries an empty expect array, because a run that ends this way answers no expectation, and no other member that configures or answers a report. Under the class missing-consumer, every name that is also an entry of consumers is a consumer the renderings hold no directory for, and at least one name is. Under the class unreportable-path, the fixture lists the files it renames under unnameable, names is exactly the escaped target-relative path of each, the class line names each with no other path character beside it, and no line of standard error holds a character in U+0000 to U+001F or U+007F. The member is optional.",
       "type": "object",
       "additionalProperties": false,
       "required": ["class", "names"],
       "properties": {
         "class": {
-          "description": "The class of the failure, drawn from the class field of the setup group of contract/exit-codes.json's failure_classes.",
+          "description": "The class of the failure: a class of the setup group of contract/exit-codes.json's failure_classes, or the run class unreportable-path, which a file name no report can spell ends a run with.",
           "type": "string",
           "enum": [
             "missing-module",
@@ -509,11 +512,12 @@
             "workspace-member-without-source",
             "convention-not-literal",
             "missing-import-path",
-            "no-program"
+            "no-program",
+            "unreportable-path"
           ]
         },
         "names": {
-          "description": "The strings the line on standard error contains: what is missing, spelled as the rendering spells it.",
+          "description": "The strings the line on standard error contains: what is missing, spelled as the rendering spells it, or under unreportable-path each renamed file's path relative to the target, with each character in U+0000 to U+001F or U+007F written as \\u{H}, H its uppercase hexadecimal code with no leading zero.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
@@ -522,6 +526,16 @@
             "minLength": 1
           }
         }
+      }
+    },
+    "unnameable": {
+      "description": "The files of every rendering the runner renames in its scratch copy before the run, each by its path from the rendering root, below the target directory: U+007F goes before the file's extension, or at the end of a name with none, so the repository never holds the name, and a report can spell none of them. Allowed only beside a failure of the class unreportable-path, which the run must end with. Optional.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^target/[^\\x00-\\x1f\\x7f]+$"
       }
     },
     "expect": {

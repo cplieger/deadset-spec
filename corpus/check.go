@@ -180,6 +180,7 @@ func checkFixture(fsys fs.FS, doc *Document, env *environment, name string) (*Fi
 			rendering := &Rendering{Language: language, Files: files}
 			fixture.Renderings[language] = rendering
 			errs = append(errs, checkRendering(expect, rendering))
+			errs = append(errs, checkUnnameable(expect, rendering)...)
 		}
 	}
 	for _, language := range expect.Languages {
@@ -193,7 +194,7 @@ func checkFixture(fsys fs.FS, doc *Document, env *environment, name string) (*Fi
 // checkExpectation applies the rules of one expectation file that need no
 // rendering.
 func checkExpectation(expect *Expectation, env *environment) []error {
-	errs := checkSetupFailure(expect)
+	errs := checkFailure(expect)
 	errs = append(errs, checkVocabularies(expect, env)...)
 	errs = append(errs, checkOneLanguageMembers(expect)...)
 	errs = append(errs, checkTypeScriptKeysLanguage(expect)...)
@@ -578,30 +579,33 @@ func checkEdgeEvaluations(expect *Expectation, language string, files map[string
 // absentConsumers is the declared consumers a missing-consumer setup failure
 // names, which its renderings hold no directory for.
 func absentConsumers(expect *Expectation) []string {
-	if expect.SetupFailure == nil || expect.SetupFailure.Class != missingConsumerClass {
+	if expect.Failure == nil || expect.Failure.Class != missingConsumerClass {
 		return nil
 	}
 	return slices.DeleteFunc(slices.Clone(expect.Consumers), func(c string) bool {
-		return !slices.Contains(expect.SetupFailure.Names, c)
+		return !slices.Contains(expect.Failure.Names, c)
 	})
 }
 
-// checkSetupFailure holds a fixture whose run ends with a setup failure to no
+// checkFailure holds a fixture whose run ends with a setup failure to no
 // expectation and no member that configures or answers a report, and every
 // other fixture to at least one expectation or facts entry.
-func checkSetupFailure(expect *Expectation) []error {
-	if expect.SetupFailure == nil {
+func checkFailure(expect *Expectation) []error {
+	if expect.Failure == nil {
 		if len(expect.Expect) == 0 && len(expect.Facts) == 0 && len(expect.Generated) == 0 {
-			return []error{fmt.Errorf("%s expect is empty, want at least one expectation in a fixture with no setup_failure, no facts and no generated entries", ExpectFile)}
+			return []error{fmt.Errorf("%s expect is empty, want at least one expectation in a fixture with no failure, no facts and no generated entries", ExpectFile)}
 		}
 		return nil
 	}
 	var errs []error
 	if len(expect.Expect) != 0 {
-		errs = append(errs, fmt.Errorf("%s holds setup_failure and %d expectations, want none", ExpectFile, len(expect.Expect)))
+		errs = append(errs, fmt.Errorf("%s holds failure and %d expectations, want none", ExpectFile, len(expect.Expect)))
 	}
-	if expect.SetupFailure.Class == missingConsumerClass && len(absentConsumers(expect)) == 0 {
-		errs = append(errs, fmt.Errorf("%s holds a %s setup failure whose names %v name none of its consumers %v, want the absent consumer named", ExpectFile, missingConsumerClass, expect.SetupFailure.Names, expect.Consumers))
+	if expect.Failure.Class == vocab.RunUnreportablePath {
+		errs = append(errs, checkUnnameableNames(expect)...)
+	}
+	if expect.Failure.Class == missingConsumerClass && len(absentConsumers(expect)) == 0 {
+		errs = append(errs, fmt.Errorf("%s holds a %s setup failure whose names %v name none of its consumers %v, want the absent consumer named", ExpectFile, missingConsumerClass, expect.Failure.Names, expect.Consumers))
 	}
 	reportMembers := map[string]bool{
 		"closed_world":            len(expect.ClosedWorld) != 0,
@@ -623,7 +627,40 @@ func checkSetupFailure(expect *Expectation) []error {
 	}
 	for _, member := range slices.Sorted(maps.Keys(reportMembers)) {
 		if reportMembers[member] {
-			errs = append(errs, fmt.Errorf("%s holds setup_failure and %s, want no member that configures or answers a report", ExpectFile, member))
+			errs = append(errs, fmt.Errorf("%s holds failure and %s, want no member that configures or answers a report", ExpectFile, member))
+		}
+	}
+	return errs
+}
+
+// checkUnnameableNames holds an unreportable-path failure to the files the
+// fixture renames: it renames at least one, and its names are exactly the
+// escaped paths from the target directory of the names the runner gives them.
+func checkUnnameableNames(expect *Expectation) []error {
+	if len(expect.Unnameable) == 0 {
+		return []error{fmt.Errorf("%s holds a %s failure and no unnameable file, want the files the run cannot name listed", ExpectFile, vocab.RunUnreportablePath)}
+	}
+	var want []string
+	for _, file := range expect.Unnameable {
+		want = append(want, escapeUnreportable(strings.TrimPrefix(unnameableName(file), TargetDir+"/")))
+	}
+	slices.Sort(want)
+	if got := slices.Sorted(slices.Values(expect.Failure.Names)); !slices.Equal(got, want) {
+		return []error{fmt.Errorf("%s holds a %s failure naming %q, want exactly the escaped renamed paths %q", ExpectFile, vocab.RunUnreportablePath, got, want)}
+	}
+	return nil
+}
+
+// checkUnnameable holds each file the fixture renames to a file of the
+// rendering whose renamed path the rendering does not hold already.
+func checkUnnameable(expect *Expectation, rendering *Rendering) []error {
+	var errs []error
+	for _, file := range expect.Unnameable {
+		if _, held := rendering.Files[file]; !held {
+			errs = append(errs, fmt.Errorf("rendering %q: unnameable names %s, which is no file of the rendering", rendering.Language, file))
+		}
+		if _, taken := rendering.Files[unnameableName(file)]; taken {
+			errs = append(errs, fmt.Errorf("rendering %q: unnameable renames %s to a path the rendering holds", rendering.Language, file))
 		}
 	}
 	return errs

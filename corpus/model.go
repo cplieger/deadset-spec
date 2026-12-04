@@ -126,7 +126,8 @@ type Expectation struct {
 	ConfiguredRoots        map[string]string                `json:"configured_roots"`
 	ConfiguredDeclarations map[string]ConfiguredDeclaration `json:"configured_declarations"`
 	SuppressionsInEffect   *int                             `json:"suppressions_in_effect"`
-	SetupFailure           *SetupFailure                    `json:"setup_failure"`
+	Failure                *Failure                         `json:"failure"`
+	Unnameable             []string                         `json:"unnameable"`
 	Severity               map[string]string                `json:"severity"`
 	TargetKind             TargetKind                       `json:"target_kind"`
 	Name                   string                           `json:"name"`
@@ -175,8 +176,9 @@ func (c Convention) String() string {
 	return fmt.Sprintf("%s (%s %s, %s)", c.Name, c.Package, c.Version, c.Manifest)
 }
 
-// SetupFailure is the failure a fixture's run must end with.
-type SetupFailure struct {
+// Failure is the failure a fixture's run must end with: a setup or a run
+// class and the strings its class line names.
+type Failure struct {
 	Class string   `json:"class"`
 	Names []string `json:"names"`
 }
