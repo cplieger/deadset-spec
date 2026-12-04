@@ -1,0 +1,7 @@
+{
+  "symbols": {
+    "PairDirective": { "file": "target/main.js", "line": 6 },
+    "Second": { "file": "target/main.js", "line": 7 },
+    "PairEntry": { "file": "target/deadset-ignore.json", "line": 4 }
+  }
+}

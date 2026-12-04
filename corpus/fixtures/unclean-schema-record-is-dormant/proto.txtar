@@ -1,0 +1,44 @@
+-- fixture.json --
+{
+  "symbols": {
+    "SpareDirective": { "file": "target/api/good.proto", "line": 6 },
+    "RetiredEntry": { "file": "target/deadset-ignore.json", "line": 4 },
+    "BadEntry": { "file": "target/deadset-ignore.json", "line": 10 }
+  }
+}
+-- target/api/good.proto --
+syntax = "proto3";
+
+package api;
+
+message Good {
+  // deadset:ignore DS1802 -- reserved for the next protocol version
+  int32 spare = 1;
+  int32 retired = 2;
+}
+-- target/other/bad.proto --
+syntax = "proto3";
+
+package other;
+
+import "missing.proto";
+
+message Bad {}
+-- target/deadset-ignore.json --
+{
+  "description": "One entry under a code its field does not report, and one naming a declaration of the file not read cleanly.",
+  "ignore": [
+    {
+      "code": "DS1801",
+      "symbol": "proto://api#Good.retired",
+      "path": "api/good.proto",
+      "reason": "Retired in the next protocol version."
+    },
+    {
+      "code": "DS1801",
+      "symbol": "proto://other#Bad",
+      "path": "other/bad.proto",
+      "reason": "Kept for older clients."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "description": "One row over a method only a string spells.",
+  "baseline": [
+    {
+      "code": "DS1003",
+      "symbol": "ts://@example/target/src/main.ts#Handler.peek",
+      "path": "src/main.ts",
+      "reason": "recorded by deadset-ts 8.0.0"
+    }
+  ]
+}

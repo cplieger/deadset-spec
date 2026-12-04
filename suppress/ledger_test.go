@@ -87,6 +87,44 @@ func TestDecideHoldsADialledRecordDormant(t *testing.T) {
 	}
 }
 
+// A bound record that claims no finding is dormant where the hold says only a
+// possible class keeps its declaration back, the first record for that
+// declaration and code alone; one the hold refuses, one bound to nothing and a
+// second record for the same declaration and code are stale, and no hold
+// leaves the dev verdict.
+func TestDecideHoldsAWeaklyHeldRecordDormantOnce(t *testing.T) {
+	t.Parallel()
+
+	records := []Record{
+		record(vocab.UnusedExported, "go://x#T.Ping", "a.go:3:6", Inline, 2),
+		record(vocab.UnusedExported, "go://x#T.Used", "a.go:5:6", Inline, 4),
+		record(vocab.UnusedExported, "go://x#T.Ping", "a.go:3:6", Ignore, 1),
+		record(vocab.UnusedUnexported, "go://x#T.Ping", "a.go:3:6", Baseline, 1),
+		record(vocab.UnusedExported, "go://x#T.Gone", "", Baseline, 2),
+	}
+	asked := 0
+	dials := Dials{
+		Allows: func(vocab.Code) bool { return false },
+		Held: func(r *Record) bool {
+			asked++
+			return r.Bound == "a.go:3:6"
+		},
+	}
+	if got, want := Decide(records, nil, &dials).Verdicts, []Verdict{Dormant, Stale, Stale, Dormant, Stale}; !slices.Equal(got, want) {
+		t.Errorf("Decide = %v, want %v", got, want)
+	}
+	if asked != 3 {
+		t.Errorf("Held asked %d times, want 3: never for a taken pair or a record bound to nothing", asked)
+	}
+	if got := Decide(records, nil, &noDials).Verdicts; !slices.Equal(got, []Verdict{Stale, Stale, Stale, Stale, Stale}) {
+		t.Errorf("Decide with no hold = %v, want every record stale", got)
+	}
+	ledger := Decide(records, nil, &dials)
+	if inEffect, _ := Counts(records, ledger); inEffect != 0 {
+		t.Errorf("Counts in effect = %d, want 0: a held record withholds nothing", inEffect)
+	}
+}
+
 // A dependency row is reached by an entry naming its reference and file, never
 // by a directive, and no record reaches another row of a document.
 func TestDecideReachesADependencyRowByItsReferenceAlone(t *testing.T) {

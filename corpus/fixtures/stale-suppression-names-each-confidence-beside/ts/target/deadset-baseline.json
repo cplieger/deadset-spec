@@ -1,0 +1,11 @@
+{
+  "description": "The row in effect for recorded.",
+  "baseline": [
+    {
+      "code": "DS1002",
+      "symbol": "ts://@example/app/src/app.ts#recorded",
+      "path": "src/app.ts",
+      "reason": "recorded by deadset-ts 8.0.0"
+    }
+  ]
+}

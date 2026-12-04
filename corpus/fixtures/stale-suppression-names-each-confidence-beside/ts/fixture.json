@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "TestOnlyDirective": { "file": "target/src/app.ts", "line": 1 },
+    "TestOnly": { "file": "target/src/app.ts", "line": 2 },
+    "UnreachedDirective": { "file": "target/src/app.ts", "line": 4 },
+    "Unreached": { "file": "target/src/app.ts", "line": 5 },
+    "RetiredDirective": { "file": "target/src/app.ts", "line": 8 },
+    "Retired": { "file": "target/src/app.ts", "line": 9 },
+    "TypeError": { "file": "target/src/app.ts", "line": 19 },
+    "BrokenDirective": { "file": "target/src/app.ts", "line": 17 },
+    "BrokenField": { "file": "target/src/app.ts", "line": 18 },
+    "ClaimedDirective": { "file": "target/src/app.ts", "line": 23 },
+    "Claimed": { "file": "target/src/app.ts", "line": 24 },
+    "EnteredDirective": { "file": "target/src/app.ts", "line": 26 },
+    "Entered": { "file": "target/src/app.ts", "line": 27 },
+    "RecordedDirective": { "file": "target/src/app.ts", "line": 29 },
+    "Recorded": { "file": "target/src/app.ts", "line": 30 }
+  }
+}

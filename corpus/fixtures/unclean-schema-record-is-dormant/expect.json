@@ -1,0 +1,50 @@
+{
+  "name": "unclean-schema-record-is-dormant",
+  "description": "While a schema file of the target is not read cleanly, here one whose import no root resolves, every finding a record claims is withheld by it, so a directive over an unread field of a clean file is dormant rather than in effect. A record that claims nothing is decided as on any run: an entry under a code its field does not report is stale, and its message names the field's own finding as withheld by the file not read cleanly; an entry naming a declaration of the file not read cleanly is not reported.",
+  "rules": [
+    "schemas.4",
+    "schemas.21"
+  ],
+  "languages": [
+    "proto"
+  ],
+  "target_kind": "application",
+  "min_confidence": "possible",
+  "suppressions_in_effect": 0,
+  "notes": [
+    {
+      "kind": "schema-findings-withheld",
+      "path": "."
+    },
+    {
+      "kind": "unresolved-import",
+      "path": "other/bad.proto"
+    }
+  ],
+  "expect": [
+    {
+      "symbol": "SpareDirective",
+      "report": "none"
+    },
+    {
+      "symbol": "RetiredEntry",
+      "report": "DS9003",
+      "confidence": "certain",
+      "symbol_kind": "suppression",
+      "details": {
+        "mechanism": "ignore"
+      },
+      "beside": [
+        {
+          "code": "DS1802",
+          "confidence": "possible",
+          "withheld": "a schema file not read cleanly"
+        }
+      ]
+    },
+    {
+      "symbol": "BadEntry",
+      "report": "none"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "@example/pair",
+  "private": true,
+  "type": "module",
+  "main": "main.js"
+}

@@ -1,0 +1,143 @@
+The Go rendering: a command routing requests to methods through a router module that looks
+them up by the names a string spells, with a record over each. Ping, Pong and Peek only the
+string spells, Spare nothing spells, Used the string spells and a call reaches, Wrong the
+string spells under a code a method does not report, Twice the string spells under two
+records, sink.Write the string spells and a conversion to io.Writer reaches, and source.Read
+only a conversion to io.Reader reaches; one entry names a method the package no longer
+declares.
+
+-- fixture.json --
+{
+  "symbols": {
+    "PingDirective": { "file": "target/main.go", "line": 13 },
+    "Ping": { "file": "target/main.go", "line": 14 },
+    "Pong": { "file": "target/main.go", "line": 16 },
+    "Peek": { "file": "target/main.go", "line": 18 },
+    "SpareDirective": { "file": "target/main.go", "line": 20 },
+    "Spare": { "file": "target/main.go", "line": 21 },
+    "UsedDirective": { "file": "target/main.go", "line": 23 },
+    "WrongDirective": { "file": "target/main.go", "line": 26 },
+    "TwiceDirective": { "file": "target/main.go", "line": 29 },
+    "WriteDirective": { "file": "target/main.go", "line": 36 },
+    "ReadDirective": { "file": "target/main.go", "line": 44 },
+    "PongEntry": { "file": "target/deadset-ignore.json", "line": 4 },
+    "TwiceEntry": { "file": "target/deadset-ignore.json", "line": 10 },
+    "GoneEntry": { "file": "target/deadset-ignore.json", "line": 16 },
+    "PeekRow": { "file": "target/deadset-baseline.json", "line": 4 }
+  }
+}
+-- target/go.mod --
+module example.com/target
+
+go 1.27.0
+
+require example.com/router v0.0.0
+
+replace example.com/router => ../router
+-- target/main.go --
+// Command target routes requests to methods by name.
+package main
+
+import (
+	"io"
+	"strings"
+
+	"example.com/router"
+)
+
+type handler struct{}
+
+//deadset:ignore DS1101 -- Routed by name.
+func (*handler) Ping() {}
+
+func (*handler) Pong() {}
+
+func (*handler) Peek() {}
+
+//deadset:ignore DS1101 -- Kept for a later caller.
+func (*handler) Spare() {}
+
+//deadset:ignore DS1101 -- Routed by name.
+func (*handler) Used() {}
+
+//deadset:ignore DS1401 -- Routed by name.
+func (*handler) Wrong() {}
+
+//deadset:ignore DS1101 -- Routed by name.
+func (*handler) Twice() {}
+
+type sink struct {
+	total int
+}
+
+//deadset:ignore DS1101 -- Routed by name.
+func (s *sink) Write(p []byte) (int, error) {
+	s.total += len(p)
+	return len(p), nil
+}
+
+type source struct{}
+
+//deadset:ignore DS1101 -- Read through io.Reader.
+func (*source) Read([]byte) (int, error) { return 0, io.EOF }
+
+func main() {
+	h := &handler{}
+	router.Handle("/h", h, "Ping;Pong;Peek;Used;Wrong;Twice")
+	h.Used()
+	s := &sink{}
+	_, _ = io.Copy(s, strings.NewReader("x"))
+	router.Handle("/s", s, "Write")
+	_, _ = io.Copy(io.Discard, &source{})
+	println(s.total)
+}
+-- target/deadset-ignore.json --
+{
+  "description": "One entry over a method only a string spells, one over a method a directive already takes, and one over a method the package no longer declares.",
+  "ignore": [
+    {
+      "code": "DS1101",
+      "symbol": "go://example.com/target#handler.Pong",
+      "path": "main.go",
+      "reason": "Looked up by name."
+    },
+    {
+      "code": "DS1101",
+      "symbol": "go://example.com/target#handler.Twice",
+      "path": "main.go",
+      "reason": "Looked up by name."
+    },
+    {
+      "code": "DS1101",
+      "symbol": "go://example.com/target#handler.Gone",
+      "path": "main.go",
+      "reason": "Looked up by name."
+    }
+  ]
+}
+-- target/deadset-baseline.json --
+{
+  "description": "One row over a method only a string spells.",
+  "baseline": [
+    {
+      "code": "DS1101",
+      "symbol": "go://example.com/target#handler.Peek",
+      "path": "main.go",
+      "reason": "recorded by deadset-go 2.0.0"
+    }
+  ]
+}
+-- router/go.mod --
+module example.com/router
+
+go 1.27.0
+-- router/router.go --
+// Package router routes requests to the methods of a controller by name.
+package router
+
+import "reflect"
+
+// Handle routes path to the methods of c that each mapping names.
+func Handle(path string, c any, mappings ...string) {
+	_, _, _ = path, reflect.ValueOf(c), mappings
+}

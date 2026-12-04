@@ -1,0 +1,11 @@
+{
+  "description": "The entry in effect for the unread parameters of pair.",
+  "ignore": [
+    {
+      "code": "DS1401",
+      "symbol": "ts://@example/pair/main.js#pair",
+      "path": "main.js",
+      "reason": "The parameters keep the callback's arity."
+    }
+  ]
+}

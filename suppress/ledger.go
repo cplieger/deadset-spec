@@ -52,6 +52,7 @@ type Withholding string
 // first: a hold, the dials, then the record that matches it.
 const (
 	WithheldByTypeError     Withholding = "a type error"
+	WithheldByUnreadSchema  Withholding = "a schema file not read cleanly"
 	WithheldBySeverity      Withholding = "severity allow"
 	WithheldByMinConfidence Withholding = "analysis.min_confidence"
 	WithheldByInline        Withholding = "an inline directive"
@@ -65,12 +66,18 @@ var withheldBy = map[Mechanism]Withholding{Inline: WithheldByInline, Ignore: Wit
 // claim is the finding's identity across codes.
 func (f *Finding) claim() string { return string(f.Code) + "\x00" + f.ID }
 
-// Dials is the severity dial as the ledger reads it for a record that claims no
-// finding; what withholds a finding it claims is the finding's Withheld.
+// Dials is the severity dial and the holds as the ledger reads them for a record
+// that claims no finding; what withholds a finding it claims is the finding's
+// Withheld.
 type Dials struct {
 	// Allows reports whether the configuration sets one code's severity to
 	// allow.
 	Allows func(code vocab.Code) bool
+
+	// Held reports whether exemptions of a class whose confidence is possible,
+	// and no use and no other class, hold the record's declaration back from the
+	// finding its code names (suppression.md "Staleness"); nil holds none.
+	Held func(record *Record) bool
 }
 
 // Verdict is what a record did.
@@ -87,6 +94,7 @@ const (
 // records withhold.
 type Ledger struct {
 	taken    map[string]Mechanism // the mechanism of the record that matched each claimed finding
+	held     map[string]bool      // each declaration and code a record a hold made dormant took
 	Verdicts []Verdict
 }
 
@@ -111,9 +119,10 @@ func (l *Ledger) withholding(finding *Finding) Withholding {
 // record claims every finding it names that no earlier record claimed, so a
 // later one naming only claimed findings is stale. A record is dormant when
 // something withholds every finding it claims, or when it is bound, claims none,
-// and its code's severity is allow.
+// and its code's severity is allow or a hold keeps its declaration back from its
+// code's finding, the first record for that declaration and code alone.
 func Decide(records []Record, would []Finding, dials *Dials) *Ledger {
-	ledger := &Ledger{taken: map[string]Mechanism{}, Verdicts: make([]Verdict, 0, len(records))}
+	ledger := &Ledger{taken: map[string]Mechanism{}, held: map[string]bool{}, Verdicts: make([]Verdict, 0, len(records))}
 	bound := map[string][]string{}
 	for i := range records {
 		if records[i].Bound != "" {
@@ -139,7 +148,14 @@ func (l *Ledger) decide(record *Record, bound []string, would []Finding, dials *
 		}
 	}
 	if len(claimed) == 0 {
-		if record.Bound != "" && dials.Allows(record.Code) {
+		if record.Bound == "" {
+			return Stale
+		}
+		if dials.Allows(record.Code) {
+			return Dormant
+		}
+		if pair := record.Bound + "\x00" + string(record.Code); dials.Held != nil && !l.held[pair] && dials.Held(record) {
+			l.held[pair] = true
 			return Dormant
 		}
 		return Stale

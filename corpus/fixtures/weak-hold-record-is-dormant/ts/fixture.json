@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "PingDirective": { "file": "target/src/main.ts", "line": 10 },
+    "Ping": { "file": "target/src/main.ts", "line": 11 },
+    "Pong": { "file": "target/src/main.ts", "line": 14 },
+    "Peek": { "file": "target/src/main.ts", "line": 17 },
+    "SpareDirective": { "file": "target/src/main.ts", "line": 20 },
+    "Spare": { "file": "target/src/main.ts", "line": 21 },
+    "UsedDirective": { "file": "target/src/main.ts", "line": 24 },
+    "WrongDirective": { "file": "target/src/main.ts", "line": 28 },
+    "TwiceDirective": { "file": "target/src/main.ts", "line": 32 },
+    "WriteDirective": { "file": "target/src/main.ts", "line": 39 },
+    "ReadDirective": { "file": "target/src/main.ts", "line": 46 },
+    "PongEntry": { "file": "target/deadset-ignore.json", "line": 4 },
+    "TwiceEntry": { "file": "target/deadset-ignore.json", "line": 10 },
+    "GoneEntry": { "file": "target/deadset-ignore.json", "line": 16 },
+    "PeekRow": { "file": "target/deadset-baseline.json", "line": 4 }
+  }
+}

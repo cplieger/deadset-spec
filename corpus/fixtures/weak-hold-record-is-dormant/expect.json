@@ -1,0 +1,111 @@
+{
+  "name": "weak-hold-record-is-dormant",
+  "description": "A record bound to a declaration that only an exemption class of possible confidence holds back from the finding its code names, and no use and no other class, is dormant rather than stale: a string that spells a name is no proof of a use, so the record is a claim the run cannot check. A directive, an ignore entry and a baseline row each over a method only a reflective lookup's string names are dormant. A directive over a method nothing names is in effect. A record over a method a string names and a call reaches, one under a code the method cannot report, the second record for one method and code, one over a method a certain class also holds, one over a method only a certain class holds, and an entry naming a method its type no longer declares are each stale.",
+  "languages": [
+    "go",
+    "ts"
+  ],
+  "target_kind": "application",
+  "suppressions_in_effect": 1,
+  "expect": [
+    {
+      "symbol": "PingDirective",
+      "report": "none"
+    },
+    {
+      "symbol": "Ping",
+      "report": "none",
+      "retained_by": [
+        "reflective-lookup"
+      ]
+    },
+    {
+      "symbol": "PongEntry",
+      "report": "none"
+    },
+    {
+      "symbol": "Pong",
+      "report": "none",
+      "retained_by": [
+        "reflective-lookup"
+      ]
+    },
+    {
+      "symbol": "PeekRow",
+      "report": "none"
+    },
+    {
+      "symbol": "Peek",
+      "report": "none",
+      "retained_by": [
+        "reflective-lookup"
+      ]
+    },
+    {
+      "symbol": "SpareDirective",
+      "report": "none"
+    },
+    {
+      "symbol": "Spare",
+      "report": "none"
+    },
+    {
+      "symbol": "UsedDirective",
+      "report": "DS9003",
+      "confidence": "certain",
+      "symbol_kind": "suppression",
+      "details": {
+        "mechanism": "inline"
+      }
+    },
+    {
+      "symbol": "WrongDirective",
+      "report": "DS9003",
+      "confidence": "certain",
+      "symbol_kind": "suppression",
+      "details": {
+        "mechanism": "inline"
+      }
+    },
+    {
+      "symbol": "TwiceDirective",
+      "report": "none"
+    },
+    {
+      "symbol": "TwiceEntry",
+      "report": "DS9003",
+      "confidence": "certain",
+      "symbol_kind": "suppression",
+      "details": {
+        "mechanism": "ignore"
+      }
+    },
+    {
+      "symbol": "WriteDirective",
+      "report": "DS9003",
+      "confidence": "certain",
+      "symbol_kind": "suppression",
+      "details": {
+        "mechanism": "inline"
+      }
+    },
+    {
+      "symbol": "ReadDirective",
+      "report": "DS9003",
+      "confidence": "certain",
+      "symbol_kind": "suppression",
+      "details": {
+        "mechanism": "inline"
+      }
+    },
+    {
+      "symbol": "GoneEntry",
+      "report": "DS9003",
+      "confidence": "certain",
+      "symbol_kind": "suppression",
+      "details": {
+        "mechanism": "ignore"
+      }
+    }
+  ]
+}

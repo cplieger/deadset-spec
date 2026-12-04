@@ -1,0 +1,23 @@
+{
+  "description": "One entry over a method only a string spells, one over a method a directive already takes, and one over a method the class no longer declares.",
+  "ignore": [
+    {
+      "code": "DS1003",
+      "symbol": "ts://@example/target/src/main.ts#Handler.pong",
+      "path": "src/main.ts",
+      "reason": "Looked up by name."
+    },
+    {
+      "code": "DS1003",
+      "symbol": "ts://@example/target/src/main.ts#Handler.twice",
+      "path": "src/main.ts",
+      "reason": "Looked up by name."
+    },
+    {
+      "code": "DS1003",
+      "symbol": "ts://@example/target/src/main.ts#Handler.gone",
+      "path": "src/main.ts",
+      "reason": "Looked up by name."
+    }
+  ]
+}

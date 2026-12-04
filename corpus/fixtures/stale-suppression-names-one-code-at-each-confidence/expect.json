@@ -1,0 +1,41 @@
+{
+  "name": "stale-suppression-names-one-code-at-each-confidence",
+  "description": "A stale directive's message names one entry per code, confidence and withholding of the findings its declaration reports, so two findings of one code at one declaration are named twice where their confidences differ. A function passed as a value whose directive names the wrong code reports two unread parameters: one its length counts at probable, which the minimum confidence withholds, and one after a default at certain, which the ignore entry naming the function matches. The entry is in effect and the directive is stale.",
+  "languages": [
+    "ts"
+  ],
+  "target_kind": "application",
+  "min_confidence": "certain",
+  "suppressions_in_effect": 1,
+  "expect": [
+    {
+      "symbol": "PairDirective",
+      "report": "DS9003",
+      "confidence": "certain",
+      "symbol_kind": "suppression",
+      "details": {
+        "mechanism": "inline"
+      },
+      "beside": [
+        {
+          "code": "DS1401",
+          "confidence": "certain",
+          "withheld": "an ignore entry"
+        },
+        {
+          "code": "DS1401",
+          "confidence": "probable",
+          "withheld": "analysis.min_confidence"
+        }
+      ]
+    },
+    {
+      "symbol": "Second",
+      "report": "none"
+    },
+    {
+      "symbol": "PairEntry",
+      "report": "none"
+    }
+  ]
+}

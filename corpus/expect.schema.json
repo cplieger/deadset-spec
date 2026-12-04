@@ -878,7 +878,7 @@
                 "withheld": {
                   "description": "What withholds the finding from the report, as the message writes it after withheld by, absent where nothing does.",
                   "type": "string",
-                  "enum": ["a type error", "severity allow", "analysis.min_confidence", "an inline directive", "an ignore entry", "a baseline row"]
+                  "enum": ["a type error", "a schema file not read cleanly", "severity allow", "analysis.min_confidence", "an inline directive", "an ignore entry", "a baseline row"]
                 }
               }
             }
