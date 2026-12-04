@@ -1,0 +1,50 @@
+{
+  "name": "declaration-file-beside-an-esm-module",
+  "description": "A declaration file x.d.mts written beside a source module x.mjs types it: the compiler resolves a TypeScript file's import of the source module to the declaration file, while the runtime loads the source module. So the import reaches the source module and its export of the imported name, and the source module's exports nothing imports are reported, one the declaration file does not declare included. The declaration file's own declarations are the source module's type surface and are not reported, an interface only it declares and a function the source module leaves unused alike.",
+  "languages": [
+    "ts"
+  ],
+  "target_kind": "application",
+  "entry_files": [
+    "main.ts"
+  ],
+  "rules": [
+    "references-ts.45"
+  ],
+  "expect": [
+    {
+      "symbol": "views",
+      "report": "none"
+    },
+    {
+      "symbol": "view",
+      "report": "none"
+    },
+    {
+      "symbol": "spare",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
+    },
+    {
+      "symbol": "undeclared",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
+    },
+    {
+      "symbol": "Options",
+      "report": "none"
+    },
+    {
+      "symbol": "declaredView",
+      "report": "none"
+    },
+    {
+      "symbol": "declaredSpare",
+      "report": "none"
+    }
+  ]
+}

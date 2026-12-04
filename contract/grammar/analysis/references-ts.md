@@ -1,6 +1,6 @@
 # References in TypeScript
 
-Rules `references-ts.1` to `references-ts.44` of [the analysis](../analysis.md). A rule is cited by its id, which is never reused for another rule.
+Rules `references-ts.1` to `references-ts.45` of [the analysis](../analysis.md). A rule is cited by its id, which is never reused for another rule.
 
 ## Module URLs
 
@@ -123,3 +123,7 @@ Rules `references-ts.1` to `references-ts.44` of [the analysis](../analysis.md).
 ## Primitives intersected with object types
 
 **references-ts.44** A value whose type is a primitive intersected with object types, as a brand such as `string & { readonly __brand: "Id" }` is, is the primitive at runtime and carries only the primitive's members, because no primitive value holds a property an object type declares; the object types of the intersection are seen only by the type system. A primitive here is a `string`, `number`, `bigint`, `boolean` or `symbol` type, a literal or an enum of one among them. So the reach of a value's types that `confidence.3` and `confidence.4` of [Confidence](confidence.md) state, and that `references-ts.43` applies to what an entry file and a test file's runner-called export hand out, meets no member such an object type declares and no type it names through the intersection, wherever the reach meets the intersection: as the type an alias is written as, a member's type, a constituent of a union such as `Id | undefined`, an element type or a type argument such as the value type of a `ReadonlyMap`. A member of such an object type stays reached where the reach meets the object type by another path, as an interface the intersection names and a published declaration also names is. The rule reads the intersection where it is written, so one written over a type parameter, `T & { readonly __brand: B }`, is no such intersection whatever type argument an instantiation gives the parameter, because the parameter may stand for an object. A member read by name, `id.__brand`, is a reference as any other, whatever the type of the value it is read from.
+
+## Declaration files beside source modules
+
+**references-ts.45** A declaration file written beside a source module of the program, `x.d.mts` beside `x.mjs`, `x.d.cts` beside `x.cjs` or `x.d.ts` beside `x.js`, types that module: the compiler resolves an import of the source module to the declaration file, while the runtime loads the source module. So a reference or a root that names the declaration file, or a declaration it holds, names the source module, or the source module's declaration of the same name, instead, whether a TypeScript or a JavaScript file makes it. The declaration file's own declarations are the source module's type surface and are reported by none of the kinds, one the source module does not declare included; a reference one of them makes holds live what it names. A declaration file beside no source module of the program, or beside one of another module system, as `x.d.ts` beside `x.mjs` is, types none and is judged as any other file.

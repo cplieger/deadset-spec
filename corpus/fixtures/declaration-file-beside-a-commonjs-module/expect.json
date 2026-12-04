@@ -1,0 +1,58 @@
+{
+  "name": "declaration-file-beside-a-commonjs-module",
+  "description": "A declaration file x.d.cts written beside a CommonJS source module x.cjs types it, so an import the compiler resolves to the declaration file reaches the source module the runtime loads, and the declaration file's own declarations are the source module's type surface and are not reported, a function the source module never assigns included. A declaration file beside no source module of the program, and one beside a module of another module system, as x.d.ts beside x.mjs is, types none and is judged as any other file: the interface nothing names in each is reported, and the module beside the second, which the import resolved to its declaration file never reaches, is reported with its export.",
+  "languages": [
+    "ts"
+  ],
+  "target_kind": "application",
+  "entry_files": [
+    "main.cts"
+  ],
+  "rules": [
+    "references-ts.45"
+  ],
+  "expect": [
+    {
+      "symbol": "views",
+      "report": "none"
+    },
+    {
+      "symbol": "view",
+      "report": "none"
+    },
+    {
+      "symbol": "declaredView",
+      "report": "none"
+    },
+    {
+      "symbol": "declaredSpare",
+      "report": "none"
+    },
+    {
+      "symbol": "Unused",
+      "report": "DS1201",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "Spare",
+      "report": "DS1201",
+      "confidence": "certain",
+      "reachability_class": "certain"
+    },
+    {
+      "symbol": "otherModule",
+      "report": "DS1602",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "file"
+    },
+    {
+      "symbol": "other",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
+    }
+  ]
+}
