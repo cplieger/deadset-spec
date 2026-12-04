@@ -696,8 +696,8 @@ func (r *runner) analyze(ctx context.Context, at *scratch, phase string, withRet
 	if err != nil {
 		return nil, err
 	}
-	if code != vocab.ExitClean && code != vocab.ExitFindings {
-		return nil, fixtureError("print-retained exited %d: %s", code, strings.TrimSpace(stderr))
+	if !retainedExitAccepted(code) {
+		return nil, fixtureError("print-retained exited %d, want %d: %s", code, vocab.ExitClean, strings.TrimSpace(stderr))
 	}
 	if held.retained, err = retainedListing(out); err != nil {
 		return nil, fixtureError("print-retained: %v", err)
@@ -767,9 +767,15 @@ func (r *runner) sameWithoutFacts(ctx context.Context, at *scratch, written []by
 	return nil
 }
 
+// retainedExitAccepted reports whether print-retained ended as a listing must:
+// with the clean code, the one success contract/cli.json lists for the verb.
+func retainedExitAccepted(code int) bool { return code == vocab.ExitClean }
+
 // retainedListing reads print-retained's lines: a reference, the declaration's
 // position, then each record's class, site and detail, tab-separated; it returns
-// the classes at each declaration's site, sorted.
+// the classes at each declaration's site, sorted. A position of the declaration
+// or of a record that is no path, positive line and positive column refuses the
+// listing.
 func retainedListing(out []byte) (map[Site][]string, error) {
 	held := map[Site][]string{}
 	for line := range strings.SplitSeq(strings.TrimSuffix(string(out), "\n"), "\n") {
@@ -784,9 +790,13 @@ func retainedListing(out []byte) (map[Site][]string, error) {
 		if err != nil {
 			return nil, err
 		}
-		for i := 2; i < len(fields); i += 3 {
-			if !slices.Contains(held[site], fields[i]) {
-				held[site] = append(held[site], fields[i])
+		classes, err := recordClasses(fields[2:])
+		if err != nil {
+			return nil, err
+		}
+		for _, class := range classes {
+			if !slices.Contains(held[site], class) {
+				held[site] = append(held[site], class)
 			}
 		}
 		slices.Sort(held[site])
@@ -794,14 +804,29 @@ func retainedListing(out []byte) (map[Site][]string, error) {
 	return held, nil
 }
 
-// positionSite reads a path:line:column position relative to the target root as
-// the site it names from the rendering root.
+// recordClasses is the class of each record of one listing line, its class,
+// site and detail fields, each site held to a well-formed position.
+func recordClasses(records []string) ([]string, error) {
+	var classes []string
+	for i := 0; i < len(records); i += 3 {
+		if _, err := positionSite(records[i+1]); err != nil {
+			return nil, fmt.Errorf("the evidence of %s: %w", records[i], err)
+		}
+		classes = append(classes, records[i])
+	}
+	return classes, nil
+}
+
+// positionSite reads a path:line:column position relative to the target root,
+// a nonempty path and a positive line and column, as the site it names from the
+// rendering root.
 func positionSite(position string) (Site, error) {
-	rest, _, withColumn := strings.CutLast(position, ":")
+	rest, column, withColumn := strings.CutLast(position, ":")
 	file, line, withLine := strings.CutLast(rest, ":")
-	n, err := strconv.Atoi(line)
-	if !withColumn || !withLine || err != nil {
-		return Site{}, fmt.Errorf("position %q is no path, line and column", position)
+	n, lineErr := strconv.Atoi(line)
+	c, columnErr := strconv.Atoi(column)
+	if !withColumn || !withLine || file == "" || lineErr != nil || columnErr != nil || n < 1 || c < 1 {
+		return Site{}, fmt.Errorf("position %q is no path, positive line and positive column", position)
 	}
 	return Site{File: path.Join(TargetDir, file), Line: n}, nil
 }

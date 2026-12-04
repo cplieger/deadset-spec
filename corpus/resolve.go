@@ -16,6 +16,7 @@ var (
 	ErrRootAlsoBound   = errors.New("configured root a manifest binds as well")
 	ErrOrphanEntry     = errors.New("configured declaration no expectation uses")
 	ErrEntryAlsoBound  = errors.New("configured declaration a manifest or configured_roots binds as well")
+	ErrEntryRetained   = errors.New("configured root or declaration names retained_by, though no declaration site holds the listing to compare")
 	ErrNoFile          = errors.New("manifest entry has no file")
 	ErrNoLine          = errors.New("manifest entry has no line")
 	ErrSharedPosition  = errors.New("manifest binds two names to one file and line")
@@ -141,6 +142,9 @@ func (r *resolver) declaredRows() {
 		_, bound := r.manifest.Symbols[name]
 		_, root := r.expect.ConfiguredRoots[name]
 		_, declared := r.expect.ConfiguredDeclarations[name]
+		if (root || declared) && len(r.expect.Expect[i].RetainedBy) > 0 {
+			r.fail(ErrEntryRetained, name)
+		}
 		switch {
 		case declared && (bound || root):
 			r.fail(ErrEntryAlsoBound, name)

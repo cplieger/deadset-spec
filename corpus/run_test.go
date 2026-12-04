@@ -20,6 +20,7 @@ import (
 	"time"
 
 	spec "github.com/cplieger/deadset-spec/v8"
+	"github.com/cplieger/deadset-spec/v8/vocab"
 )
 
 func at(path string, line int) wirePosition { return wirePosition{Path: path, Line: line} }
@@ -888,6 +889,37 @@ func TestACaseNeedingAnInterruptToAProcessIsUnsupportedOnWindows(t *testing.T) {
 		got := unrunnable(&tc.c, &tc.analyzer, tc.goos)
 		if tc.want == "" && got != "" || !strings.Contains(got, tc.want) {
 			t.Errorf("unrunnable(%s) = %q, want %q", tc.name, got, tc.want)
+		}
+	}
+}
+
+func TestRetainedListingRefusesAMalformedPosition(t *testing.T) {
+	good := "go://example.com/app#Sink.Write\ttarget-relative\tinterface-satisfaction\tsink.go:14:3\tsatisfies io.Writer\n"
+	for name, line := range map[string]string{
+		"a_declaration_without_a_column":    "go://example.com/app#Sink.Write\tsink.go:14\tinterface-satisfaction\tsink.go:14:3\tsatisfies io.Writer\n",
+		"a_declaration_column_of_text":      "go://example.com/app#Sink.Write\tsink.go:14:oops\tinterface-satisfaction\tsink.go:14:3\tsatisfies io.Writer\n",
+		"a_declaration_at_line_zero":        "go://example.com/app#Sink.Write\tsink.go:0:1\tinterface-satisfaction\tsink.go:14:3\tsatisfies io.Writer\n",
+		"a_declaration_at_column_zero":      "go://example.com/app#Sink.Write\tsink.go:14:0\tinterface-satisfaction\tsink.go:14:3\tsatisfies io.Writer\n",
+		"a_declaration_with_no_path":        "go://example.com/app#Sink.Write\t:14:3\tinterface-satisfaction\tsink.go:14:3\tsatisfies io.Writer\n",
+		"an_evidence_column_of_text":        "go://example.com/app#Sink.Write\tsink.go:14:3\tinterface-satisfaction\tsink.go:14:oops\tsatisfies io.Writer\n",
+		"an_evidence_position_with_no_path": "go://example.com/app#Sink.Write\tsink.go:14:3\tinterface-satisfaction\t:14:3\tsatisfies io.Writer\n",
+		"an_evidence_at_a_negative_line":    "go://example.com/app#Sink.Write\tsink.go:14:3\tinterface-satisfaction\tsink.go:-1:3\tsatisfies io.Writer\n",
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, err := retainedListing([]byte(line)); err == nil {
+				t.Errorf("retainedListing(%q) = nil, want the position refused", line)
+			}
+		})
+	}
+	if _, err := retainedListing([]byte(strings.Replace(good, "target-relative", "sink.go:14:3", 1))); err != nil {
+		t.Errorf("retainedListing(well-formed) = %v, want nil", err)
+	}
+}
+
+func TestRetainedExitAcceptsOnlyAClean(t *testing.T) {
+	for code, want := range map[int]bool{vocab.ExitClean: true, vocab.ExitFindings: false, vocab.ExitFailure: false, 2: false} {
+		if got := retainedExitAccepted(code); got != want {
+			t.Errorf("retainedExitAccepted(%d) = %v, want %v", code, got, want)
 		}
 	}
 }

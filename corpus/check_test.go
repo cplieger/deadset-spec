@@ -1180,3 +1180,22 @@ func TestCheckManifestRefsTakesOnlyTheRenderingsOwnForms(t *testing.T) {
 		}
 	}
 }
+
+func TestResolveRefusesRetainedByOnAConfiguredEntry(t *testing.T) {
+	for name, expect := range map[string]Expectation{
+		"a_configured_root": {
+			ConfiguredRoots: map[string]string{"RootedPattern": "go://example.com/app#Rooted"},
+			Expect:          []Row{{Symbol: "RootedPattern", Report: ReportNone, RetainedBy: []string{"interface-satisfaction"}}},
+		},
+		"a_configured_declaration": {
+			ConfiguredDeclarations: map[string]ConfiguredDeclaration{"Declared": {Key: "go.callers", Entry: map[string]string{"function": "go://example.com/app#Call"}}},
+			Expect:                 []Row{{Symbol: "Declared", Report: ReportNone, RetainedBy: []string{"interface-satisfaction"}}},
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, err := Resolve(&expect, "go", &Manifest{}); !errors.Is(err, ErrEntryRetained) {
+				t.Errorf("Resolve(retained_by on %s) = %v, want %v", name, err, ErrEntryRetained)
+			}
+		})
+	}
+}
