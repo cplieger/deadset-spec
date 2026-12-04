@@ -1,6 +1,6 @@
 {
   "name": "release-tags-with-consumers",
-  "description": "A declaration a release tag makes published API is live while a loaded consumer uses it. When every declared consumer loads and none uses a tagged declaration, it is reported at certain, as an untagged one is.",
+  "description": "A declaration a release tag makes published API is live while a loaded consumer uses it. When every declared consumer loads and none uses a tagged declaration, it is reported with the reachability class certain, as an untagged one is; the run does not declare the consumer set complete, so the published-API ceiling caps the confidence of each unused export of the published API at possible.",
   "languages": [
     "ts"
   ],
@@ -8,11 +8,12 @@
   "consumers": [
     "consumer"
   ],
+  "min_confidence": "possible",
   "expect": [
     {
       "symbol": "Entry",
       "report": "DS1001",
-      "confidence": "certain",
+      "confidence": "possible",
       "reachability_class": "certain"
     },
     {
@@ -26,7 +27,7 @@
     {
       "symbol": "Preview",
       "report": "DS1001",
-      "confidence": "certain",
+      "confidence": "possible",
       "reachability_class": "certain"
     },
     {
@@ -36,7 +37,7 @@
     {
       "symbol": "Experimental",
       "report": "DS1001",
-      "confidence": "certain",
+      "confidence": "possible",
       "reachability_class": "certain"
     },
     {

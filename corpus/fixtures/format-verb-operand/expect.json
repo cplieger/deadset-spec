@@ -4,12 +4,13 @@
   "languages": ["go"],
   "target_kind": "library",
   "consumers": ["consumer"],
+  "min_confidence": "possible",
   "expect": [
     { "symbol": "Label.String", "report": "none", "retained_by": ["format-verb-contract"] },
     {
       "symbol": "Tag.String",
       "report": "DS1001",
-      "confidence": "certain",
+      "confidence": "possible",
       "reachability_class": "certain",
       "liveness_relation": "reference-counting"
     }
