@@ -12,7 +12,6 @@ One case per directory, named for what it establishes. A case holds the reports 
 | `caller.json` | the facts the caller supplies: the merging product's identity, the schema and contract versions it writes, the artifact digest of each input report, the lowest severity that fails the run, and the run's minimum confidence |
 | `expected.json` | the merged report, byte for byte |
 | `expected_exit` | the exit code, one integer from [`exit-codes.json`](../../contract/exit-codes.json) |
-| `pending` | the reason the case is pending, on one line, where it states a rule no product implements yet; absent otherwise |
 
 An input file's name is a two-digit ordinal, a hyphen and the language of the analysis the report carries, and a facts document takes its report's name with `.facts.json` in place of `.json`. The ordinal orders the files of the directory and means nothing to the merge, which returns the same report and the same exit code whatever order it reads its inputs in; a case whose two reports carry one language numbers them both for that language.
 
@@ -20,7 +19,7 @@ An input file's name is a two-digit ordinal, a hyphen and the language of the an
 
 Every case carries `expected_exit`. A case carries `expected.json` only where the merge produces a merged report: a report the admission step refuses, and a pending finding that meets no evaluation of its edge's other side, each end the run with the failure code before a merged report exists, and those cases hold `expected_exit` alone.
 
-A case that holds `pending` states a rule no product implements yet, named by the reason: a product reports it pending rather than comparing its outcome.
+A case holds no other file: no case is marked pending, so every product compares its outcome with every case.
 
 ## Running a case
 
