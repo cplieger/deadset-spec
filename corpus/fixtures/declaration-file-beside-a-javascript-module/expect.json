@@ -1,0 +1,50 @@
+{
+  "name": "declaration-file-beside-a-javascript-module",
+  "description": "A declaration file x.d.ts written beside a source module x.js types it, so an import the compiler resolves to the declaration file reaches the source module the runtime loads, whether a JavaScript entry file run by the runtime or a TypeScript test file makes it. The entry's import of the source module keeps the module and its imported export used, and the source module's exports nothing imports are reported, one the declaration file does not declare included. The declaration file's own declarations are the source module's type surface and are not reported.",
+  "languages": [
+    "ts"
+  ],
+  "target_kind": "application",
+  "entry_files": [
+    "view.js"
+  ],
+  "rules": [
+    "references-ts.45"
+  ],
+  "expect": [
+    {
+      "symbol": "views",
+      "report": "none"
+    },
+    {
+      "symbol": "view",
+      "report": "none"
+    },
+    {
+      "symbol": "spare",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
+    },
+    {
+      "symbol": "undeclared",
+      "report": "DS1001",
+      "confidence": "certain",
+      "reachability_class": "certain",
+      "symbol_kind": "function"
+    },
+    {
+      "symbol": "Options",
+      "report": "none"
+    },
+    {
+      "symbol": "declaredView",
+      "report": "none"
+    },
+    {
+      "symbol": "declaredSpare",
+      "report": "none"
+    }
+  ]
+}
