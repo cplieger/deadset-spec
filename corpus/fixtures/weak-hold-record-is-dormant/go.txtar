@@ -2,7 +2,8 @@ The Go rendering: a command routing requests to methods through a router module 
 them up by the names a string spells, with a record over each. Ping, Pong and Peek only the
 string spells, Spare nothing spells, Used the string spells and a call reaches, Wrong the
 string spells under a code a method does not report, Twice the string spells under two
-records, sink.Write the string spells and a conversion to io.Writer reaches, and source.Read
+records, Enum, Face and Sibling the string spells under a code each method would not report
+if dead, sink.Write the string spells and a conversion to io.Writer reaches, and source.Read
 only a conversion to io.Reader reaches; one entry names a method the package no longer
 declares.
 
@@ -20,6 +21,9 @@ declares.
     "TwiceDirective": { "file": "target/main.go", "line": 29 },
     "WriteDirective": { "file": "target/main.go", "line": 36 },
     "ReadDirective": { "file": "target/main.go", "line": 44 },
+    "EnumDirective": { "file": "target/main.go", "line": 58 },
+    "FaceDirective": { "file": "target/main.go", "line": 61 },
+    "SiblingDirective": { "file": "target/main.go", "line": 64 },
     "PongEntry": { "file": "target/deadset-ignore.json", "line": 4 },
     "TwiceEntry": { "file": "target/deadset-ignore.json", "line": 10 },
     "GoneEntry": { "file": "target/deadset-ignore.json", "line": 16 },
@@ -83,7 +87,7 @@ func (*source) Read([]byte) (int, error) { return 0, io.EOF }
 
 func main() {
 	h := &handler{}
-	router.Handle("/h", h, "Ping;Pong;Peek;Used;Wrong;Twice")
+	router.Handle("/h", h, "Ping;Pong;Peek;Used;Wrong;Twice;Enum;Face;Sibling")
 	h.Used()
 	s := &sink{}
 	_, _ = io.Copy(s, strings.NewReader("x"))
@@ -91,6 +95,15 @@ func main() {
 	_, _ = io.Copy(io.Discard, &source{})
 	println(s.total)
 }
+
+//deadset:ignore DS1005 -- Routed by name.
+func (*handler) Enum() {}
+
+//deadset:ignore DS1201 -- Routed by name.
+func (*handler) Face() {}
+
+//deadset:ignore DS1001 -- Routed by name.
+func (*handler) Sibling() {}
 -- target/deadset-ignore.json --
 {
   "description": "One entry over a method only a string spells, one over a method a directive already takes, and one over a method the package no longer declares.",

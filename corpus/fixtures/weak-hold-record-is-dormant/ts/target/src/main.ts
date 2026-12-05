@@ -54,3 +54,21 @@ const names = [handler["ping"], handler["pong"], handler["peek"], handler["used"
 const writer: Writer = new Sink();
 const reader: Reader = new Source();
 export const out = [names.length, handler.used(), writer.write(reader.read()), new Sink()["write"]];
+
+class Extra {
+  // deadset:ignore DS1005 -- Looked up by name.
+  enumed(): number {
+    return 8;
+  }
+  // deadset:ignore DS1201 -- Looked up by name.
+  faced(): number {
+    return 9;
+  }
+  // deadset:ignore DS1001 -- Looked up by name.
+  sibling(): number {
+    return 10;
+  }
+}
+
+const extra = new Extra();
+export const more = [extra["enumed"], extra["faced"], extra["sibling"]];
