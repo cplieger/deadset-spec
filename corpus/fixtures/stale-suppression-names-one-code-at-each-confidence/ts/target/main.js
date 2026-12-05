@@ -4,8 +4,8 @@ function run(fn) {
 }
 
 // deadset:ignore DS1002 -- Kept for a later caller.
-function pair(first, second, third = 0, fourth) {
-  return first + third;
+function pair(first, second, third = 0) {
+  return first;
 }
 
 console.log(run(pair));
