@@ -76,7 +76,7 @@
         },
         {
           "class": "unreadable-document",
-          "languages": ["go", "ts"],
+          "languages": ["go", "proto", "ts"],
           "meaning": "A file the run must read is present and cannot be read: a document the analysis reads at the target root, the ignore file, the baseline or the edges document, whose name resolves outside the target root or to anything but a regular file, or whose read fails; or a source file of the program whose read fails, where its language's rules state no other outcome for it.",
           "fix": "Name the file and why it cannot be read, and tell the user to make it a regular file inside the target root that the run can read, or to remove it."
         },

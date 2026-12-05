@@ -872,7 +872,7 @@ var setupClasses = []SetupClass{
 	{Name: SetupConventionNotLiteral, Languages: []Language{TS}},
 	{Name: SetupNoProgram, Languages: []Language{Go, TS}},
 	{Name: SetupUnreadableConfiguration, Languages: []Language{Go, TS}},
-	{Name: SetupUnreadableDocument, Languages: []Language{Go, TS}},
+	{Name: SetupUnreadableDocument, Languages: []Language{Go, Proto, TS}},
 	{Name: SetupMissingImportPath, Languages: []Language{Proto}},
 	{Name: SetupBindingUndecodable, Languages: []Language{Go, TS}},
 	{Name: SetupUnsupportedLanguage, Languages: []Language{Proto}},
