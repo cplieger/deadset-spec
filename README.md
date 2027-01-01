@@ -1,5 +1,8 @@
 # deadset-spec
 
+> Moved into [cplieger/deadset](https://github.com/cplieger/deadset), which holds the contract and the corpus in its folders `contract` and `corpus`.
+> **Archived 2027-01-02. This repository is read-only. The published Go module stays available.**
+
 [![Go Reference](https://pkg.go.dev/badge/github.com/cplieger/deadset-spec/v8.svg)](https://pkg.go.dev/github.com/cplieger/deadset-spec/v8) [![Go version](https://img.shields.io/github/go-mod/go-version/cplieger/deadset-spec)](https://github.com/cplieger/deadset-spec/blob/main/go.mod)
 
 deadset-spec is the contract every deadset dead-code analyzer implements, and the conformance corpus each one passes before it releases.
